@@ -1,0 +1,16 @@
+{
+  "name": "Martin's Radio Mixer",
+  "short_name": "Radio Mixer",
+  "description": "Reclamevrije Nederlandse radiomixer met Spotify Premium integratie, live ICY-metadata en jingle-detectie.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#160e09",
+  "theme_color": "#3a2615",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%233a2615'/%3E%3Crect x='18' y='24' width='156' height='66' rx='14' fill='%23bba57b'/%3E%3Crect x='24' y='104' width='144' height='54' rx='12' fill='%231d130e' stroke='%23c5a76b' stroke-width='6'/%3E%3Ccircle cx='96' cy='131' r='12' fill='%23e0473c'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
