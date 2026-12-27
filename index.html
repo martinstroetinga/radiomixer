@@ -844,9 +844,6 @@
       box-shadow: 0 0 12px rgba(255, 174, 43, 0.45);
     }
 
-    .meter-fill.ai-music { background: linear-gradient(90deg, #2fb872, #6ef09c); }
-    .meter-fill.ai-speech { background: linear-gradient(90deg, #ffae2b, #e84b3c); }
-
     .status-bar {
       margin-top: 10px;
       font-size: 0.76rem; font-weight: 600; color: var(--brass-bright);
@@ -1071,7 +1068,6 @@
           <div class="pills">
             <span class="pill"><span class="dot" id="dotRadioConn"></span><span id="lblRadioConn">Radio: Uit</span></span>
             <span class="pill"><span class="dot" id="dotIcy"></span><span id="lblIcy">ICY: Wacht</span></span>
-            <span class="pill" title="Live Google YAMNet AI-luisteraar (Muziek vs. Spraak/Reclame)"><span class="dot" id="dotAi"></span><span id="lblAi">AI: Stand-by</span></span>
             <span class="pill"><span class="dot" id="dotSpotifyConn"></span><span id="lblSpotifyConn">Spotify: Niet gekoppeld</span></span>
           </div>
           <div class="leds">
@@ -1271,65 +1267,31 @@
             <p class="hint">Zo mis je het NOS Journaal / ANP Nieuws nooit! Komt er ná het nieuws nog een kort reclameblokje, dan schakelt de mixer daarna gewoon nog even terug naar Spotify tot het eerste liedje begint.</p>
           </div>
 
-          <!-- LIVE AI AUDIO-DETECTIE (GOOGLE YAMNET IN DE BROWSER) -->
-          <div class="box" style="margin-bottom:12px; border-color: rgba(110, 240, 156, 0.42); background: rgba(45, 210, 115, 0.06);">
-            <h4 style="color:#8cf7b3;">🧠 Live AI Audio-detectie (Muziek vs. Reclame)</h4>
-            <div class="field-grid" style="margin-bottom:6px;">
-              <div>
-                <label class="row">
-                  <span><b>AI Audio-luisteraar actief</b> (Google YAMNet — luistert direct mee!)</span>
-                  <input type="checkbox" id="chkAiEnabled" />
-                </label>
-                <label class="row">
-                  <span>Alleen binnen reclamevensters triggeren (voorkomt skippen bij DJ-gepraat)</span>
-                  <input type="checkbox" id="chkAiWindowOnly" />
-                </label>
-                <label class="row">
-                  <span>Sec. spraak/reclame → Spotify</span>
-                  <input type="number" class="tiny" id="inpAiAdSec" min="4" max="30" />
-                </label>
-                <label class="row" style="margin-bottom:0;">
-                  <span>Sec. muziek → direct terug naar radio</span>
-                  <input type="number" class="tiny" id="inpAiMusicSec" min="2" max="20" />
-                </label>
-              </div>
-              <div>
-                <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
-                  <span>🎵 Live Muziek-herkenning:</span>
-                  <b id="lblAiMusic">0%</b>
-                </div>
-                <div class="meter-bar">
-                  <div class="meter-fill ai-music" id="barAiMusic"></div>
-                </div>
-
-                <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
-                  <span>🗣️ Live Spraak / Reclame:</span>
-                  <b id="lblAiSpeech">0%</b>
-                </div>
-                <div class="meter-bar">
-                  <div class="meter-fill ai-speech" id="barAiSpeech"></div>
-                </div>
-                <p class="hint" id="lblAiTop" style="margin-top:6px;">AI wacht tot de radio gestart wordt…</p>
+          <!-- ICY SYNC-VERTRAGING -->
+          <div class="box" style="margin-bottom:12px; border-color: rgba(255, 207, 112, 0.42); background: rgba(255, 195, 85, 0.06);">
+            <h4>📡 ICY Sync-vertraging (gelijkzetten met je geluid)</h4>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+              <span style="font-size:0.78rem;">Vertraging: <b id="lblIcyDelayVal" style="color:var(--amber);">12 sec</b></span>
+              <input type="range" id="rngIcyDelay" min="0" max="30" step="1" style="flex:1; min-width:140px;" />
+              <div style="display:flex; gap:4px;">
+                <button class="mini-btn" id="btnIcyMinus" type="button">−2s</button>
+                <button class="mini-btn" id="btnIcyPlus" type="button">+2s</button>
               </div>
             </div>
-            <p class="hint">Luistert direct naar de echte radiostream (100% synchroon met wat je hoort, óók op de achtergrond tijdens Spotify) — geen jingle inleren nodig!</p>
+            <p class="hint" id="lblIcySyncInfo" style="margin-top:2px;">Start de radio om live ICY-sync te zien.</p>
+            <p class="hint">Wisselt de titel op het scherm te vroeg? Zet de vertraging iets hoger. Wisselt hij te laat? Zet hem iets lager. Geldt ook voor <b>♡ Like</b>, <b>⏭ Skip</b> en terugschakelen na reclame!</p>
           </div>
 
           <div class="field-grid">
             <div class="box">
-              <h4>Detectiemodus &amp; ICY-Sync</h4>
+              <h4>Detectiemodus (ICY + Jingle)</h4>
               <label class="stack">
                 Hoe wil je automatisch schakelen?
                 <select id="selDetectMode">
-                  <option value="smart">✨ Slim Auto (AI Audio + ICY + Jingle + vangnet)</option>
-                  <option value="ai">🧠 Alleen AI Audio (Muziek vs. Reclame)</option>
-                  <option value="jingle">🔔 Alleen Reclame-jingle + terug bij nieuw nummer</option>
+                  <option value="smart">✨ Slim Auto (ICY + Sync-delay + Jingle + vangnet)</option>
+                  <option value="jingle">🔔 Reclame-jingle + ICY terug bij volgend nummer</option>
                   <option value="timer">⏱️ Klassieke timer (met nieuws &amp; vroeg terug)</option>
                 </select>
-              </label>
-              <label class="row">
-                <span>ICY sync-vertraging (sec, compenseert stream-buffer)</span>
-                <input type="number" class="tiny" id="inpIcyDelay" min="0" max="30" />
               </label>
               <label class="row">
                 <span>Terug naar radio zodra nieuw liedje in ICY verschijnt</span>
@@ -1340,20 +1302,19 @@
                 <input type="checkbox" id="chkIcyWindowOnly" />
               </label>
               <label class="row">
-                <span>Wachttijd bij leeg ICY-signaal (sec, voorkomt valse trigger)</span>
-                <input type="number" class="tiny" id="inpIcyGrace" min="3" max="90" />
+                <span>Extra wachttijd bij leeg ICY-signaal (sec)</span>
+                <input type="number" class="tiny" id="inpIcyGrace" min="2" max="90" />
               </label>
               <label class="row">
                 <span>Max. duur op Spotify na reclame-trigger (min)</span>
                 <input type="number" class="tiny" id="inpMaxAdMin" min="2" max="20" />
               </label>
-              <p class="hint">Icecast + browser bufferen vaak ~10–15s audio; zet ICY-vertraging hoger/lager zodat titels &amp; ⏭ Skip exact gelijk lopen met wat je hoort.</p>
             </div>
 
             <div class="box">
               <h4 id="jingleBoxTitle">🎯 Reclame-Jingle Herkenner (NPO Radio 2)</h4>
-              <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
-                <span>Start-jingle match: <b id="lblStartScore">0%</b></span>
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; gap:6px; flex-wrap:wrap;">
+                <span>Start-jingle: <b id="lblStartScore">0%</b> <span id="lblStartPeak" style="color:var(--amber);"></span></span>
                 <span id="lblStartLearned" style="color:var(--brass-dim);">Nog niet geleerd</span>
               </div>
               <div class="meter-bar">
@@ -1361,8 +1322,8 @@
                 <div class="meter-thresh" id="threshStartLine" style="left:78%;"></div>
               </div>
 
-              <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
-                <span>Eind-jingle match: <b id="lblEndScore">0%</b></span>
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; gap:6px; flex-wrap:wrap;">
+                <span>Eind-jingle: <b id="lblEndScore">0%</b> <span id="lblEndPeak" style="color:var(--amber);"></span></span>
                 <span id="lblEndLearned" style="color:var(--brass-dim);">Optioneel</span>
               </div>
               <div class="meter-bar">
@@ -1372,7 +1333,7 @@
 
               <label class="stack" style="margin-top:8px;">
                 <span>Gevoeligheid / Drempelwaarde: <b id="lblThreshVal">78%</b></span>
-                <input type="range" id="rngThresh" min="60" max="94" step="1" />
+                <input type="range" id="rngThresh" min="55" max="94" step="1" />
               </label>
 
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1380,7 +1341,7 @@
                 <button class="mini-btn" id="btnLearnEnd" type="button">🎯 Leer eind-pingel</button>
                 <button class="mini-btn danger" id="btnClearJingles" type="button">Wis jingles</button>
               </div>
-              <p class="hint">Wordt <b>per zender</b> opgeslagen (bijv. Ster-pingel voor Radio 2). Klik 1–2 sec ná de pingel!</p>
+              <p class="hint">Beste combo voor Radio 2: leer 1× het <b>Ster start-pingeltje</b> in (klik ~1 sec ná het pingeltje) en laat <b>ICY + sync-vertraging</b> terugschakelen bij de nieuwe plaat! Via de <b>Piek</b>-score zie je direct hoe hoog de match was.</p>
             </div>
           </div>
 
@@ -1449,7 +1410,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 3.5 — Ad-Free Listening · 12 NL Zenders × Spotify Premium · Live AI</span>
+        <span>Firmware 3.6 — Ad-Free Listening · 12 NL Zenders × Spotify Premium · ICY Sync + Jingle</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
@@ -1594,12 +1555,8 @@
       volume: 85,
       fadeDurationSec: 1.8,
 
-      // Detection, AI Audio, ICY Sync & News Return
+      // Detection, ICY Sync, Jingle & News Return
       detectMode: "smart",
-      aiEnabled: true,
-      aiWindowOnly: true,
-      aiAdSec: 8,
-      aiMusicReturnSec: 5,
       icyDelaySec: 12,
       returnForNews: true,
       newsDurationMin: 2.8,
@@ -1607,7 +1564,7 @@
       halfNewsDurationMin: 1.5,
       returnOnNewTrack: true,
       icyWindowOnly: true,
-      icyGraceSec: 12,
+      icyGraceSec: 5,
       maxAdMinutes: 9,
       fallbackTimer: false,
       start1: 55,
@@ -1615,7 +1572,7 @@
       extraBlock: false,
       start2: 26,
       stop2: 33,
-      jingleThreshold: 78,
+      jingleThreshold: 76,
 
       // Spotify
       spotifyClientId: USER_DEFAULTS.spotifyClientId || "",
@@ -1634,6 +1591,7 @@
 
       if (!STATIONS.some((st) => st.id === merged.stationId)) merged.stationId = "npo-radio2";
       if (!["walnut", "jukebox", "hifi", "studio"].includes(merged.theme)) merged.theme = "walnut";
+      if (!["smart", "jingle", "timer"].includes(merged.detectMode)) merged.detectMode = "smart";
       if (!merged.jinglesByStation || typeof merged.jinglesByStation !== "object") merged.jinglesByStation = {};
 
       if (!merged.spotifyClientId && USER_DEFAULTS.spotifyClientId) merged.spotifyClientId = USER_DEFAULTS.spotifyClientId;
@@ -1677,8 +1635,6 @@
       radioSourceNode: null,
       radioGainNode: null,
       analyserNode: null,
-      silentSinkNode: null,
-      aiTapNode: null,
       webAudioOk: false,
       usingPlainAudio: false,
       icyTimer: null,
@@ -1694,20 +1650,7 @@
       lastMusicRaw: "",
       reconnectTimer: null,
 
-      // Live AI Audio Classifier (MediaPipe YAMNet)
-      aiClassifier: null,
-      aiLoading: false,
-      aiReady: false,
-      aiError: "",
-      aiBusy: false,
-      aiLastInferAt: 0,
-      aiMusicEma: 0,
-      aiSpeechEma: 0,
-      aiNonMusicSince: 0,
-      aiMusicSince: 0,
-      aiTopLabels: "",
-
-      // Jingle matching
+      // Jingle matching (with 60s peak-hold for easy calibration)
       ringFrames: [],
       maxRingFrames: 200,
       jingleBands: null,
@@ -1715,6 +1658,12 @@
       lastEndMatchTime: 0,
       liveStartScore: 0,
       liveEndScore: 0,
+      peakStartScore: 0,
+      peakStartAt: 0,
+      peakEndScore: 0,
+      peakEndAt: 0,
+      lastStartNearLogAt: 0,
+      lastEndNearLogAt: 0,
       vuLevel: 0,
 
       // Spotify state
@@ -1895,7 +1844,8 @@
       state.skippedTrackRaw = "";
       state.liveStartScore = 0;
       state.liveEndScore = 0;
-      resetAiTracking();
+      state.peakStartScore = 0;
+      state.peakEndScore = 0;
 
       const st = getCurrentStation();
       $("selStationFront").value = st.id;
@@ -1968,7 +1918,6 @@
 
         const silentSink = state.audioCtx.createGain();
         silentSink.gain.value = 0;
-        state.silentSinkNode = silentSink;
 
         state.radioSourceNode.connect(state.analyserNode);
         state.analyserNode.connect(silentSink);
@@ -1979,330 +1928,11 @@
 
         buildLogBandMap(state.audioCtx.sampleRate, state.analyserNode.frequencyBinCount);
         state.webAudioOk = true;
-        setupAiAudioTap(silentSink);
-        addLog("Web Audio API actief (VU-meter + live AI- & jingle-luisteraar gereed).", "ok");
+        addLog("Web Audio API actief (VU-meter + live jingle-luisteraar gereed).", "ok");
       } catch (e) {
         state.webAudioOk = false;
         addLog("Web Audio fallback actief: " + e.message, "warn");
       }
-    }
-
-    /* =========================================================================
-       LIVE AI AUDIO CLASSIFIER (GOOGLE MEDIAPIPE YAMNET — PRE-FADE 16KHZ TAP)
-       ========================================================================= */
-    const aiPcmRing = new Float32Array(16000);
-    let aiPcmFilled = 0;
-
-    const AI_SPEECH_CATS = new Set([
-      "Speech", "Male speech, man speaking", "Female speech, woman speaking",
-      "Child speech, kid speaking", "Conversation", "Narration, monologue",
-      "Speech synthesizer", "Chatter", "Radio", "Television"
-    ]);
-
-    function isCoreMusicCategory(name) {
-      if (!name) return false;
-      if (name === "Background music" || name === "Jingle (music)") return false;
-      if (
-        name === "Music" || name === "Singing" || name === "Song" || name === "Vocal music" ||
-        name === "Choir" || name === "Orchestra" || name === "Musical instrument" ||
-        name === "Guitar" || name === "Electric guitar" || name === "Acoustic guitar" ||
-        name === "Bass guitar" || name === "Piano" || name === "Keyboard (musical)" ||
-        name === "Synthesizer" || name === "Drum" || name === "Drum kit" || name === "Percussion" ||
-        name === "Rhythm and blues" || name === "Disco" || name === "Jazz" || name === "Reggae" ||
-        name === "Funk" || name === "Blues" || name === "Opera"
-      ) return true;
-      return name.endsWith(" music") || name.includes(" music ");
-    }
-
-    function resetAiTracking() {
-      aiPcmFilled = 0;
-      state.aiMusicEma = 0;
-      state.aiSpeechEma = 0;
-      state.aiNonMusicSince = 0;
-      state.aiMusicSince = 0;
-      state.aiTopLabels = "";
-    }
-
-    async function setupAiAudioTap(silentSink) {
-      if (!state.audioCtx || !state.radioSourceNode || state.aiTapNode) return;
-      const inRate = state.audioCtx.sampleRate || 48000;
-
-      if (state.audioCtx.audioWorklet && typeof AudioWorkletNode !== "undefined") {
-        try {
-          const workletCode = `
-            class MrmPcmTapProcessor extends AudioWorkletProcessor {
-              constructor(options) {
-                super();
-                this.inRate = (options.processorOptions && options.processorOptions.inRate) || sampleRate || 48000;
-                this.step = Math.max(1, this.inRate / 16000);
-                this.inBuf = new Float32Array(2048);
-                this.inLen = 0;
-                this.outBuf = new Float32Array(4000);
-                this.outLen = 0;
-              }
-              process(inputs) {
-                const inp = inputs[0];
-                if (!inp || !inp[0] || !inp[0].length) return true;
-                const ch0 = inp[0];
-                const ch1 = inp.length > 1 ? inp[1] : null;
-                let srcOff = 0;
-                while (srcOff < ch0.length) {
-                  const take = Math.min(ch0.length - srcOff, this.inBuf.length - this.inLen);
-                  if (ch1) {
-                    for (let i = 0; i < take; i++) {
-                      this.inBuf[this.inLen + i] = (ch0[srcOff + i] + ch1[srcOff + i]) * 0.5;
-                    }
-                  } else {
-                    this.inBuf.set(ch0.subarray(srcOff, srcOff + take), this.inLen);
-                  }
-                  this.inLen += take;
-                  srcOff += take;
-                  if (this.inLen >= 1920) {
-                    let pos = 0;
-                    while (pos + this.step <= this.inLen) {
-                      const i0 = Math.floor(pos);
-                      const i1 = Math.max(i0 + 1, Math.min(this.inLen, Math.floor(pos + this.step)));
-                      let sum = 0;
-                      for (let i = i0; i < i1; i++) sum += this.inBuf[i];
-                      this.outBuf[this.outLen++] = sum / (i1 - i0);
-                      pos += this.step;
-                      if (this.outLen >= this.outBuf.length) {
-                        const copy = this.outBuf.slice(0);
-                        this.port.postMessage(copy, [copy.buffer]);
-                        this.outLen = 0;
-                      }
-                    }
-                    const consumed = Math.floor(pos);
-                    const rem = this.inLen - consumed;
-                    if (rem > 0) this.inBuf.copyWithin(0, consumed, this.inLen);
-                    this.inLen = rem;
-                  }
-                }
-                return true;
-              }
-            }
-            registerProcessor("mrm-pcm-tap", MrmPcmTapProcessor);
-          `;
-          const blob = new Blob([workletCode], { type: "application/javascript" });
-          const blobUrl = URL.createObjectURL(blob);
-          try {
-            await state.audioCtx.audioWorklet.addModule(blobUrl);
-          } finally {
-            URL.revokeObjectURL(blobUrl);
-          }
-          const node = new AudioWorkletNode(state.audioCtx, "mrm-pcm-tap", {
-            numberOfInputs: 1,
-            numberOfOutputs: 1,
-            processorOptions: { inRate }
-          });
-          node.port.onmessage = (ev) => {
-            if (ev.data && ev.data.length) onAiPcm16kChunk(ev.data);
-          };
-          state.radioSourceNode.connect(node);
-          node.connect(silentSink);
-          state.aiTapNode = node;
-          return;
-        } catch (e) {
-          addLog("AudioWorklet fallback naar ScriptProcessor: " + e.message, "warn");
-        }
-      }
-
-      try {
-        const sp = state.audioCtx.createScriptProcessor(4096, 1, 1);
-        const step = Math.max(1, inRate / 16000);
-        sp.onaudioprocess = (ev) => {
-          if (!state.poweredOn || state.usingPlainAudio || !state.settings.aiEnabled) return;
-          const input = ev.inputBuffer.getChannelData(0);
-          const outCount = Math.floor(input.length / step);
-          if (outCount <= 0) return;
-          const out = new Float32Array(outCount);
-          for (let o = 0; o < outCount; o++) {
-            const i0 = Math.floor(o * step);
-            const i1 = Math.max(i0 + 1, Math.min(input.length, Math.floor((o + 1) * step)));
-            let sum = 0;
-            for (let i = i0; i < i1; i++) sum += input[i];
-            out[o] = sum / (i1 - i0);
-          }
-          onAiPcm16kChunk(out);
-        };
-        state.radioSourceNode.connect(sp);
-        sp.connect(silentSink);
-        state.aiTapNode = sp;
-      } catch (e) {
-        addLog("Kon AI audio-tap niet koppelen: " + e.message, "warn");
-      }
-    }
-
-    async function initAiClassifier() {
-      if (!state.settings.aiEnabled || state.aiReady || state.aiLoading) return;
-      state.aiLoading = true;
-      state.aiError = "";
-      updateAiUi();
-      addLog("🧠 AI Audio-model (Google YAMNet) laden…", "ok");
-
-      try {
-        const mod = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@0.10.14/+esm");
-        const FilesetResolver = mod.FilesetResolver || (mod.default && mod.default.FilesetResolver);
-        const AudioClassifier = mod.AudioClassifier || (mod.default && mod.default.AudioClassifier);
-        if (!FilesetResolver || !AudioClassifier) throw new Error("AudioClassifier export niet gevonden");
-
-        const audioTasks = await FilesetResolver.forAudioTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@0.10.14/wasm"
-        );
-        state.aiClassifier = await AudioClassifier.createFromOptions(audioTasks, {
-          baseOptions: {
-            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite"
-          },
-          maxResults: 15,
-          scoreThreshold: 0.02
-        });
-        state.aiReady = true;
-        addLog("🧠 Live AI Audio-detectie (YAMNet) actief! Luistert direct mee naar muziek vs. reclame.", "ok");
-      } catch (e) {
-        state.aiError = e.message || "Laden mislukt";
-        addLog("AI Audio-model kon niet laden (ICY/Jingle/Timer blijven werken): " + state.aiError, "warn");
-      } finally {
-        state.aiLoading = false;
-        updateAiUi();
-      }
-    }
-
-    function onAiPcm16kChunk(chunk) {
-      if (!state.poweredOn || state.usingPlainAudio || !state.settings.aiEnabled) return;
-      const len = chunk.length;
-      if (len >= 16000) {
-        aiPcmRing.set(chunk.subarray(len - 16000), 0);
-        aiPcmFilled = 16000;
-      } else {
-        aiPcmRing.copyWithin(0, len);
-        aiPcmRing.set(chunk, 16000 - len);
-        aiPcmFilled = Math.min(16000, aiPcmFilled + len);
-      }
-      if (aiPcmFilled >= 16000 && state.aiReady && !state.aiBusy && Date.now() - state.aiLastInferAt >= 1200) {
-        runAiInference();
-      }
-    }
-
-    function runAiInference() {
-      if (!state.aiClassifier || state.aiBusy) return;
-      state.aiBusy = true;
-      state.aiLastInferAt = Date.now();
-      try {
-        let sumSq = 0;
-        for (let i = 0; i < aiPcmRing.length; i++) sumSq += aiPcmRing[i] * aiPcmRing[i];
-        const rms = Math.sqrt(sumSq / aiPcmRing.length);
-        if (rms < 0.0025) return; // Stream silent/buffering
-
-        const buf = new Float32Array(aiPcmRing);
-        const results = state.aiClassifier.classify(buf, 16000);
-        const cats = results && results[0] && results[0].classifications && results[0].classifications[0]
-          ? results[0].classifications[0].categories
-          : [];
-        if (!cats.length) return;
-
-        let rawMusic = 0;
-        let rawSpeech = 0;
-        for (const c of cats) {
-          const name = c.categoryName || c.displayName || "";
-          const sc = c.score || 0;
-          if (isCoreMusicCategory(name)) {
-            if (sc > rawMusic) rawMusic = sc;
-          } else if (name === "Background music" || name === "Jingle (music)") {
-            if (sc * 0.35 > rawMusic) rawMusic = sc * 0.35;
-          }
-          if (AI_SPEECH_CATS.has(name) && sc > rawSpeech) {
-            rawSpeech = sc;
-          }
-        }
-
-        state.aiMusicEma = state.aiMusicEma * 0.55 + rawMusic * 0.45;
-        state.aiSpeechEma = state.aiSpeechEma * 0.55 + rawSpeech * 0.45;
-        state.aiTopLabels = cats
-          .slice(0, 3)
-          .map((c) => `${c.categoryName || c.displayName} (${Math.round((c.score || 0) * 100)}%)`)
-          .join(", ");
-
-        const nowMs = Date.now();
-        const hearsMusic = state.aiMusicEma >= 0.46 && (state.aiMusicEma >= state.aiSpeechEma * 1.1 || state.aiMusicEma >= 0.68);
-        const hearsNonMusic = (state.aiSpeechEma >= 0.38 && state.aiSpeechEma >= state.aiMusicEma * 1.05) || (state.aiMusicEma < 0.25 && rms >= 0.01);
-
-        if (hearsNonMusic) {
-          if (!state.aiNonMusicSince) state.aiNonMusicSince = nowMs;
-          state.aiMusicSince = 0;
-        } else if (hearsMusic) {
-          if (!state.aiMusicSince) state.aiMusicSince = nowMs;
-          state.aiNonMusicSince = 0;
-        } else {
-          if (state.aiMusicEma < 0.35) state.aiMusicSince = 0;
-          if (state.aiMusicEma > 0.52) state.aiNonMusicSince = 0;
-        }
-      } catch (e) {
-        addLog("AI audio-analyse fout: " + e.message, "warn");
-      } finally {
-        state.aiBusy = false;
-      }
-    }
-
-    function updateAiUi() {
-      const dot = $("dotAi");
-      const lbl = $("lblAi");
-      const mPct = Math.round(state.aiMusicEma * 100);
-      const sPct = Math.round(state.aiSpeechEma * 100);
-      $("lblAiMusic").textContent = mPct + "%";
-      $("barAiMusic").style.width = mPct + "%";
-      $("lblAiSpeech").textContent = sPct + "%";
-      $("barAiSpeech").style.width = sPct + "%";
-
-      if (!state.settings.aiEnabled) {
-        dot.className = "dot";
-        lbl.textContent = "AI: Uit";
-        $("lblAiTop").textContent = "AI Audio-detectie staat uit.";
-        return;
-      }
-      if (!state.poweredOn) {
-        dot.className = "dot";
-        lbl.textContent = "AI: Stand-by";
-        $("lblAiTop").textContent = "AI wacht tot de radio gestart wordt…";
-        return;
-      }
-      if (state.usingPlainAudio || !state.webAudioOk) {
-        dot.className = "dot on-blue";
-        lbl.textContent = "AI: Geen CORS";
-        $("lblAiTop").textContent = "Deze zender laat geen browser audio-analyse (CORS) toe.";
-        return;
-      }
-      if (state.aiLoading) {
-        dot.className = "dot on-amber";
-        lbl.textContent = "AI: Laden…";
-        $("lblAiTop").textContent = "Google YAMNet model downloaden (eenmalig, ~4 MB)…";
-        return;
-      }
-      if (state.aiError) {
-        dot.className = "dot on-red";
-        lbl.textContent = "AI: Fout";
-        $("lblAiTop").textContent = "Kon AI-model niet laden: " + state.aiError;
-        return;
-      }
-      if (!state.aiReady) {
-        dot.className = "dot on-amber";
-        lbl.textContent = "AI: Starten…";
-        return;
-      }
-
-      if (state.aiNonMusicSince > 0) {
-        const sec = Math.floor((Date.now() - state.aiNonMusicSince) / 1000);
-        dot.className = sec >= Math.max(2, state.settings.aiAdSec - 3) ? "dot on-red" : "dot on-amber";
-        lbl.textContent = `AI: Spraak ${sPct}% (${sec}s)`;
-      } else if (state.aiMusicSince > 0 || mPct >= 45) {
-        dot.className = "dot on-green";
-        lbl.textContent = `AI: Muziek ${mPct}%`;
-      } else {
-        dot.className = "dot on-amber";
-        lbl.textContent = "AI: Luistert…";
-      }
-      $("lblAiTop").textContent = state.aiTopLabels
-        ? "Live gehoord: " + state.aiTopLabels
-        : "AI luistert live naar de radiostream…";
     }
 
     function setRadioOutputGain(linear0to1) {
@@ -2380,10 +2010,10 @@
     function computeTemplateScore(template) {
       if (!template || !template.frames || !template.frames.length) return 0;
       const T = template.frames.length, R = state.ringFrames.length;
-      if (R < T + 2) return 0;
+      if (R < T + 4) return 0;
 
       let best = 0;
-      for (let shift = 0; shift <= 2; shift++) {
+      for (let shift = 0; shift <= 4; shift++) {
         const startIdx = R - T - shift;
         let dot = 0, valid = 0;
         for (let f = 0; f < T; f++) {
@@ -2617,6 +2247,30 @@
       }
     }
 
+    function updateIcySyncInfo() {
+      const el = $("lblIcySyncInfo");
+      if (!el) return;
+      const delaySec = Math.max(0, Math.min(30, parseInt(state.settings.icyDelaySec, 10) || 0));
+      $("lblIcyDelayVal").textContent = delaySec === 0 ? "0 sec (direct)" : `${delaySec} sec`;
+      if (!state.poweredOn) {
+        el.textContent = "Start de radio om live ICY-sync te zien.";
+        return;
+      }
+      const st = getCurrentStation();
+      if (!st.icy) {
+        el.textContent = `${st.name} stuurt geen publieke ICY-titels mee (gebruik Jingle, Nieuws of timer).`;
+        return;
+      }
+      const liveTxt = state.lastRawIcyLive === null ? "wacht…" : (state.lastRawIcyLive || "(leeg)");
+      const shownTxt = state.lastIcyRaw === null ? "wacht…" : (state.lastIcyRaw || "(leeg)");
+      if (state.icyQueue.length) {
+        const nextIn = Math.max(1, Math.ceil((state.icyQueue[0].applyAt - Date.now()) / 1000));
+        el.textContent = `Live-rand: "${liveTxt}" (komt over ${nextIn}s op scherm) · Nu zichtbaar: "${shownTxt}"`;
+      } else {
+        el.textContent = `Live & scherm gelijk: "${shownTxt}" (vertraging: ${delaySec}s)`;
+      }
+    }
+
     function processIcyQueue() {
       if (!state.icyQueue.length) return;
       const nowMs = Date.now();
@@ -2624,14 +2278,6 @@
         const item = state.icyQueue.shift();
         applyIcyMetadata(item.raw, true);
       }
-    }
-
-    function flushQueuedIcyMusicNow() {
-      // Called when live AI already hears music before the ICY delay timer finishes
-      if (!state.icyQueue.length) return;
-      const latest = state.icyQueue[state.icyQueue.length - 1];
-      state.icyQueue = [];
-      applyIcyMetadata(latest.raw, false);
     }
 
     function getPendingNextMusicEtaSec() {
@@ -2767,7 +2413,6 @@
       } else if (!newsNow && prevNews) {
         state.skipThisNewsBlock = false;
         if (state.lastIcyClass !== "music") state.nonMusicSince = Date.now();
-        state.aiNonMusicSince = 0;
         addLog("📰 Nieuwsblok afgelopen — reclamedetectie weer actief.", "news");
         updateAllUi();
       }
@@ -2796,20 +2441,28 @@
         }
       }
 
-      // 1. Live Jingle Matching
-      if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length > 55) {
+      // 1. Live Jingle Matching (met 60s piek-meter + log voor makkelijk afstellen)
+      const nowMs = Date.now();
+      if (nowMs - state.peakStartAt > 60000) state.peakStartScore = 0;
+      if (nowMs - state.peakEndAt > 60000) state.peakEndScore = 0;
+
+      if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length > 58) {
         if (jingles.start) {
           const score = computeTemplateScore(jingles.start);
           state.liveStartScore = score;
+          if (score > state.peakStartScore) { state.peakStartScore = score; state.peakStartAt = nowMs; }
+          if (score >= 0.60 && score < thresh && nowMs - state.lastStartNearLogAt > 15000) {
+            state.lastStartNearLogAt = nowMs;
+            addLog(`🎯 Start-jingle bijna-match: ${Math.round(score * 100)}% (drempel staat op ${s.jingleThreshold}%).`, "ok");
+          }
           if (
             score >= thresh &&
-            Date.now() - state.lastStartMatchTime > 20000 &&
+            nowMs - state.lastStartMatchTime > 20000 &&
             state.mode === "auto" &&
             s.detectMode !== "timer" &&
-            s.detectMode !== "ai" &&
             state.activeSource === "radio"
           ) {
-            state.lastStartMatchTime = Date.now();
+            state.lastStartMatchTime = nowMs;
             const pct = Math.round(score * 100);
             addLog(`🎯 Reclame-start jingle herkend (${pct}%) op ${st.shortName} → Spotify!`, "ad");
             switchToSource("spotify", `Jingle (${pct}%)`);
@@ -2820,15 +2473,20 @@
         if (jingles.end) {
           const score = computeTemplateScore(jingles.end);
           state.liveEndScore = score;
+          if (score > state.peakEndScore) { state.peakEndScore = score; state.peakEndAt = nowMs; }
+          if (score >= 0.60 && score < thresh && nowMs - state.lastEndNearLogAt > 15000) {
+            state.lastEndNearLogAt = nowMs;
+            addLog(`🎯 Eind-jingle bijna-match: ${Math.round(score * 100)}% (drempel staat op ${s.jingleThreshold}%).`, "ok");
+          }
           if (
             score >= thresh &&
-            Date.now() - state.lastEndMatchTime > 20000 &&
+            nowMs - state.lastEndMatchTime > 20000 &&
             (state.mode === "auto" || state.manualAdOneShot) &&
             !state.skipTrackMode &&
             state.activeSource === "spotify" &&
-            Date.now() - state.adStartedAt > 15000
+            nowMs - state.adStartedAt > 15000
           ) {
-            state.lastEndMatchTime = Date.now();
+            state.lastEndMatchTime = nowMs;
             const pct = Math.round(score * 100);
             addLog(`🎯 Reclame-einde jingle herkend (${pct}%) → terug naar ${st.shortName}!`, "ok");
             state.manualAdOneShot = false;
@@ -2842,56 +2500,11 @@
         state.liveEndScore = 0;
       }
 
-      // 2. Live AI Audio Detection (Google YAMNet — 100% synchroon met echte audio!)
       const inWindow = isInConfiguredAdWindow(now);
       if (!inWindow) state.suppressWindowUntilOutOfWindow = false;
 
-      if (
-        s.aiEnabled &&
-        state.aiReady &&
-        !state.usingPlainAudio &&
-        (s.detectMode === "smart" || s.detectMode === "ai")
-      ) {
-        const aiAdMs = Math.max(4, parseInt(s.aiAdSec, 10) || 8) * 1000;
-        const aiMusicMs = Math.max(2, parseInt(s.aiMusicReturnSec, 10) || 5) * 1000;
-
-        // 2a. Radio -> Spotify zodra AI lang genoeg spraak/reclame hoort
-        if (
-          state.mode === "auto" &&
-          state.activeSource === "radio" &&
-          state.aiNonMusicSince > 0 &&
-          Date.now() - state.aiNonMusicSince >= aiAdMs &&
-          (!s.aiWindowOnly || (inWindow && !state.suppressWindowUntilOutOfWindow))
-        ) {
-          const sPct = Math.round(state.aiSpeechEma * 100);
-          addLog(`🧠 AI hoort ${Math.round(aiAdMs / 1000)}s reclame/spraak (${sPct}%) op ${st.shortName} → Spotify!`, "ad");
-          state.aiMusicSince = 0;
-          switchToSource("spotify", `🧠 AI: Reclame (${sPct}%)`);
-          return;
-        }
-
-        // 2b. Spotify -> Radio zodra AI weer echte muziek hoort (NIET tijdens ⏭ Skip-plaat!)
-        if (
-          state.activeSource === "spotify" &&
-          !state.skipTrackMode &&
-          (state.mode === "auto" || state.manualAdOneShot) &&
-          Date.now() - state.adStartedAt > 15000 &&
-          state.aiMusicSince > 0 &&
-          Date.now() - state.aiMusicSince >= aiMusicMs
-        ) {
-          const mPct = Math.round(state.aiMusicEma * 100);
-          addLog(`🧠 AI hoort weer live muziek (${mPct}%) op ${st.shortName} → direct terug naar radio!`, "ok");
-          flushQueuedIcyMusicNow();
-          state.manualAdOneShot = false;
-          state.suppressWindowUntilOutOfWindow = true;
-          state.aiNonMusicSince = 0;
-          switchToSource("radio", `🧠 AI: Muziek terug (${mPct}%)`);
-          return;
-        }
-      }
-
       if (state.activeSource === "spotify" && !state.skipTrackMode && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
-        const elapsedMin = (Date.now() - state.adStartedAt) / 60000;
+        const elapsedMin = (nowMs - state.adStartedAt) / 60000;
         if (elapsedMin >= s.maxAdMinutes && !(s.detectMode === "timer" && inWindow)) {
           addLog(`Max. reclameduur (${s.maxAdMinutes} min) bereikt → terug naar ${st.shortName}.`, "ok");
           state.manualAdOneShot = false;
@@ -3508,7 +3121,8 @@
         await pauseSpotifyNow();
         state.needlePos = 0.5;
         state.vuLevel = 0;
-        resetAiTracking();
+        state.peakStartScore = 0;
+        state.peakEndScore = 0;
         addLog("Radio Mixer uitgeschakeld.");
         updateAllUi();
         return;
@@ -3526,19 +3140,15 @@
       state.skippedTrackRaw = "";
       state.activeSource = "radio";
       state.needlePos = 0.08;
-      resetAiTracking();
 
       startRadioStream(false);
-      if (state.settings.aiEnabled && !state.usingPlainAudio && state.webAudioOk) {
-        initAiClassifier();
-      }
       if (st.icy) {
         startIcyPolling();
       } else {
         $("dotIcy").className = "dot on-blue";
         $("lblIcy").textContent = "ICY: N.v.t.";
         $("radioTrackTitle").textContent = st.name + " Live";
-        $("radioTrackArtist").textContent = st.cors ? "Live AI, VU-meter & jingle-detectie actief" : "Nieuws, timer & ⚡ RECLAME!-knop actief";
+        $("radioTrackArtist").textContent = st.cors ? "VU-meter & jingle-detectie actief" : "Nieuws, timer & ⚡ RECLAME!-knop actief";
       }
       addLog(`${st.name} gestart — luisteren maar!`, "ok");
       updateAllUi();
@@ -3589,9 +3199,6 @@
           addLog("Radio stream kon niet starten: " + err.message, "warn");
           showToast("Klik nogmaals op START om audio toe te staan.");
         });
-      }
-      if (!usePlain && state.settings.aiEnabled && state.webAudioOk && !state.aiReady && !state.aiLoading) {
-        initAiClassifier();
       }
       updateStationLabels();
     }
@@ -3846,9 +3453,8 @@
         state.skipTrackMode ? "⏭ Plaat overgeslagen (terug bij volgend nummer)" :
         state.manualAdOneShot ? "Reclame-skip (terug bij nieuws of volgende plaat)" :
         state.mode === "override" ? "Handmatige Override" :
-        state.settings.detectMode === "smart" ? "Slim Auto (AI + ICY + Jingle)" :
-        state.settings.detectMode === "ai" ? "Live AI Audio" :
-        state.settings.detectMode === "jingle" ? "Jingle + ICY" : "Klassieke Timer";
+        state.settings.detectMode === "smart" ? "Slim Auto (ICY Sync + Jingle)" :
+        state.settings.detectMode === "jingle" ? "Jingle + ICY Sync" : "Klassieke Timer";
 
       const etaSec = state.activeSource === "spotify" ? getPendingNextMusicEtaSec() : 0;
 
@@ -3863,7 +3469,7 @@
           $("statusText").textContent = `⏭ Plaat overgeslagen → Spotify actief tot de volgende plaat op ${st.shortName} begint`;
         } else {
           $("statusText").textContent = state.spotifyConnected
-            ? `Spotify actief (${state.adTriggerReason || modeName}) · wacht op muziek of nieuws`
+            ? `Spotify actief (${state.adTriggerReason || modeName}) · wacht op volgende plaat of nieuws`
             : `${st.shortName} gedempt tijdens reclame (${state.adTriggerReason || modeName}) · koppel Spotify`;
         }
       } else {
@@ -3874,7 +3480,7 @@
       updateKnobVisuals();
       renderSpotifyTrackCard();
       updateLikeButtonState();
-      updateAiUi();
+      updateIcySyncInfo();
     }
 
     function updateClockAndMeters() {
@@ -3910,11 +3516,15 @@
 
       const sp = Math.round(state.liveStartScore * 100);
       const ep = Math.round(state.liveEndScore * 100);
+      const spPeak = Math.round(state.peakStartScore * 100);
+      const epPeak = Math.round(state.peakEndScore * 100);
       $("lblStartScore").textContent = sp + "%";
       $("barStartScore").style.width = sp + "%";
+      $("lblStartPeak").textContent = spPeak > 0 ? `(Piek: ${spPeak}%)` : "";
       $("lblEndScore").textContent = ep + "%";
       $("barEndScore").style.width = ep + "%";
-      updateAiUi();
+      $("lblEndPeak").textContent = epPeak > 0 ? `(Piek: ${epPeak}%)` : "";
+      updateIcySyncInfo();
     }
 
     /* =========================================================================
@@ -3965,8 +3575,7 @@
       return {
         theme: s.theme, stationId: s.stationId, spotifyClientId: s.spotifyClientId,
         playlistUri: s.playlistUri, customPlaylistLabel: s.customPlaylistLabel, shuffle: s.shuffle,
-        detectMode: s.detectMode, aiEnabled: s.aiEnabled, aiWindowOnly: s.aiWindowOnly,
-        aiAdSec: s.aiAdSec, aiMusicReturnSec: s.aiMusicReturnSec, icyDelaySec: s.icyDelaySec,
+        detectMode: s.detectMode, icyDelaySec: s.icyDelaySec,
         returnForNews: s.returnForNews, newsDurationMin: s.newsDurationMin,
         returnForHalfNews: s.returnForHalfNews, halfNewsDurationMin: s.halfNewsDurationMin,
         returnOnNewTrack: s.returnOnNewTrack, icyWindowOnly: s.icyWindowOnly,
@@ -4011,11 +3620,8 @@
       $("chkReturnHalfNews").checked = !!s.returnForHalfNews;
       $("inpHalfNewsMin").value = s.halfNewsDurationMin;
 
-      $("chkAiEnabled").checked = !!s.aiEnabled;
-      $("chkAiWindowOnly").checked = !!s.aiWindowOnly;
-      $("inpAiAdSec").value = s.aiAdSec;
-      $("inpAiMusicSec").value = s.aiMusicReturnSec;
-      $("inpIcyDelay").value = s.icyDelaySec;
+      $("rngIcyDelay").value = s.icyDelaySec;
+      updateIcySyncInfo();
 
       $("selDetectMode").value = s.detectMode;
       $("chkReturnOnNewTrack").checked = !!s.returnOnNewTrack;
@@ -4193,24 +3799,23 @@
       bindSetting("inpNewsMin", "newsDurationMin", (v) => Math.max(1, Math.min(6, parseFloat(v) || 2.8)));
       bindSetting("chkReturnHalfNews", "returnForHalfNews");
       bindSetting("inpHalfNewsMin", "halfNewsDurationMin", (v) => Math.max(1, Math.min(4, parseFloat(v) || 1.5)));
-      $("chkAiEnabled").addEventListener("change", (e) => {
-        state.settings.aiEnabled = e.target.checked;
+      const setIcyDelay = (sec) => {
+        const clamped = Math.max(0, Math.min(30, parseInt(sec, 10) || 0));
+        state.settings.icyDelaySec = clamped;
+        $("rngIcyDelay").value = clamped;
         saveSettings();
-        if (state.settings.aiEnabled) {
-          if (state.poweredOn && !state.usingPlainAudio && state.webAudioOk) initAiClassifier();
-        } else {
-          resetAiTracking();
+        if (state.poweredOn && getCurrentStation().icy) {
+          $("lblIcy").textContent = clamped > 0 ? `ICY: Sync -${clamped}s` : "ICY: Live";
         }
-        updateAiUi();
-      });
-      bindSetting("chkAiWindowOnly", "aiWindowOnly");
-      bindSetting("inpAiAdSec", "aiAdSec", (v) => Math.max(4, Math.min(30, parseInt(v, 10) || 8)));
-      bindSetting("inpAiMusicSec", "aiMusicReturnSec", (v) => Math.max(2, Math.min(20, parseInt(v, 10) || 5)));
-      bindSetting("inpIcyDelay", "icyDelaySec", (v) => Math.max(0, Math.min(30, parseInt(v, 10) || 0)));
+        updateIcySyncInfo();
+      };
+      $("rngIcyDelay").addEventListener("input", (e) => setIcyDelay(e.target.value));
+      $("btnIcyMinus").addEventListener("click", () => setIcyDelay((parseInt(state.settings.icyDelaySec, 10) || 0) - 2));
+      $("btnIcyPlus").addEventListener("click", () => setIcyDelay((parseInt(state.settings.icyDelaySec, 10) || 0) + 2));
       bindSetting("selDetectMode", "detectMode");
       bindSetting("chkReturnOnNewTrack", "returnOnNewTrack");
       bindSetting("chkIcyWindowOnly", "icyWindowOnly");
-      bindSetting("inpIcyGrace", "icyGraceSec", (v) => Math.max(3, Math.min(90, parseInt(v, 10) || 12)));
+      bindSetting("inpIcyGrace", "icyGraceSec", (v) => Math.max(2, Math.min(90, parseInt(v, 10) || 5)));
       bindSetting("inpMaxAdMin", "maxAdMinutes", (v) => Math.max(2, Math.min(20, parseInt(v, 10) || 9)));
       bindSetting("chkFallbackTimer", "fallbackTimer");
       bindSetting("inpStart1", "start1", (v) => ((parseInt(v, 10) || 0) % 60 + 60) % 60);
@@ -4292,7 +3897,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v3.5 gereed (standaard: ${getCurrentStation().name} · Thema: ${state.settings.theme} · Live AI Audio klaar).`, "ok");
+      addLog(`Martin's Radio Mixer v3.6 gereed (standaard: ${getCurrentStation().name} · Thema: ${state.settings.theme} · ICY Sync + Jingle).`, "ok");
     }
 
     boot();

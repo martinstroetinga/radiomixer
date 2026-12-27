@@ -1,17 +1,15 @@
-# 📻 Martin's Radio Mixer v3.5 (Nederlandse Radio × Spotify Premium × Live AI)
+# 📻 Martin's Radio Mixer v3.6 (Nederlandse Radio × Spotify Premium)
 
-Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2**), **Live AI Audio-detectie (Google YAMNet)** die direct in de browser naar muziek vs. reclame luistert, **⏭ Skip irritant radio-nummer**, **ICY sync-vertraging**, **4 schakelbare retro-thema's** (waaronder een verlichte **1955 Jukebox** met lopende lichtjes), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏮/⏭ overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
+Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2**), **ICY Sync-vertraging** (zodat titels, **♡ Like**, **⏭ Skip** en reclame-terugkeer exact gelijk lopen met je geluid), **🎯 Reclame-Jingle herkenner** met piek-meter, **4 schakelbare retro-thema's** (waaronder een verlichte **1955 Jukebox** met lopende lichtjes), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏮/⏭ overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
 
 ---
 
 ## Wat zit erin?
-- **🧠 Live AI Audio-detectie (Google YAMNet — nieuw in v3.5!):**
-  - Luistert direct in je browser naar het echte radiogeluid (100% synchroon, óók stil op de achtergrond tijdens Spotify) en herkent live **🎵 Muziek** vs. **🗣️ Spraak / Reclame** — zonder dat je eerst een jingle hoeft in te leren.
-  - Standaard gekoppeld aan de reclamevensters zodat normaal DJ-gepraat niet onbedoeld wordt overgeslagen (naar wens vrij aan te passen).
-- **⏭ Skip irritant radio-nummer (nieuw in v3.5!):**
+- **📡 ICY Sync-vertraging + 🎯 Jingle-herkenner (v3.6):**
+  - Compenseert de stream-buffer van Icecast/browsers met een handige **0–30s schuif + −2s/+2s knoppen** (standaard 12s) en live vergelijking tussen live-rand en scherm.
+  - Perfecte samenwerking met de **Reclame-Jingle herkenner** (met 60s **Piek-score** om het Radio 2 Ster-pingeltje supermakkelijk af te stellen): jingle schakelt direct naar Spotify, ICY + sync-vertraging schakelt terug zodra de volgende plaat echt begint.
+- **⏭ Skip irritant radio-nummer:**
   - Eén klik op **⏭** naast het radio-nummer schakelt direct over naar Spotify en komt automatisch terug zodra de volgende plaat op de radio begint.
-- **⏱️ ICY Sync-vertraging (nieuw in v3.5!):**
-  - Compenseert standaard de ~12 seconden stream-buffer van Icecast/browsers zodat de getoonde radio-titel, **♡ Like** en **⏭ Skip** netjes gelijk lopen met wat je echt hoort (instelbaar 0–30 sec).
 - **🎨 4 Retro-thema's + 📐 Mini-speler:**
   - **🪵 Walnoot Vintage (1968)** — klassieke houten radio
   - **🎷 Retro Jukebox (1955)** — gewelfde Wurlitzer-kast met verlichte neon-rand en lopende lichtjes
