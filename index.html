@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Martin's Radio Mixer — Nederlandse Radio × Muziek</title>
+  <title>Martin's Radio Mixer — Nederlandse Radio × Spotify</title>
   <meta name="theme-color" content="#3a2615" />
-  <meta name="description" content="Retro Nederlandse radiomixer (standaard NPO Radio 2) met automatisch reclame-skippen naar Non-Stop muziek, YouTube, eigen MP3's of Spotify Premium, en automatisch terug voor het nieuws." />
+  <meta name="description" content="Retro Nederlandse radiomixer (standaard NPO Radio 2) met Spotify Premium integratie, nummer overslaan, live ICY-metadata, reclamejingle-herkenning en automatisch terug voor het nieuws." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a2615'/%3E%3Crect x='6' y='8' width='52' height='22' rx='5' fill='%23bba57b'/%3E%3Crect x='8' y='34' width='48' height='18' rx='4' fill='%231d130e' stroke='%23c5a76b' stroke-width='2'/%3E%3Ccircle cx='32' cy='43' r='4' fill='%23e0473c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,7 +52,7 @@
     /* Vintage Wooden Radio Cabinet */
     .cabinet {
       width: 100%;
-      max-width: 810px;
+      max-width: 800px;
       border-radius: 22px;
       padding: 16px;
       position: relative;
@@ -179,13 +179,12 @@
       white-space: nowrap;
     }
 
-    /* Front-Panel Vintage Station Preset Bar */
+    /* Clean Single Dropdown Station Bar */
     .station-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 8px 12px;
       border-radius: 10px;
       background: linear-gradient(180deg, #22150d 0%, #180f09 100%);
       border: 1.5px solid rgba(200, 168, 107, 0.35);
@@ -193,60 +192,26 @@
     }
 
     .station-bar-label {
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--brass);
-      margin-right: 2px;
-    }
-
-    .preset-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      flex: 1;
-    }
-
-    .preset-btn {
-      font-family: inherit;
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(200, 168, 107, 0.32);
-      background: linear-gradient(180deg, #3a2617 0%, #26180e 100%);
-      color: rgba(245, 219, 156, 0.85);
-      cursor: pointer;
-      transition: all 0.14s ease;
       white-space: nowrap;
-    }
-    .preset-btn:hover {
-      border-color: var(--brass-bright);
-      color: #fff6dc;
-      background: linear-gradient(180deg, #4f341f 0%, #332013 100%);
-    }
-    .preset-btn.active {
-      background: linear-gradient(180deg, #ffcf70 0%, #d89b32 100%);
-      color: #241407;
-      border-color: #fff0c2;
-      box-shadow: 0 0 12px rgba(255, 200, 92, 0.45);
-      font-weight: 800;
     }
 
     .station-select-front {
+      flex: 1;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 6px 9px;
-      border-radius: 6px;
+      padding: 7px 10px;
+      border-radius: 7px;
       border: 1px solid rgba(200, 168, 107, 0.5);
       background: #140c08;
       color: var(--brass-bright);
       outline: none;
       cursor: pointer;
-      min-width: 155px;
-      max-width: 210px;
     }
     .station-select-front:focus { border-color: var(--amber); }
 
@@ -347,7 +312,7 @@
       border: 1px solid rgba(255, 207, 112, 0.35);
       color: var(--brass-bright);
     }
-    .source-tag.is-music {
+    .source-tag.is-spotify {
       background: rgba(29, 185, 84, 0.16);
       border-color: rgba(29, 185, 84, 0.55);
       color: #8bf5ae;
@@ -411,7 +376,7 @@
       text-transform: uppercase;
     }
     .tuner-end.radio { color: var(--amber); }
-    .tuner-end.music { color: #6ef09c; }
+    .tuner-end.spotify { color: #6ef09c; }
 
     .tuner-needle {
       position: absolute;
@@ -464,14 +429,14 @@
       border-color: rgba(78, 161, 255, 0.7);
       background: rgba(78, 161, 255, 0.11);
     }
-    .np-card.active-music {
+    .np-card.active-spotify {
       border-color: rgba(29, 185, 84, 0.65);
       background: rgba(29, 185, 84, 0.1);
     }
 
     .np-art {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 6px;
       flex-shrink: 0;
       background: linear-gradient(135deg, #4b2d18, #22140b);
@@ -516,6 +481,41 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Spotify Inline Skip Controls */
+    .sp-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sp-ctrl-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(29, 185, 84, 0.55);
+      background: rgba(29, 185, 84, 0.16);
+      color: #a6f7c1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.14s, transform 0.08s, border-color 0.14s;
+    }
+    .sp-ctrl-btn:hover {
+      background: rgba(29, 185, 84, 0.32);
+      border-color: #7df2a5;
+      color: #fff;
+    }
+    .sp-ctrl-btn:active { transform: scale(0.95); }
+    .sp-ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
 
     .status-bar {
@@ -714,62 +714,6 @@
       color: #ffada4;
     }
 
-    /* Music Source Selector Cards */
-    .source-pills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .src-card {
-      font-family: inherit;
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1.5px solid rgba(200, 168, 107, 0.28);
-      background: rgba(255, 220, 150, 0.04);
-      color: var(--brass-bright);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .src-card:hover {
-      border-color: var(--brass);
-      background: rgba(255, 220, 150, 0.09);
-    }
-    .src-card.active {
-      border-color: var(--amber);
-      background: rgba(255, 200, 92, 0.14);
-      box-shadow: 0 0 12px rgba(255, 200, 92, 0.18);
-    }
-    .src-card .t {
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: block;
-    }
-    .src-card .s {
-      font-size: 0.66rem;
-      color: rgba(245, 219, 156, 0.72);
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* YouTube Mini Embed Box */
-    .yt-frame-wrap {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 16 / 9;
-      background: #0c0705;
-      border: 1px solid rgba(200, 168, 107, 0.35);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .yt-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     /* Collapsible Settings Drawer */
     .drawer {
       background: rgba(18, 11, 7, 0.78);
@@ -787,7 +731,7 @@
 
     .tab-btn {
       flex: 1;
-      min-width: 130px;
+      min-width: 125px;
       font-family: inherit;
       font-size: 0.74rem;
       font-weight: 700;
@@ -987,7 +931,6 @@
       .now-playing-grid { grid-template-columns: 1fr; }
       .deck { grid-template-columns: 1fr; justify-items: center; }
       .knob-group { flex-direction: row; width: auto; gap: 10px; }
-      .station-select-front { width: 100%; max-width: 100%; }
     }
   </style>
 </head>
@@ -1005,15 +948,14 @@
         <div class="vu-housing" title="Live geluidsniveau van de radiozender">
           <div class="vu-face">
             <canvas id="vuCanvas" width="220" height="80"></canvas>
-            <span class="vu-label" id="vuLabel">VU · NPO RADIO 2</span>
+            <span class="vu-label" id="vuLabel">VU · RADIO 2</span>
           </div>
         </div>
       </section>
 
-      <!-- Front-Panel Station Selector Bar -->
+      <!-- Clean Dropdown Station Selector -->
       <section class="station-bar" aria-label="Zenderkiezer">
-        <span class="station-bar-label">📻 Zender:</span>
-        <div class="preset-pills" id="presetPills"></div>
+        <label class="station-bar-label" for="selStationFront">📻 Radiozender:</label>
         <select class="station-select-front" id="selStationFront" aria-label="Kies radiozender"></select>
       </section>
 
@@ -1023,12 +965,12 @@
           <div class="pills">
             <span class="pill"><span class="dot" id="dotRadioConn"></span><span id="lblRadioConn">Radio: Uit</span></span>
             <span class="pill"><span class="dot" id="dotIcy"></span><span id="lblIcy">ICY: Wacht</span></span>
-            <span class="pill"><span class="dot" id="dotMusicConn"></span><span id="lblMusicConn">Reclame-muziek: Non-Stop</span></span>
+            <span class="pill"><span class="dot" id="dotSpotifyConn"></span><span id="lblSpotifyConn">Spotify: Niet gekoppeld</span></span>
           </div>
           <div class="leds">
             <span class="led-item"><span class="dot" id="ledRadio"></span>RAD</span>
             <span class="led-item"><span class="dot" id="ledAuto"></span>AUTO</span>
-            <span class="led-item"><span class="dot" id="ledMusic"></span>MUZ</span>
+            <span class="led-item"><span class="dot" id="ledSpotify"></span>SPT</span>
             <span class="led-item"><span class="dot" id="ledOverride"></span>OVR</span>
           </div>
         </div>
@@ -1043,7 +985,7 @@
           <div class="tuner-scale">
             <div class="tuner-ticks"></div>
             <span class="tuner-end radio" id="tunerRadioLabel">RADIO 2</span>
-            <span class="tuner-end music" id="tunerMusicLabel">NON-STOP</span>
+            <span class="tuner-end spotify">SPOTIFY</span>
             <div class="tuner-needle" id="tunerNeedle" style="left: 50%;"></div>
           </div>
         </div>
@@ -1062,15 +1004,19 @@
             </div>
           </div>
 
-          <div class="np-card" id="cardMusic">
-            <div class="np-art" id="musicArt">🎶</div>
+          <div class="np-card" id="cardSpotify">
+            <div class="np-art" id="spotifyArt">🎵</div>
             <div class="np-info">
               <div class="np-kicker">
-                <span id="musicCardKind">Non-Stop Muziek</span>
-                <span id="musicStateBadge">Stand-by</span>
+                <span>Spotify</span>
+                <span id="spotifyStateBadge">Gepauzeerd</span>
               </div>
-              <div class="np-title" id="musicTrackTitle">Radio 10 Non-Stop</div>
-              <div class="np-sub" id="musicTrackArtist">Direct klaar · geen account nodig</div>
+              <div class="np-title" id="spotifyTrackTitle">Koppel Spotify Premium</div>
+              <div class="np-sub" id="spotifyTrackArtist">Pauzeert automatisch bij radio &amp; nieuws</div>
+            </div>
+            <div class="sp-controls" aria-label="Spotify bediening">
+              <button class="sp-ctrl-btn" id="btnSpPrev" type="button" title="Vorig Spotify-nummer" disabled>⏮</button>
+              <button class="sp-ctrl-btn" id="btnSpNext" type="button" title="Volgend Spotify-nummer (overslaan)" disabled>⏭</button>
             </div>
           </div>
         </div>
@@ -1096,8 +1042,8 @@
           <button class="btn btn-power" id="btnPower" type="button">⏻ START</button>
           <button class="btn" id="btnRadio" type="button">📻 RADIO 2</button>
           <button class="btn active-mode" id="btnAuto" type="button">✨ AUTO</button>
-          <button class="btn" id="btnMusic" type="button">🎶 NON-STOP</button>
-          <button class="btn btn-ad" id="btnAdNow" type="button" title="Schakel nu naar muziek en automatisch terug bij het nieuws of de volgende plaat">⚡ RECLAME!</button>
+          <button class="btn" id="btnSpotify" type="button">🎵 SPOTIFY</button>
+          <button class="btn btn-ad" id="btnAdNow" type="button" title="Schakel nu naar Spotify en automatisch terug bij het nieuws of de volgende plaat">⚡ RECLAME!</button>
         </div>
 
         <div class="knob-group">
@@ -1113,96 +1059,25 @@
       <!-- Quick Action Strip -->
       <section class="quick-strip">
         <div class="quick-left">
-          <button class="mini-btn news-on" id="btnQuickNews" type="button" title="Schakel automatisch terug naar de radio als het nieuws op het hele uur begint">📰 Nieuws: AAN</button>
+          <button class="mini-btn spotify-cta" id="btnQuickSpotify" type="button">🎵 Verbind Spotify</button>
+          <button class="mini-btn news-on" id="btnQuickNews" type="button" title="Schakel automatisch terug naar de radio als het nieuws begint">📰 Nieuws: AAN</button>
           <button class="mini-btn" id="btnQuickLearnStart" type="button" title="Klik 1–2 sec nadat je de reclame-beginpingel hoorde">🎯 Leer start-pingel</button>
           <button class="mini-btn" id="btnQuickLearnEnd" type="button" title="Klik 1–2 sec nadat je de reclame-eindpingel hoorde">🎯 Leer eind-pingel</button>
         </div>
-        <button class="mini-btn" id="btnToggleDrawer" type="button">⚙️ Instellingen &amp; Muziekbron ▾</button>
+        <button class="mini-btn" id="btnToggleDrawer" type="button">⚙️ Instellingen &amp; Detectie ▾</button>
       </section>
 
       <!-- Collapsible Settings & Detection Drawer -->
       <section class="drawer" id="drawer">
         <div class="drawer-tabs">
-          <button class="tab-btn active" data-tab="tabMusic" type="button">🎵 Muziek tijdens reclame</button>
+          <button class="tab-btn active" data-tab="tabSpotify" type="button">🎵 Spotify</button>
           <button class="tab-btn" data-tab="tabDetect" type="button">🎯 Reclame &amp; Nieuws</button>
           <button class="tab-btn" data-tab="tabStation" type="button">📻 Zender &amp; Apparaten</button>
         </div>
 
-        <!-- TAB 1: MUZIEKBRON TIJDENS RECLAME -->
-        <div class="tab-panel active" id="tabMusic">
-          <div class="source-pills" id="sourceCards">
-            <button type="button" class="src-card" data-source="nonstop">
-              <span class="t">🎶 Non-Stop Zender</span>
-              <span class="s">Direct klaar · gratis · 0 inlog</span>
-            </button>
-            <button type="button" class="src-card" data-source="youtube">
-              <span class="t">🎬 YouTube Playlist</span>
-              <span class="s">Gratis · 0 inlog · echt pauzeren</span>
-            </button>
-            <button type="button" class="src-card" data-source="local">
-              <span class="t">📁 Eigen MP3's</span>
-              <span class="s">Gratis · 0 reclame · echt pauzeren</span>
-            </button>
-            <button type="button" class="src-card" data-source="spotify">
-              <span class="t">🎵 Spotify Premium</span>
-              <span class="s">Jouw Spotify-lijsten · echt pauzeren</span>
-            </button>
-          </div>
-
-          <!-- SOURCE PANEL A: NON-STOP -->
-          <div class="box source-panel" id="panelNonstop">
-            <h4>🎶 Reclamevrije Non-Stop Muziekzender (werkt direct voor iedereen!)</h4>
-            <label class="stack">
-              Kies welke non-stop zender speelt tijdens reclameblokken
-              <select id="selNonstop"></select>
-            </label>
-            <p class="hint">Geen account, geen Spotify en geen Client ID nodig — werkt op elke computer en telefoon met één klik op START.</p>
-          </div>
-
-          <!-- SOURCE PANEL B: YOUTUBE -->
-          <div class="box source-panel hidden" id="panelYoutube">
-            <h4>🎬 YouTube Afspeellijst (gratis, geen account, pauzeert op de seconde!)</h4>
-            <div class="field-grid" style="margin-bottom:0;">
-              <div>
-                <label class="stack">
-                  Plak een YouTube afspeellijst- of video-URL (bijv. met <span class="inline-code">list=PL...</span>)
-                  <input type="text" id="inpYtUrl" placeholder="https://www.youtube.com/playlist?list=..." />
-                </label>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-                  <button class="mini-btn spotify-cta" id="btnYtLoad" type="button">▶ Laad lijst</button>
-                  <button class="mini-btn" id="btnYtNext" type="button">⏭ Volgend nummer</button>
-                  <label class="row" style="margin:0 0 0 6px;">
-                    <input type="checkbox" id="chkYtShuffle" />
-                    <span>Shuffle</span>
-                  </label>
-                </div>
-                <p class="hint" id="ytStatusHint">Tip: maak op YouTube een (verborgen of openbare) afspeellijst en plak hier de link. Hij onthoudt de link voor de volgende keer!</p>
-              </div>
-              <div>
-                <div class="yt-frame-wrap">
-                  <div id="ytPlayerMount"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SOURCE PANEL C: LOCAL MP3 -->
-          <div class="box source-panel hidden" id="panelLocal">
-            <h4>📁 Eigen MP3 / Muziekbestanden (100% gratis &amp; reclamevrij)</h4>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-              <input type="file" id="inpLocalFiles" accept="audio/*" multiple class="hidden" />
-              <button class="mini-btn spotify-cta" id="btnPickLocal" type="button">📂 Kies muziekbestanden (MP3/M4A/WAV)…</button>
-              <button class="mini-btn" id="btnLocalNext" type="button">⏭ Volgende track</button>
-              <label class="row" style="margin:0;">
-                <input type="checkbox" id="chkLocalShuffle" />
-                <span>Shuffle</span>
-              </label>
-            </div>
-            <p class="hint" id="localFilesInfo">Nog geen bestanden gekozen. Kies één of meerdere MP3's van je apparaat — ze blijven 100% lokaal en pauzeren exact op de seconde.</p>
-          </div>
-
-          <!-- SOURCE PANEL D: SPOTIFY PREMIUM -->
-          <div class="field-grid source-panel hidden" id="panelSpotify" style="margin-bottom:0;">
+        <!-- TAB 1: SPOTIFY -->
+        <div class="tab-panel active" id="tabSpotify">
+          <div class="field-grid" style="margin-bottom:0;">
             <div class="box">
               <h4>1. Spotify Premium Koppeling</h4>
               <label class="stack">
@@ -1220,7 +1095,7 @@
                 <button class="mini-btn spotify-cta" id="btnSpotifyLogin" type="button">Inloggen met Spotify</button>
                 <button class="mini-btn danger hidden" id="btnSpotifyLogout" type="button">Uitloggen</button>
               </div>
-              <p class="hint" id="spotifyUserInfo">Spotify staat automatisch pauzeren helaas alleen toe bij Premium-accounts. Tip: vul je Client ID 1× in <span class="inline-code">USER_DEFAULTS</span> in, dan hoeven jij en tot 4 gezinsleden/vrienden nooit meer een Client ID in te vullen!</p>
+              <p class="hint" id="spotifyUserInfo">Niet ingelogd. Zonder Spotify kun je alle zenders alvast direct luisteren en de detectie testen.</p>
             </div>
 
             <div class="box">
@@ -1244,7 +1119,7 @@
                 </label>
                 <button class="mini-btn" id="btnRefreshSpotify" type="button">↻ Vernieuw lijsten/apparaten</button>
               </div>
-              <p class="hint">Op PC/Mac werkt "Deze browser" met vloeiende crossfade; op mobiel/tablet werkt Spotify Connect (via je Spotify-app) het betrouwbaarst.</p>
+              <p class="hint">Gebruik <b>⏮</b> en <b>⏭</b> op het Spotify-kaartje hierboven om nummers direct over te slaan!</p>
             </div>
           </div>
         </div>
@@ -1276,7 +1151,7 @@
                 </label>
               </div>
             </div>
-            <p class="hint">Zo mis je het NOS Journaal / ANP Nieuws nooit! Is er ná het nieuws nog een kort reclameblokje, dan schakelt de mixer daarna gewoon nog even terug naar je muziek tot het eerste liedje begint.</p>
+            <p class="hint">Zo mis je het NOS Journaal / ANP Nieuws nooit! Komt er ná het nieuws nog een kort reclameblokje, dan schakelt de mixer daarna gewoon nog even terug naar Spotify tot het eerste liedje begint.</p>
           </div>
 
           <div class="field-grid">
@@ -1303,7 +1178,7 @@
                 <input type="number" class="tiny" id="inpIcyGrace" min="3" max="90" />
               </label>
               <label class="row">
-                <span>Max. duur op muziek na reclame-trigger (min)</span>
+                <span>Max. duur op Spotify na reclame-trigger (min)</span>
                 <input type="number" class="tiny" id="inpMaxAdMin" min="2" max="20" />
               </label>
             </div>
@@ -1385,7 +1260,7 @@
             <div class="box">
               <h4>💻 Meerdere Apparaten / Backup</h4>
               <p class="hint" style="margin-top:0; margin-bottom:8px;">
-                Kopieer al je instellingen (incl. muziekbron, Client ID &amp; jingles) naar een ander apparaat, of plak het codeblok eenmalig in <span class="inline-code">index.html</span>.
+                Kopieer al je instellingen (incl. Spotify Client ID &amp; jingles) naar een ander apparaat, of plak het codeblok eenmalig in <span class="inline-code">index.html</span>.
               </p>
               <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
                 <button class="mini-btn" id="btnCopyShareUrl" type="button">🔗 Kopieer sync-link</button>
@@ -1407,31 +1282,27 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 3.2 — Ad-Free Listening · 12 NL Zenders · Nieuws-Terugkeer · 4 Muziekbronnen</span>
+        <span>Firmware 3.3 — Ad-Free Listening · 12 NL Zenders × Spotify Premium</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
   </main>
 
-  <!-- Radio audio (CORS voor Web Audio + Plain als fallback) + Reclame-muziek audio-elementen -->
+  <!-- Dual Radio Audio: CORS-element voor Web Audio (VU + Jingle) & Plain-element als universele fallback -->
   <audio id="radioAudioCors" crossorigin="anonymous" preload="none"></audio>
   <audio id="radioAudioPlain" preload="none"></audio>
-  <audio id="nonstopAudio" preload="none"></audio>
-  <audio id="localMusicAudio" preload="metadata"></audio>
   <div class="toast" id="toast"></div>
 
   <script>
     /* =========================================================================
        OPTIONEEL: JOUW STANDAARDINSTELLINGEN VOOR ALLE APPARATEN (GITHUB PAGES)
        Vul dit eenmalig in (of gebruik de knop "Kopieer voor GitHub" in de app)
-       zodat elk apparaat direct jouw voorkeuren & jingles kent!
+       zodat elk apparaat direct jouw Spotify Client ID & jingles kent!
        ========================================================================= */
     const USER_DEFAULTS = {
       spotifyClientId: "",
       defaultPlaylistUri: "",
       defaultStationId: "npo-radio2",
-      defaultMusicSource: "nonstop", // "nonstop" | "youtube" | "local" | "spotify"
-      defaultYoutubeUrl: "",
       jinglesByStation: {}
     };
 
@@ -1443,100 +1314,91 @@
         id: "npo-radio2", name: "NPO Radio 2", shortName: "Radio 2",
         group: "Publieke Omroep (NPO)",
         url: "https://icecast.omroep.nl/radio2-bb-mp3",
-        cors: true, icy: true, quickPreset: true, adLabel: "Ster-reclame",
+        cors: true, icy: true, adLabel: "Ster-reclame",
         nonMusicHints: ["npo radio 2", "npo radio2", "radio 2", "nos journaal", "nos", "ster"]
       },
       {
         id: "npo-3fm", name: "NPO 3FM", shortName: "3FM",
         group: "Publieke Omroep (NPO)",
         url: "https://icecast.omroep.nl/3fm-bb-mp3",
-        cors: true, icy: true, quickPreset: false, adLabel: "Ster-reclame",
+        cors: true, icy: true, adLabel: "Ster-reclame",
         nonMusicHints: ["npo 3fm", "3fm", "nos journaal", "nos", "ster"]
       },
       {
         id: "npo-radio1", name: "NPO Radio 1", shortName: "Radio 1",
         group: "Publieke Omroep (NPO)",
         url: "https://icecast.omroep.nl/radio1-bb-mp3",
-        cors: true, icy: true, quickPreset: false, adLabel: "Ster-reclame",
+        cors: true, icy: true, adLabel: "Ster-reclame",
         nonMusicHints: ["npo radio 1", "radio 1", "nos journaal", "nos", "ster"]
       },
       {
         id: "npo-radio5", name: "NPO Radio 5", shortName: "Radio 5",
         group: "Publieke Omroep (NPO)",
         url: "https://icecast.omroep.nl/radio5-bb-mp3",
-        cors: true, icy: true, quickPreset: false, adLabel: "Ster-reclame",
+        cors: true, icy: true, adLabel: "Ster-reclame",
         nonMusicHints: ["npo radio 5", "radio 5", "nos journaal", "nos", "ster"]
       },
       {
         id: "radio538", name: "Radio 538", shortName: "538",
         group: "Commerciële Zenders",
         url: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3",
-        cors: true, icy: true, quickPreset: true, adLabel: "538-reclame",
+        cors: true, icy: true, adLabel: "538-reclame",
         nonMusicHints: ["radio 538", "538", "anp nieuws", "nieuws"]
       },
       {
         id: "qmusic", name: "Qmusic", shortName: "Qmusic",
         group: "Commerciële Zenders",
         url: "https://stream.qmusic.nl/qmusic/mp3",
-        cors: true, icy: false, quickPreset: true, adLabel: "Qmusic-reclame",
+        cors: true, icy: false, adLabel: "Qmusic-reclame",
         nonMusicHints: ["qmusic", "q-music", "nieuws"]
       },
       {
         id: "radio10", name: "Radio 10", shortName: "Radio 10",
         group: "Commerciële Zenders",
         url: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3",
-        cors: true, icy: true, quickPreset: true, adLabel: "Radio 10-reclame",
+        cors: true, icy: true, adLabel: "Radio 10-reclame",
         nonMusicHints: ["radio 10", "radio10", "anp nieuws", "nieuws"]
       },
       {
         id: "skyradio", name: "Sky Radio", shortName: "Sky Radio",
         group: "Commerciële Zenders",
         url: "https://playerservices.streamtheworld.com/api/livestream-redirect/SKYRADIO.mp3",
-        cors: true, icy: true, quickPreset: true, adLabel: "Sky-reclame",
+        cors: true, icy: true, adLabel: "Sky-reclame",
         nonMusicHints: ["sky radio", "skyradio", "non-stop", "nieuws"]
       },
       {
         id: "veronica", name: "Radio Veronica", shortName: "Veronica",
         group: "Commerciële Zenders",
         url: "https://playerservices.streamtheworld.com/api/livestream-redirect/VERONICA.mp3",
-        cors: true, icy: true, quickPreset: true, adLabel: "Veronica-reclame",
+        cors: true, icy: true, adLabel: "Veronica-reclame",
         nonMusicHints: ["radio veronica", "veronica", "anp nieuws", "nieuws"]
       },
       {
         id: "joe", name: "JOE", shortName: "JOE",
         group: "Commerciële Zenders",
         url: "https://stream.joe.nl/joe/mp3",
-        cors: true, icy: true, quickPreset: false, adLabel: "JOE-reclame",
+        cors: true, icy: true, adLabel: "JOE-reclame",
         nonMusicHints: ["joe", "joe 70s", "nieuws"]
       },
       {
         id: "100pnl", name: "100% NL", shortName: "100% NL",
         group: "Commerciële Zenders",
         url: "https://stream.100p.nl/100pctnl.mp3",
-        cors: false, icy: false, quickPreset: false, adLabel: "100% NL-reclame",
+        cors: false, icy: false, adLabel: "100% NL-reclame",
         nonMusicHints: ["100% nl", "100%nl", "nieuws"]
       },
       {
         id: "slam", name: "SLAM!", shortName: "SLAM!",
         group: "Commerciële Zenders",
         url: "https://stream.slam.nl/slam_mp3",
-        cors: false, icy: false, quickPreset: false, adLabel: "SLAM!-reclame",
+        cors: false, icy: false, adLabel: "SLAM!-reclame",
         nonMusicHints: ["slam", "slam!", "nieuws"]
       },
       {
         id: "custom", name: "Eigen stream-URL…", shortName: "Eigen Radio",
-        group: "Overig", url: "", cors: true, icy: true, quickPreset: false,
+        group: "Overig", url: "", cors: true, icy: true,
         adLabel: "Reclame", nonMusicHints: []
       }
-    ];
-
-    /* GEVERIFIEERDE NON-STOP MUZIEKZENDERS (0 INLOG, 0 CLIENT ID, 100% GRATIS) */
-    const NONSTOP_CHANNELS = [
-      { id: "r10-nonstop", name: "Radio 10 Non-Stop", sub: "Grootste hits zonder geklets", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR15.mp3" },
-      { id: "r10-6070", name: "Radio 10 60's & 70's Hits", sub: "Tijdloze klassiekers non-stop", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR18.mp3" },
-      { id: "r10-80s", name: "Radio 10 80's Hits", sub: "Jaren 80 klassiekers non-stop", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR20.mp3" },
-      { id: "r10-90s", name: "Radio 10 90's Hits", sub: "Jaren 90 hits non-stop", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR22.mp3" },
-      { id: "sky-80s", name: "Sky Radio 80's Hits", sub: "Feel good 80's non-stop", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR04.mp3" }
     ];
 
     /* =========================================================================
@@ -1557,13 +1419,6 @@
       customUrl: "",
       volume: 85,
       fadeDurationSec: 1.8,
-
-      // Music source during commercials
-      musicSource: USER_DEFAULTS.defaultMusicSource || "nonstop", // nonstop | youtube | local | spotify
-      nonstopId: "r10-nonstop",
-      youtubeUrl: USER_DEFAULTS.defaultYoutubeUrl || "",
-      youtubeShuffle: true,
-      localShuffle: true,
 
       // Detection & News Return
       detectMode: "smart", // smart | jingle | timer
@@ -1598,13 +1453,10 @@
       const merged = { ...DEFAULT_SETTINGS, ...saved };
 
       if (!STATIONS.some((st) => st.id === merged.stationId)) merged.stationId = "npo-radio2";
-      if (!["nonstop", "youtube", "local", "spotify"].includes(merged.musicSource)) merged.musicSource = "nonstop";
-      if (!NONSTOP_CHANNELS.some((c) => c.id === merged.nonstopId)) merged.nonstopId = "r10-nonstop";
       if (!merged.jinglesByStation || typeof merged.jinglesByStation !== "object") merged.jinglesByStation = {};
 
       if (!merged.spotifyClientId && USER_DEFAULTS.spotifyClientId) merged.spotifyClientId = USER_DEFAULTS.spotifyClientId;
       if (!merged.playlistUri && USER_DEFAULTS.defaultPlaylistUri) merged.playlistUri = USER_DEFAULTS.defaultPlaylistUri;
-      if (!merged.youtubeUrl && USER_DEFAULTS.defaultYoutubeUrl) merged.youtubeUrl = USER_DEFAULTS.defaultYoutubeUrl;
       if (USER_DEFAULTS.jinglesByStation) {
         for (const [k, v] of Object.entries(USER_DEFAULTS.jinglesByStation)) {
           if (!merged.jinglesByStation[k]) merged.jinglesByStation[k] = v;
@@ -1625,7 +1477,7 @@
       settings: loadSettings(),
       poweredOn: false,
       mode: "auto", // auto | override
-      activeSource: "standby", // standby | radio | music
+      activeSource: "standby", // standby | radio | spotify
       adTriggerReason: "",
       adStartedAt: 0,
       lastTrackBeforeAd: "",
@@ -1661,22 +1513,6 @@
       liveEndScore: 0,
       vuLevel: 0,
 
-      // YouTube Player state
-      ytApiReady: false,
-      ytPlayer: null,
-      ytReady: false,
-      ytLoadedSpec: "",
-      ytTrackTitle: "",
-      ytPlaying: false,
-
-      // Local MP3 state
-      localFiles: [], // [{ name, url }]
-      localIndex: -1,
-      localPlaying: false,
-
-      // Non-stop state
-      nonstopPlaying: false,
-
       // Spotify state
       spotifyTokens: null,
       spotifyUser: null,
@@ -1698,14 +1534,9 @@
     const $ = (id) => document.getElementById(id);
     const radioAudioCors = $("radioAudioCors");
     const radioAudioPlain = $("radioAudioPlain");
-    const nonstopAudio = $("nonstopAudio");
-    const localMusicAudio = $("localMusicAudio");
 
     function getCurrentStation() {
       return STATIONS.find((s) => s.id === state.settings.stationId) || STATIONS[0];
-    }
-    function getCurrentNonstop() {
-      return NONSTOP_CHANNELS.find((c) => c.id === state.settings.nonstopId) || NONSTOP_CHANNELS[0];
     }
     function getActiveStreamUrl() {
       const st = getCurrentStation();
@@ -1715,15 +1546,6 @@
     }
     function getStationJingles(stationId = state.settings.stationId) {
       return (state.settings.jinglesByStation && state.settings.jinglesByStation[stationId]) || { start: null, end: null };
-    }
-    function getMusicSourceMeta(src = state.settings.musicSource) {
-      const map = {
-        nonstop: { label: "Non-Stop", btn: "🎶 NON-STOP", icon: "🎶", cardTitle: "Non-Stop Muziek" },
-        youtube: { label: "YouTube", btn: "🎬 YOUTUBE", icon: "🎬", cardTitle: "YouTube Playlist" },
-        local:   { label: "Eigen MP3", btn: "📁 MP3", icon: "📁", cardTitle: "Eigen MP3-muziek" },
-        spotify: { label: "Spotify", btn: "🎵 SPOTIFY", icon: "🎵", cardTitle: "Spotify Premium" }
-      };
-      return map[src] || map.nonstop;
     }
 
     let toastTimer = null;
@@ -1752,27 +1574,15 @@
 
     function getRedirectUri() {
       if (window.location.protocol === "file:") {
-        return "https://<jouw-github-naam>.github.io/radiomixer/  (upload eerst naar GitHub Pages)";
+        return "https://martinstroetinga.github.io/radiomixer/";
       }
       return window.location.origin + window.location.pathname;
     }
 
     /* =========================================================================
-       STATION & NON-STOP CONTROLS BUILD
+       STATION DROPDOWN BUILD & SWITCHING
        ========================================================================= */
     function buildStationControls() {
-      const pillWrap = $("presetPills");
-      pillWrap.innerHTML = "";
-      for (const st of STATIONS.filter((s) => s.quickPreset)) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "preset-btn";
-        btn.dataset.stationId = st.id;
-        btn.textContent = st.shortName;
-        btn.addEventListener("click", () => selectStation(st.id));
-        pillWrap.appendChild(btn);
-      }
-
       const populateSelect = (sel) => {
         sel.innerHTML = "";
         const groups = {};
@@ -1791,15 +1601,6 @@
       };
       populateSelect($("selStationFront"));
       populateSelect($("selStation"));
-
-      const nsSel = $("selNonstop");
-      nsSel.innerHTML = "";
-      for (const ch of NONSTOP_CHANNELS) {
-        const opt = document.createElement("option");
-        opt.value = ch.id;
-        opt.textContent = `${ch.name} — ${ch.sub}`;
-        nsSel.appendChild(opt);
-      }
     }
 
     function selectStation(stationId) {
@@ -1820,9 +1621,6 @@
       $("selStationFront").value = st.id;
       $("selStation").value = st.id;
       $("customUrlWrap").classList.toggle("hidden", st.id !== "custom");
-      document.querySelectorAll(".preset-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.stationId === st.id);
-      });
 
       updateStationLabels();
       updateJingleLabels();
@@ -1846,31 +1644,6 @@
           $("lblIcy").textContent = "ICY: N.v.t.";
         }
       }
-      updateAllUi();
-    }
-
-    function selectMusicSource(source) {
-      if (!["nonstop", "youtube", "local", "spotify"].includes(source)) return;
-      const prev = state.settings.musicSource;
-      if (prev !== source) {
-        // Pause previous fallback music source cleanly
-        pauseFallbackMusic(prev);
-      }
-      state.settings.musicSource = source;
-      saveSettings();
-
-      document.querySelectorAll(".src-card").forEach((c) => {
-        c.classList.toggle("active", c.dataset.source === source);
-      });
-      $("panelNonstop").classList.toggle("hidden", source !== "nonstop");
-      $("panelYoutube").classList.toggle("hidden", source !== "youtube");
-      $("panelLocal").classList.toggle("hidden", source !== "local");
-      $("panelSpotify").classList.toggle("hidden", source !== "spotify");
-
-      if (source === "youtube" && state.settings.youtubeUrl && !state.ytPlayer) {
-        ensureYouTubePlayerLoaded();
-      }
-      updateMusicSourceUi();
       updateAllUi();
     }
 
@@ -2223,7 +1996,7 @@
 
         if (
           state.poweredOn &&
-          state.activeSource === "music" &&
+          state.activeSource === "spotify" &&
           (state.mode === "auto" || state.manualAdOneShot) &&
           state.settings.returnOnNewTrack &&
           Date.now() - state.adStartedAt > 15000 &&
@@ -2316,20 +2089,17 @@
         updateAllUi();
       } else if (!newsNow && prevNews) {
         state.skipThisNewsBlock = false;
-        // Reset nonMusicSince after news so a post-news commercial block gets a fresh short grace check
         if (state.lastIcyClass !== "music") state.nonMusicSince = Date.now();
         addLog("📰 Nieuwsblok afgelopen — reclamedetectie weer actief.", "news");
         updateAllUi();
       }
 
       if (newsNow && !state.skipThisNewsBlock && (state.mode === "auto" || state.manualAdOneShot)) {
-        if (state.activeSource === "music") {
+        if (state.activeSource === "spotify") {
           addLog(`📰 Terug naar ${st.shortName} voor het nieuws!`, "news");
           state.manualAdOneShot = false;
-          // NOTE: Do NOT set suppressWindowUntilOutOfWindow here, so any post-news ad block is still caught!
           switchToSource("radio", "📰 Nieuws");
         }
-        // While listening to news, pause ad triggers so NOS Journaal is never interrupted
         return;
       }
 
@@ -2347,8 +2117,8 @@
           ) {
             state.lastStartMatchTime = Date.now();
             const pct = Math.round(score * 100);
-            addLog(`🎯 Reclame-start jingle herkend (${pct}%) op ${st.shortName} → muziek!`, "ad");
-            switchToSource("music", `Jingle (${pct}%)`);
+            addLog(`🎯 Reclame-start jingle herkend (${pct}%) op ${st.shortName} → Spotify!`, "ad");
+            switchToSource("spotify", `Jingle (${pct}%)`);
             return;
           }
         } else {
@@ -2362,7 +2132,7 @@
             score >= thresh &&
             Date.now() - state.lastEndMatchTime > 20000 &&
             (state.mode === "auto" || state.manualAdOneShot) &&
-            state.activeSource === "music" &&
+            state.activeSource === "spotify" &&
             Date.now() - state.adStartedAt > 15000
           ) {
             state.lastEndMatchTime = Date.now();
@@ -2381,8 +2151,8 @@
         state.liveEndScore = 0;
       }
 
-      // Max safety timeout on music
-      if (state.activeSource === "music" && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
+      // Max safety timeout on Spotify
+      if (state.activeSource === "spotify" && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
         const elapsedMin = (Date.now() - state.adStartedAt) / 60000;
         if (elapsedMin >= s.maxAdMinutes && !(s.detectMode === "timer" && isInConfiguredAdWindow(now))) {
           addLog(`Max. reclameduur (${s.maxAdMinutes} min) bereikt → terug naar ${st.shortName}.`, "ok");
@@ -2401,8 +2171,8 @@
       if (s.detectMode === "smart") {
         if (state.activeSource === "radio") {
           if (state.lastIcyClass === "ad_explicit") {
-            addLog("ICY meldt expliciet reclame → muziek!", "ad");
-            switchToSource("music", "ICY Reclame");
+            addLog("ICY meldt expliciet reclame → Spotify!", "ad");
+            switchToSource("spotify", "ICY Reclame");
             return;
           }
           if (
@@ -2411,16 +2181,16 @@
             Date.now() - state.nonMusicSince >= s.icyGraceSec * 1000 &&
             (!s.icyWindowOnly || (inWindow && !state.suppressWindowUntilOutOfWindow))
           ) {
-            addLog("ICY: geen muziek binnen venster → muziek!", "ad");
-            switchToSource("music", "ICY geen plaat");
+            addLog("ICY: geen muziek binnen venster → Spotify!", "ad");
+            switchToSource("spotify", "ICY geen plaat");
             return;
           }
           if (s.fallbackTimer && inWindow && !state.suppressWindowUntilOutOfWindow) {
-            addLog("Timer-vangnet actief → muziek!", "ad");
-            switchToSource("music", "Timer-vangnet");
+            addLog("Timer-vangnet actief → Spotify!", "ad");
+            switchToSource("spotify", "Timer-vangnet");
             return;
           }
-        } else if (state.activeSource === "music") {
+        } else if (state.activeSource === "spotify") {
           if (state.adTriggerReason === "Timer-vangnet" && !inWindow) {
             addLog(`Timer-venster voorbij → terug naar ${st.shortName}.`, "ok");
             switchToSource("radio", "Venster voorbij");
@@ -2431,9 +2201,9 @@
       // 3. Classic Timer Mode
       if (s.detectMode === "timer") {
         if (inWindow && !state.suppressWindowUntilOutOfWindow && state.activeSource === "radio") {
-          addLog("Reclameblok gestart (timer) → muziek!", "ad");
-          switchToSource("music", "Timerblok");
-        } else if (!inWindow && state.activeSource === "music") {
+          addLog("Reclameblok gestart (timer) → Spotify!", "ad");
+          switchToSource("spotify", "Timerblok");
+        } else if (!inWindow && state.activeSource === "spotify") {
           addLog(`Reclameblok voorbij (timer) → terug naar ${st.shortName}.`, "ok");
           switchToSource("radio", "Timerblok klaar");
         }
@@ -2441,240 +2211,7 @@
     }
 
     /* =========================================================================
-       FALLBACK MUSIC SOURCE 1: NON-STOP RADIO STREAM (0 SETUP)
-       ========================================================================= */
-    async function startNonstopStream() {
-      const ch = getCurrentNonstop();
-      nonstopAudio.volume = 0.001;
-      if (!nonstopAudio.src || nonstopAudio.src !== ch.url) {
-        nonstopAudio.src = ch.url;
-      }
-      try {
-        await nonstopAudio.play();
-        state.nonstopPlaying = true;
-        addLog(`Non-Stop gestart: ${ch.name}`, "ok");
-        return true;
-      } catch (e) {
-        addLog("Non-Stop stream fout: " + e.message, "warn");
-        return false;
-      }
-    }
-    function pauseNonstopStream() {
-      nonstopAudio.pause();
-      nonstopAudio.removeAttribute("src");
-      nonstopAudio.load();
-      state.nonstopPlaying = false;
-    }
-
-    /* =========================================================================
-       FALLBACK MUSIC SOURCE 2: YOUTUBE IFRAME PLAYER (0 LOGIN, REAL PAUSE!)
-       ========================================================================= */
-    function parseYouTubeUrl(input) {
-      const raw = (input || "").trim();
-      if (!raw) return null;
-      const listMatch = raw.match(/[?&]list=([a-zA-Z0-9_-]+)/);
-      if (listMatch) return { type: "playlist", id: listMatch[1] };
-      if (/^(PL|RD|UU|OLAK)[a-zA-Z0-9_-]{8,}$/.test(raw)) return { type: "playlist", id: raw };
-      const vidMatch = raw.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
-      if (vidMatch) return { type: "video", id: vidMatch[1] };
-      if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return { type: "video", id: raw };
-      return null;
-    }
-
-    let ytScriptInjected = false;
-    function loadYouTubeApiIfNeeded() {
-      if (window.YT && window.YT.Player) { state.ytApiReady = true; return; }
-      if (ytScriptInjected) return;
-      ytScriptInjected = true;
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(s);
-    }
-
-    window.onYouTubeIframeAPIReady = () => {
-      state.ytApiReady = true;
-      if (state.settings.musicSource === "youtube" && state.settings.youtubeUrl) {
-        ensureYouTubePlayerLoaded();
-      }
-    };
-
-    function ensureYouTubePlayerLoaded(autoPlayNow = false) {
-      const spec = parseYouTubeUrl(state.settings.youtubeUrl);
-      if (!spec) {
-        $("ytStatusHint").textContent = "Plak een geldige YouTube playlist- of video-URL (bijv. https://www.youtube.com/playlist?list=PL...).";
-        return false;
-      }
-      loadYouTubeApiIfNeeded();
-      if (!state.ytApiReady || !window.YT || !window.YT.Player) {
-        $("ytStatusHint").textContent = "YouTube speler laadt… probeer over 2 seconden opnieuw.";
-        return false;
-      }
-
-      const specKey = spec.type + ":" + spec.id;
-      if (!state.ytPlayer) {
-        const vars = { autoplay: autoPlayNow ? 1 : 0, controls: 1, modestbranding: 1, rel: 0 };
-        if (spec.type === "playlist") { vars.listType = "playlist"; vars.list = spec.id; }
-        state.ytPlayer = new window.YT.Player("ytPlayerMount", {
-          height: "180", width: "320",
-          videoId: spec.type === "video" ? spec.id : undefined,
-          playerVars: vars,
-          events: {
-            onReady: (ev) => {
-              state.ytReady = true;
-              state.ytLoadedSpec = specKey;
-              ev.target.setVolume(0);
-              if (spec.type === "playlist" && state.settings.youtubeShuffle) {
-                try { ev.target.setShuffle(true); } catch (_) {}
-              }
-              if (autoPlayNow || state.activeSource === "music") {
-                ev.target.playVideo();
-                ev.target.setVolume(state.settings.volume);
-              } else {
-                ev.target.pauseVideo();
-              }
-              $("ytStatusHint").textContent = "✓ YouTube-lijst geladen en gereed voor reclameblokken!";
-              updateMusicSourceUi();
-            },
-            onStateChange: (ev) => {
-              const YT = window.YT;
-              state.ytPlaying = ev.data === YT.PlayerState.PLAYING;
-              try {
-                const vd = ev.target.getVideoData();
-                if (vd && vd.title) state.ytTrackTitle = vd.title;
-              } catch (_) {}
-              updateMusicSourceUi();
-            },
-            onError: (ev) => {
-              addLog("YouTube foutcode " + ev.data + " (soms mag een video niet embedded worden — volgende track…)", "warn");
-              try { ev.target.nextVideo(); } catch (_) {}
-            }
-          }
-        });
-        return true;
-      }
-
-      if (state.ytReady && state.ytLoadedSpec !== specKey) {
-        state.ytLoadedSpec = specKey;
-        if (spec.type === "playlist") {
-          if (autoPlayNow) state.ytPlayer.loadPlaylist({ list: spec.id, listType: "playlist" });
-          else state.ytPlayer.cuePlaylist({ list: spec.id, listType: "playlist" });
-          if (state.settings.youtubeShuffle) {
-            setTimeout(() => { try { state.ytPlayer.setShuffle(true); } catch (_) {} }, 600);
-          }
-        } else {
-          if (autoPlayNow) state.ytPlayer.loadVideoById(spec.id);
-          else state.ytPlayer.cueVideoById(spec.id);
-        }
-        $("ytStatusHint").textContent = "✓ Nieuwe YouTube-lijst geladen!";
-      }
-      return true;
-    }
-
-    async function startOrResumeYouTube() {
-      const spec = parseYouTubeUrl(state.settings.youtubeUrl);
-      if (!spec) {
-        addLog("Geen YouTube playlist ingevuld — val tijdelijk terug op Non-Stop.", "warn");
-        showToast("Plak eerst een YouTube-playlist link onder Instellingen → Muziek!");
-        return false;
-      }
-      if (!state.ytPlayer || !state.ytReady) {
-        ensureYouTubePlayerLoaded(true);
-        return true;
-      }
-      try {
-        state.ytPlayer.setVolume(0);
-        state.ytPlayer.playVideo();
-        state.ytPlaying = true;
-        addLog("YouTube afspeellijst hervat!", "ok");
-        return true;
-      } catch (e) {
-        addLog("YouTube starten mislukt: " + e.message, "warn");
-        return false;
-      }
-    }
-
-    function pauseYouTube() {
-      if (state.ytPlayer && state.ytReady) {
-        try { state.ytPlayer.pauseVideo(); } catch (_) {}
-      }
-      state.ytPlaying = false;
-      addLog("YouTube écht op pauze gezet.", "ok");
-    }
-
-    /* =========================================================================
-       FALLBACK MUSIC SOURCE 3: LOCAL MP3 FILES (0 LOGIN, 0 ADS, REAL PAUSE!)
-       ========================================================================= */
-    function loadLocalFiles(fileList) {
-      for (const old of state.localFiles) {
-        try { URL.revokeObjectURL(old.url); } catch (_) {}
-      }
-      state.localFiles = Array.from(fileList || []).map((f) => ({
-        name: f.name.replace(/\.[^.]+$/, ""),
-        url: URL.createObjectURL(f)
-      }));
-      state.localIndex = -1;
-      localMusicAudio.pause();
-      localMusicAudio.removeAttribute("src");
-      $("localFilesInfo").textContent = state.localFiles.length
-        ? `✓ ${state.localFiles.length} muziekbestand(en) geladen en klaar voor gebruik!`
-        : "Geen bestanden gekozen.";
-      if (state.localFiles.length) {
-        addLog(`${state.localFiles.length} lokale MP3-bestanden geladen.`, "ok");
-        showToast(`📁 ${state.localFiles.length} nummers geladen!`);
-      }
-      updateMusicSourceUi();
-    }
-
-    function pickNextLocalTrack() {
-      if (!state.localFiles.length) return false;
-      if (state.settings.localShuffle && state.localFiles.length > 1) {
-        let next = state.localIndex;
-        while (next === state.localIndex) next = Math.floor(Math.random() * state.localFiles.length);
-        state.localIndex = next;
-      } else {
-        state.localIndex = (state.localIndex + 1) % state.localFiles.length;
-      }
-      const item = state.localFiles[state.localIndex];
-      localMusicAudio.src = item.url;
-      updateMusicSourceUi();
-      return true;
-    }
-
-    localMusicAudio.addEventListener("ended", () => {
-      if (state.activeSource === "music" && state.settings.musicSource === "local") {
-        if (pickNextLocalTrack()) localMusicAudio.play().catch(() => {});
-      }
-    });
-
-    async function startOrResumeLocalMp3() {
-      if (!state.localFiles.length) {
-        addLog("Geen lokale MP3's gekozen — kies eerst bestanden onder Instellingen → Muziek.", "warn");
-        showToast("Kies eerst MP3-bestanden onder Instellingen → Muziek!");
-        return false;
-      }
-      if (state.localIndex < 0 || !localMusicAudio.src) {
-        pickNextLocalTrack();
-      }
-      localMusicAudio.volume = 0.001;
-      try {
-        await localMusicAudio.play();
-        state.localPlaying = true;
-        addLog(`Eigen MP3 speelt: ${state.localFiles[state.localIndex].name}`, "ok");
-        return true;
-      } catch (e) {
-        addLog("Kon MP3 niet afspelen: " + e.message, "warn");
-        return false;
-      }
-    }
-
-    function pauseLocalMp3() {
-      localMusicAudio.pause();
-      state.localPlaying = false;
-      if (state.localFiles.length) addLog("Eigen MP3 écht op pauze gezet.", "ok");
-    }
-
-    /* =========================================================================
-       FALLBACK MUSIC SOURCE 4: SPOTIFY PREMIUM (PKCE + SDK + CONNECT)
+       SPOTIFY PREMIUM (PKCE + WEB PLAYBACK SDK + CONNECT + SKIP CONTROLS)
        ========================================================================= */
     function randomString(len) {
       const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -2690,13 +2227,12 @@
       const clientId = (state.settings.spotifyClientId || "").trim();
       if (!clientId) {
         showToast("Vul eerst je Spotify Client ID in onder Instellingen → Spotify.");
-        openDrawerTo("tabMusic");
-        selectMusicSource("spotify");
+        openDrawerTo("tabSpotify");
         $("inpClientId").focus();
         return;
       }
       if (window.location.protocol === "file:") {
-        showToast("Spotify-login werkt via HTTPS (GitHub Pages), niet via file://");
+        showToast("Spotify-login werkt via https://martinstroetinga.github.io/radiomixer/, niet via file://");
         return;
       }
       const verifier = randomString(64);
@@ -2736,8 +2272,6 @@
         if (!res.ok || !data.access_token) throw new Error(data.error_description || data.error || "Token fout");
         storeSpotifyTokens(data);
         localStorage.removeItem(VERIFIER_KEY);
-        state.settings.musicSource = "spotify";
-        saveSettings();
         history.replaceState({}, document.title, getRedirectUri());
         addLog("Spotify Premium succesvol gekoppeld!", "ok");
         showToast("🎵 Spotify gekoppeld!");
@@ -2783,7 +2317,7 @@
         if (!res.ok || !data.access_token) throw new Error(data.error_description || "Refresh mislukt");
         storeSpotifyTokens(data);
         return state.spotifyTokens.access_token;
-      } catch (e) {
+      } catch (_) {
         logoutSpotify(false);
         return null;
       }
@@ -2808,24 +2342,24 @@
       state.spotifyTokens = null; state.spotifyUser = null; state.browserDeviceId = null;
       state.spotifyConnected = false; state.spotifyPlaying = false;
       localStorage.removeItem(TOKEN_KEY);
-      updateMusicSourceUi();
+      updateSpotifyUiStatus();
       if (notify) showToast("Uitgelogd bij Spotify");
     }
 
     async function initSpotifySession() {
       const token = await getValidSpotifyToken();
-      if (!token) { updateMusicSourceUi(); return; }
+      if (!token) { updateSpotifyUiStatus(); return; }
       try {
         const me = await spotifyApi("/me");
         state.spotifyUser = me;
         state.spotifyConnected = true;
         addLog(`Spotify ingelogd als ${me.display_name || me.id} (${me.product || "account"}).`, me.product === "premium" ? "ok" : "warn");
-        updateMusicSourceUi();
+        updateSpotifyUiStatus();
         await Promise.all([loadSpotifyPlaylists(), loadSpotifyDevices()]);
         if (state.spotifySdkReady) initSpotifyWebPlayer();
       } catch (e) {
         addLog("Spotify profiel laden mislukt: " + e.message, "warn");
-        updateMusicSourceUi();
+        updateSpotifyUiStatus();
       }
     }
 
@@ -2845,7 +2379,7 @@
         state.browserDeviceId = device_id;
         addLog("Spotify browser-speler gereed!", "ok");
         loadSpotifyDevices();
-        updateMusicSourceUi();
+        updateSpotifyUiStatus();
       });
       player.addListener("not_ready", () => { state.browserDeviceId = null; });
       player.addListener("initialization_error", ({ message }) => { addLog("Spotify browser-speler niet ondersteund (gebruik Connect): " + message, "warn"); });
@@ -2860,7 +2394,7 @@
             artist: (t.artists || []).map((a) => a.name).join(", "),
             art: t.album && t.album.images && t.album.images[0] ? t.album.images[0].url : ""
           };
-          updateMusicSourceUi();
+          renderSpotifyTrackCard();
         }
       });
       player.connect();
@@ -2989,11 +2523,44 @@
         else await spotifyApi("/me/player/pause", "PUT");
         state.spotifyPlaying = false;
         state.spotifyHasPausedSession = true;
-        updateMusicSourceUi();
+        renderSpotifyTrackCard();
         addLog("Spotify écht op pauze gezet.", "ok");
       } catch (_) {
         state.spotifyPlaying = false;
-        updateMusicSourceUi();
+        renderSpotifyTrackCard();
+      }
+    }
+
+    async function skipSpotifyTrack(direction = "next") {
+      if (!state.spotifyConnected) {
+        showToast("Koppel eerst Spotify Premium om nummers over te slaan.");
+        return;
+      }
+      const target = resolveTargetSpotifyDeviceId();
+      const label = direction === "next" ? "Volgend nummer" : "Vorig nummer";
+      try {
+        if (target && target.isBrowser && state.spotifyPlayer) {
+          if (direction === "next") await state.spotifyPlayer.nextTrack();
+          else await state.spotifyPlayer.previousTrack();
+        } else if (target && target.id) {
+          await spotifyApi(`/me/player/${direction}?device_id=${encodeURIComponent(target.id)}`, "POST");
+        } else {
+          await spotifyApi(`/me/player/${direction}`, "POST");
+        }
+        addLog(`Spotify: ${label} overgeslagen.`, "ok");
+        showToast(direction === "next" ? "⏭ Volgend Spotify-nummer" : "⏮ Vorig Spotify-nummer");
+        setTimeout(() => refreshSpotifyNowPlayingViaApi(), 450);
+      } catch (e) {
+        // Fallback via Web API if SDK wasn't active yet
+        try {
+          const qs = target && target.id ? `?device_id=${encodeURIComponent(target.id)}` : "";
+          await spotifyApi(`/me/player/${direction}${qs}`, "POST");
+          setTimeout(() => refreshSpotifyNowPlayingViaApi(), 450);
+          showToast(direction === "next" ? "⏭ Volgend Spotify-nummer" : "⏮ Vorig Spotify-nummer");
+        } catch (e2) {
+          addLog(`Overslaan mislukt: ${e2.message}`, "warn");
+          showToast("Overslaan mislukt: " + e2.message);
+        }
       }
     }
 
@@ -3008,57 +2575,9 @@
             artist: (pb.item.artists || []).map((a) => a.name).join(", "),
             art: pb.item.album && pb.item.album.images && pb.item.album.images[0] ? pb.item.album.images[0].url : ""
           };
-          updateMusicSourceUi();
+          renderSpotifyTrackCard();
         }
       } catch (_) {}
-    }
-
-    /* =========================================================================
-       UNIFIED FALLBACK MUSIC CONTROLLER (NONSTOP / YOUTUBE / LOCAL / SPOTIFY)
-       ========================================================================= */
-    async function startFallbackMusic() {
-      const src = state.settings.musicSource;
-      if (src === "nonstop") {
-        const ok = await startNonstopStream();
-        return { src, ok };
-      }
-      if (src === "youtube") {
-        const ok = await startOrResumeYouTube();
-        return { src, ok };
-      }
-      if (src === "local") {
-        const ok = await startOrResumeLocalMp3();
-        return { src, ok };
-      }
-      if (src === "spotify") {
-        const spTarget = await startOrResumeSpotify();
-        return { src, ok: !!spTarget, spTarget };
-      }
-      return { src, ok: false };
-    }
-
-    async function setFallbackMusicVolume(linear0to1, handle) {
-      const v = Math.max(0, Math.min(1, linear0to1));
-      const src = handle ? handle.src : state.settings.musicSource;
-      if (src === "nonstop") {
-        nonstopAudio.volume = v;
-      } else if (src === "youtube") {
-        if (state.ytPlayer && state.ytReady) {
-          try { state.ytPlayer.setVolume(Math.round(v * 100)); } catch (_) {}
-        }
-      } else if (src === "local") {
-        localMusicAudio.volume = v;
-      } else if (src === "spotify") {
-        const target = handle && handle.spTarget ? handle.spTarget : resolveTargetSpotifyDeviceId();
-        if (target && target.isBrowser) await setSpotifyOutputVolume(v, target);
-      }
-    }
-
-    async function pauseFallbackMusic(src = state.settings.musicSource) {
-      if (src === "nonstop") pauseNonstopStream();
-      else if (src === "youtube") pauseYouTube();
-      else if (src === "local") pauseLocalMp3();
-      else if (src === "spotify") await pauseSpotifyNow();
     }
 
     /* =========================================================================
@@ -3073,7 +2592,7 @@
         stopIcyPolling();
         clearTimeout(state.reconnectTimer);
         stopAllRadioElements();
-        await pauseFallbackMusic();
+        await pauseSpotifyNow();
         state.needlePos = 0.5;
         state.vuLevel = 0;
         addLog("Radio Mixer uitgeschakeld.");
@@ -3084,9 +2603,6 @@
       initWebAudio();
       if (state.spotifyPlayer && typeof state.spotifyPlayer.activateElement === "function") {
         try { await state.spotifyPlayer.activateElement(); } catch (_) {}
-      }
-      if (state.settings.musicSource === "youtube" && state.settings.youtubeUrl && !state.ytPlayer) {
-        ensureYouTubePlayerLoaded(false);
       }
 
       state.poweredOn = true;
@@ -3176,37 +2692,40 @@
       const stepMs = durationMs / steps;
 
       try {
-        if (targetSource === "music") {
+        if (targetSource === "spotify") {
           state.adStartedAt = Date.now();
           state.adTriggerReason = reason || "Handmatig";
           state.lastTrackBeforeAd = state.lastMusicRaw || "";
-          const handle = await startFallbackMusic();
+          const spTarget = await startOrResumeSpotify();
 
-          if (handle.src === "spotify" && handle.spTarget && !handle.spTarget.isBrowser) {
-            setSpotifyOutputVolume(masterVol, handle.spTarget);
+          if (spTarget && !spTarget.isBrowser) {
+            setSpotifyOutputVolume(masterVol, spTarget);
           }
 
           for (let i = 0; i <= steps; i++) {
             const p = i / steps;
             setRadioOutputGain(masterVol * (1 - p));
-            if (handle.ok) await setFallbackMusicVolume(masterVol * p, handle);
+            if (spTarget && spTarget.isBrowser) {
+              await setSpotifyOutputVolume(masterVol * p, spTarget);
+            }
             state.needlePos = 0.08 + p * 0.84;
             $("tunerNeedle").style.left = (state.needlePos * 100).toFixed(1) + "%";
             await sleep(stepMs);
           }
-          state.activeSource = "music";
+          state.activeSource = "spotify";
         } else {
-          const spTarget = state.settings.musicSource === "spotify" ? resolveTargetSpotifyDeviceId() : null;
-          const handle = { src: state.settings.musicSource, spTarget };
+          const spTarget = resolveTargetSpotifyDeviceId();
           for (let i = 0; i <= steps; i++) {
             const p = i / steps;
             setRadioOutputGain(masterVol * p);
-            await setFallbackMusicVolume(masterVol * (1 - p), handle);
+            if (spTarget && spTarget.isBrowser) {
+              await setSpotifyOutputVolume(masterVol * (1 - p), spTarget);
+            }
             state.needlePos = 0.92 - p * 0.84;
             $("tunerNeedle").style.left = (state.needlePos * 100).toFixed(1) + "%";
             await sleep(stepMs);
           }
-          await pauseFallbackMusic();
+          await pauseSpotifyNow();
           state.activeSource = "radio";
         }
       } finally {
@@ -3257,76 +2776,55 @@
       vuCtx.stroke();
     }
 
-    function updateMusicSourceUi() {
-      const src = state.settings.musicSource;
-      const meta = getMusicSourceMeta(src);
-      $("tunerMusicLabel").textContent = meta.label.toUpperCase();
-      $("btnMusic").textContent = meta.btn;
-      $("musicCardKind").textContent = meta.cardTitle;
+    function renderSpotifyTrackCard() {
+      const badge = $("spotifyStateBadge");
+      $("btnSpPrev").disabled = !state.spotifyConnected;
+      $("btnSpNext").disabled = !state.spotifyConnected;
 
-      const dot = $("dotMusicConn");
-      const lbl = $("lblMusicConn");
-      const badge = $("musicStateBadge");
-      const titleEl = $("musicTrackTitle");
-      const subEl = $("musicTrackArtist");
-      const artEl = $("musicArt");
-
-      if (src === "nonstop") {
-        const ch = getCurrentNonstop();
-        dot.className = "dot on-spotify";
-        lbl.textContent = "Muziek: " + ch.name;
-        badge.textContent = state.nonstopPlaying ? "▶ Speelt" : "Gereed";
-        titleEl.textContent = ch.name;
-        subEl.textContent = ch.sub + " · geen account nodig";
-        artEl.innerHTML = "🎶";
-      } else if (src === "youtube") {
-        const hasUrl = !!parseYouTubeUrl(state.settings.youtubeUrl);
-        dot.className = "dot" + (hasUrl ? " on-spotify" : " on-amber");
-        lbl.textContent = hasUrl ? "Muziek: YouTube gereed" : "Muziek: Kies YT-lijst";
-        badge.textContent = state.ytPlaying ? "▶ Speelt" : (hasUrl ? "⏸ Gepauzeerd" : "Kies lijst");
-        titleEl.textContent = state.ytTrackTitle || (hasUrl ? "YouTube afspeellijst gereed" : "Plak een YouTube playlist-link");
-        subEl.textContent = hasUrl ? "Pauzeert automatisch bij radio & nieuws" : "Gratis · geen login nodig";
-        artEl.innerHTML = "🎬";
-      } else if (src === "local") {
-        const count = state.localFiles.length;
-        dot.className = "dot" + (count > 0 ? " on-spotify" : " on-amber");
-        lbl.textContent = count > 0 ? `Muziek: ${count} MP3's` : "Muziek: Kies MP3's";
-        badge.textContent = state.localPlaying ? "▶ Speelt" : (count > 0 ? "⏸ Gepauzeerd" : "Geen MP3's");
-        const cur = state.localIndex >= 0 && state.localFiles[state.localIndex];
-        titleEl.textContent = cur ? cur.name : (count > 0 ? `${count} eigen nummers gereed` : "Kies MP3-bestanden van je PC");
-        subEl.textContent = count > 0 ? "100% reclamevrij · pauzeert exact" : "Gratis · 0 inlog · 100% lokaal";
-        artEl.innerHTML = "📁";
-      } else if (src === "spotify") {
-        const loginBtn = $("btnSpotifyLogin");
-        const logoutBtn = $("btnSpotifyLogout");
-        const userInfo = $("spotifyUserInfo");
-        if (state.spotifyConnected && state.spotifyUser) {
-          dot.className = "dot on-spotify";
-          lbl.textContent = state.browserDeviceId ? "Spotify: Browser gereed" : "Spotify: Gekoppeld";
-          loginBtn.textContent = "Opnieuw inloggen";
-          logoutBtn.classList.remove("hidden");
-          userInfo.textContent = `Ingelogd als ${state.spotifyUser.display_name || state.spotifyUser.id} (${state.spotifyUser.product || "account"}).`;
-          badge.textContent = state.spotifyPlaying ? "▶ Speelt" : "⏸ Gepauzeerd";
-          if (state.spotifyTrack) {
-            titleEl.textContent = state.spotifyTrack.name;
-            subEl.textContent = state.spotifyTrack.artist;
-            artEl.innerHTML = state.spotifyTrack.art ? `<img src="${escapeHtml(state.spotifyTrack.art)}" alt="" />` : "🎵";
-          } else {
-            titleEl.textContent = "Spotify Premium gereed";
-            subEl.textContent = "Pauzeert automatisch bij radio & nieuws";
-            artEl.innerHTML = "🎵";
-          }
-        } else {
-          dot.className = "dot on-amber";
-          lbl.textContent = "Spotify: Niet gekoppeld";
-          loginBtn.textContent = "Inloggen met Spotify";
-          logoutBtn.classList.add("hidden");
-          badge.textContent = "Niet gekoppeld";
-          titleEl.textContent = "Koppel Spotify Premium";
-          subEl.textContent = "Of kies Non-Stop / YouTube zonder account";
-          artEl.innerHTML = "🎵";
-        }
+      if (!state.spotifyConnected) {
+        badge.textContent = "Niet gekoppeld";
+        $("spotifyTrackTitle").textContent = "Koppel Spotify Premium";
+        $("spotifyTrackArtist").textContent = "Pauzeert automatisch bij radio & nieuws";
+        $("spotifyArt").innerHTML = "🎵";
+        return;
       }
+      badge.textContent = state.spotifyPlaying ? "▶ Speelt" : "⏸ Gepauzeerd";
+      if (state.spotifyTrack) {
+        $("spotifyTrackTitle").textContent = state.spotifyTrack.name;
+        $("spotifyTrackArtist").textContent = state.spotifyTrack.artist;
+        $("spotifyArt").innerHTML = state.spotifyTrack.art
+          ? `<img src="${escapeHtml(state.spotifyTrack.art)}" alt="" />`
+          : "🎵";
+      } else {
+        $("spotifyTrackTitle").textContent = "Gereed voor reclameblok";
+        $("spotifyTrackArtist").textContent = state.spotifyUser ? `Ingelogd als ${state.spotifyUser.display_name || state.spotifyUser.id}` : "";
+      }
+    }
+
+    function updateSpotifyUiStatus() {
+      const dot = $("dotSpotifyConn");
+      const lbl = $("lblSpotifyConn");
+      const quickBtn = $("btnQuickSpotify");
+      const loginBtn = $("btnSpotifyLogin");
+      const logoutBtn = $("btnSpotifyLogout");
+      const userInfo = $("spotifyUserInfo");
+
+      if (state.spotifyConnected && state.spotifyUser) {
+        dot.className = "dot on-spotify";
+        lbl.textContent = state.browserDeviceId ? "Spotify: Browser gereed" : "Spotify: Gekoppeld";
+        quickBtn.textContent = "✓ Spotify gekoppeld";
+        loginBtn.textContent = "Opnieuw inloggen";
+        logoutBtn.classList.remove("hidden");
+        userInfo.textContent = `Ingelogd als ${state.spotifyUser.display_name || state.spotifyUser.id} (${state.spotifyUser.product || "account"}).`;
+      } else {
+        dot.className = "dot";
+        lbl.textContent = "Spotify: Niet gekoppeld";
+        quickBtn.textContent = "🎵 Verbind Spotify";
+        loginBtn.textContent = "Inloggen met Spotify";
+        logoutBtn.classList.add("hidden");
+        userInfo.textContent = "Niet ingelogd. Vul je Spotify Client ID in en log in om je eigen afspeellijst tijdens reclame te horen.";
+      }
+      renderSpotifyTrackCard();
     }
 
     function updateJingleLabels() {
@@ -3352,7 +2850,6 @@
 
     function updateAllUi() {
       const st = getCurrentStation();
-      const meta = getMusicSourceMeta();
       const pBtn = $("btnPower");
       pBtn.classList.toggle("is-on", state.poweredOn);
       pBtn.textContent = state.poweredOn ? "⏻ AAN" : "⏻ START";
@@ -3367,7 +2864,7 @@
       const tag = $("sourceTag");
       tag.className = "source-tag";
       $("cardRadio").classList.remove("active-radio", "active-news");
-      $("cardMusic").classList.remove("active-music");
+      $("cardSpotify").classList.remove("active-spotify");
 
       if (!state.poweredOn) {
         tag.textContent = "STAND-BY";
@@ -3381,20 +2878,20 @@
           tag.classList.add("is-radio");
           $("cardRadio").classList.add("active-radio");
         }
-      } else if (state.activeSource === "music") {
-        tag.textContent = `${meta.icon} ${meta.label.toUpperCase()} SPEELT`;
-        tag.classList.add("is-music");
-        $("cardMusic").classList.add("active-music");
+      } else if (state.activeSource === "spotify") {
+        tag.textContent = "🎵 SPOTIFY SPEELT";
+        tag.classList.add("is-spotify");
+        $("cardSpotify").classList.add("active-spotify");
       }
 
       $("ledRadio").className = "dot" + (state.poweredOn && state.activeSource === "radio" ? (state.inNewsNow ? " on-blue" : " on-green") : "");
       $("ledAuto").className = "dot" + (state.poweredOn && state.mode === "auto" ? " on-amber" : "");
-      $("ledMusic").className = "dot" + (state.poweredOn && state.activeSource === "music" ? " on-spotify" : "");
+      $("ledSpotify").className = "dot" + (state.poweredOn && state.activeSource === "spotify" ? " on-spotify" : "");
       $("ledOverride").className = "dot" + (state.poweredOn && state.mode === "override" ? " on-red" : "");
 
       $("btnRadio").classList.toggle("active-mode", state.mode === "override" && state.activeSource === "radio");
       $("btnAuto").classList.toggle("active-mode", state.mode === "auto");
-      $("btnMusic").classList.toggle("active-mode", state.mode === "override" && state.activeSource === "music");
+      $("btnSpotify").classList.toggle("active-mode", state.mode === "override" && state.activeSource === "spotify");
 
       if (!state.isFading) {
         state.needlePos = !state.poweredOn ? 0.5 : (state.activeSource === "radio" ? 0.08 : 0.92);
@@ -3410,16 +2907,18 @@
       if (!state.poweredOn) {
         $("statusText").textContent = `Klaar voor gebruik — klik op START om ${st.name} aan te zetten`;
       } else if (state.activeSource === "radio" && state.inNewsNow) {
-        $("statusText").textContent = `📰 Nieuws op ${st.name} — reclamedetectie wacht even tot het nieuws klaar is`;
-      } else if (state.activeSource === "music") {
-        $("statusText").textContent = `${meta.label} actief (${state.adTriggerReason || modeName}) · wacht op nieuws of volgende plaat`;
+        $("statusText").textContent = `📰 Nieuws op ${st.name} — reclamedetectie wacht tot het nieuws klaar is`;
+      } else if (state.activeSource === "spotify") {
+        $("statusText").textContent = state.spotifyConnected
+          ? `Spotify actief (${state.adTriggerReason || modeName}) · wacht op nieuws of volgende plaat`
+          : `${st.shortName} gedempt tijdens reclame (${state.adTriggerReason || modeName}) · koppel Spotify`;
       } else {
         $("statusText").textContent = `${st.name} actief · Modus: ${modeName}`;
       }
 
       updateNewsQuickButton();
       updateKnobVisuals();
-      updateMusicSourceUi();
+      renderSpotifyTrackCard();
     }
 
     function updateClockAndMeters() {
@@ -3496,9 +2995,7 @@
     function buildExportPayload() {
       const s = state.settings;
       return {
-        stationId: s.stationId, musicSource: s.musicSource, nonstopId: s.nonstopId,
-        youtubeUrl: s.youtubeUrl, youtubeShuffle: s.youtubeShuffle,
-        spotifyClientId: s.spotifyClientId, playlistUri: s.playlistUri, shuffle: s.shuffle,
+        stationId: s.stationId, spotifyClientId: s.spotifyClientId, playlistUri: s.playlistUri, shuffle: s.shuffle,
         detectMode: s.detectMode, returnForNews: s.returnForNews, newsDurationMin: s.newsDurationMin,
         returnForHalfNews: s.returnForHalfNews, halfNewsDurationMin: s.halfNewsDurationMin,
         returnOnNewTrack: s.returnOnNewTrack, icyWindowOnly: s.icyWindowOnly,
@@ -3533,10 +3030,6 @@
 
     function syncInputsFromSettings() {
       const s = state.settings;
-      $("selNonstop").value = s.nonstopId;
-      $("inpYtUrl").value = s.youtubeUrl || "";
-      $("chkYtShuffle").checked = !!s.youtubeShuffle;
-      $("chkLocalShuffle").checked = !!s.localShuffle;
       $("inpClientId").value = s.spotifyClientId || "";
       $("redirectUriDisplay").textContent = getRedirectUri();
       $("chkShuffle").checked = !!s.shuffle;
@@ -3563,11 +3056,7 @@
       $("selStation").value = s.stationId;
       $("inpCustomUrl").value = s.customUrl || "";
       $("customUrlWrap").classList.toggle("hidden", s.stationId !== "custom");
-      document.querySelectorAll(".preset-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.stationId === s.stationId);
-      });
 
-      selectMusicSource(s.musicSource);
       updateStationLabels();
       updateJingleLabels();
       updateNewsQuickButton();
@@ -3594,12 +3083,11 @@
         evaluateDetection();
       });
 
-      $("btnMusic").addEventListener("click", () => {
-        const meta = getMusicSourceMeta();
+      $("btnSpotify").addEventListener("click", () => {
         state.mode = "override";
         state.manualAdOneShot = false;
         if (state.inNewsNow) state.skipThisNewsBlock = true;
-        switchToSource("music", `Handmatig ${meta.label}`);
+        switchToSource("spotify", "Handmatig Spotify");
         updateAllUi();
       });
 
@@ -3607,64 +3095,18 @@
         state.mode = "auto";
         state.manualAdOneShot = true;
         if (state.inNewsNow) state.skipThisNewsBlock = true;
-        addLog("⚡ Handmatige Reclame-skip → muziek aan, automatisch terug bij nieuws of volgend nummer!", "ad");
-        switchToSource("music", "⚡ Reclame-knop");
+        addLog("⚡ Handmatige Reclame-skip → Spotify aan, automatisch terug bij nieuws of volgend nummer!", "ad");
+        switchToSource("spotify", "⚡ Reclame-knop");
         updateAllUi();
       });
 
+      // Spotify Skip Prev / Next buttons
+      $("btnSpPrev").addEventListener("click", () => skipSpotifyTrack("previous"));
+      $("btnSpNext").addEventListener("click", () => skipSpotifyTrack("next"));
+
+      // Station dropdowns
       $("selStationFront").addEventListener("change", (e) => selectStation(e.target.value));
       $("selStation").addEventListener("change", (e) => selectStation(e.target.value));
-
-      // Music source cards
-      document.querySelectorAll(".src-card").forEach((card) => {
-        card.addEventListener("click", () => selectMusicSource(card.dataset.source));
-      });
-
-      // Non-stop selector
-      $("selNonstop").addEventListener("change", (e) => {
-        state.settings.nonstopId = e.target.value;
-        saveSettings();
-        if (state.activeSource === "music" && state.settings.musicSource === "nonstop") {
-          startNonstopStream().then(() => { nonstopAudio.volume = state.settings.volume / 100; });
-        }
-        updateMusicSourceUi();
-      });
-
-      // YouTube controls
-      $("btnYtLoad").addEventListener("click", () => {
-        state.settings.youtubeUrl = $("inpYtUrl").value.trim();
-        saveSettings();
-        ensureYouTubePlayerLoaded(state.activeSource === "music");
-        updateMusicSourceUi();
-      });
-      $("inpYtUrl").addEventListener("change", (e) => {
-        state.settings.youtubeUrl = e.target.value.trim();
-        saveSettings();
-        if (parseYouTubeUrl(state.settings.youtubeUrl)) ensureYouTubePlayerLoaded(false);
-        updateMusicSourceUi();
-      });
-      $("btnYtNext").addEventListener("click", () => {
-        if (state.ytPlayer && state.ytReady) { try { state.ytPlayer.nextVideo(); } catch (_) {} }
-      });
-      $("chkYtShuffle").addEventListener("change", (e) => {
-        state.settings.youtubeShuffle = e.target.checked;
-        saveSettings();
-        if (state.ytPlayer && state.ytReady) { try { state.ytPlayer.setShuffle(e.target.checked); } catch (_) {} }
-      });
-
-      // Local MP3 controls
-      $("btnPickLocal").addEventListener("click", () => $("inpLocalFiles").click());
-      $("inpLocalFiles").addEventListener("change", (e) => loadLocalFiles(e.target.files));
-      $("btnLocalNext").addEventListener("click", () => {
-        if (pickNextLocalTrack() && state.activeSource === "music" && state.settings.musicSource === "local") {
-          localMusicAudio.volume = state.settings.volume / 100;
-          localMusicAudio.play().catch(() => {});
-        }
-      });
-      $("chkLocalShuffle").addEventListener("change", (e) => {
-        state.settings.localShuffle = e.target.checked;
-        saveSettings();
-      });
 
       // Rotary knobs
       wireRotaryKnob($("knobVol"), (dir) => {
@@ -3674,7 +3116,10 @@
         if (state.poweredOn && !state.isFading) {
           const vol = state.settings.volume / 100;
           if (state.activeSource === "radio") setRadioOutputGain(vol);
-          if (state.activeSource === "music") setFallbackMusicVolume(vol, null);
+          if (state.activeSource === "spotify") {
+            const target = resolveTargetSpotifyDeviceId();
+            if (target && target.isBrowser) setSpotifyOutputVolume(vol, target);
+          }
         }
       });
       wireRotaryKnob($("knobFade"), (dir) => {
@@ -3684,6 +3129,10 @@
       });
 
       // Quick strip & jingles
+      $("btnQuickSpotify").addEventListener("click", () => {
+        if (!state.spotifyConnected && state.settings.spotifyClientId) startSpotifyLogin();
+        else openDrawerTo("tabSpotify");
+      });
       $("btnQuickNews").addEventListener("click", () => {
         state.settings.returnForNews = !state.settings.returnForNews;
         $("chkReturnForNews").checked = state.settings.returnForNews;
@@ -3705,13 +3154,13 @@
 
       $("btnToggleDrawer").addEventListener("click", () => {
         const hidden = $("drawer").classList.toggle("hidden");
-        $("btnToggleDrawer").textContent = hidden ? "⚙️ Instellingen & Muziekbron ▸" : "⚙️ Instellingen & Muziekbron ▾";
+        $("btnToggleDrawer").textContent = hidden ? "⚙️ Instellingen & Detectie ▸" : "⚙️ Instellingen & Detectie ▾";
       });
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => openDrawerTo(btn.dataset.tab));
       });
 
-      // Spotify controls
+      // Spotify Tab
       $("inpClientId").addEventListener("change", (e) => {
         state.settings.spotifyClientId = e.target.value.trim();
         saveSettings();
@@ -3775,7 +3224,7 @@
       // Multi-device sync
       $("btnCopyShareUrl").addEventListener("click", async () => {
         const b64 = utf8ToBase64(JSON.stringify(buildExportPayload()));
-        const base = window.location.protocol === "file:" ? "https://<jouw-github-naam>.github.io/radiomixer/" : getRedirectUri();
+        const base = window.location.protocol === "file:" ? "https://martinstroetinga.github.io/radiomixer/" : getRedirectUri();
         const url = base + "#cfg=" + encodeURIComponent(b64);
         $("txtSyncBox").value = url;
         try { await navigator.clipboard.writeText(url); showToast("Sync-link gekopieerd!"); }
@@ -3787,8 +3236,6 @@
           spotifyClientId: state.settings.spotifyClientId || "",
           defaultPlaylistUri: state.settings.playlistUri || "",
           defaultStationId: state.settings.stationId || "npo-radio2",
-          defaultMusicSource: state.settings.musicSource || "nonstop",
-          defaultYoutubeUrl: state.settings.youtubeUrl || "",
           jinglesByStation: state.settings.jinglesByStation || {}
         }, null, 2)};`;
         $("txtSyncBox").value = snippet;
@@ -3804,8 +3251,6 @@
           const obj = JSON.parse(cleaned);
           if (obj.defaultPlaylistUri && !obj.playlistUri) obj.playlistUri = obj.defaultPlaylistUri;
           if (obj.defaultStationId && !obj.stationId) obj.stationId = obj.defaultStationId;
-          if (obj.defaultMusicSource && !obj.musicSource) obj.musicSource = obj.defaultMusicSource;
-          if (obj.defaultYoutubeUrl && !obj.youtubeUrl) obj.youtubeUrl = obj.defaultYoutubeUrl;
           Object.assign(state.settings, obj);
           saveSettings();
           syncInputsFromSettings();
@@ -3832,12 +3277,12 @@
       setInterval(() => { sampleAudioFrame(); drawVuMeter(); }, 50);
       setInterval(() => { evaluateDetection(); updateClockAndMeters(); }, 200);
       setInterval(() => {
-        if (state.spotifyConnected && state.poweredOn && state.activeSource === "music" && state.settings.musicSource === "spotify") {
+        if (state.spotifyConnected && state.poweredOn && state.activeSource === "spotify") {
           refreshSpotifyNowPlayingViaApi();
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v3.2 gereed (standaard: ${getCurrentStation().name} · Nieuws-terugkeer: ${state.settings.returnForNews ? "AAN" : "UIT"}).`, "ok");
+      addLog(`Martin's Radio Mixer v3.3 gereed (standaard: ${getCurrentStation().name} · Nieuws-terugkeer: ${state.settings.returnForNews ? "AAN" : "UIT"}).`, "ok");
     }
 
     boot();
