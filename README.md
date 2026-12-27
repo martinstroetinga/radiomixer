@@ -1,6 +1,6 @@
-# 📻 Martin's Radio Mixer v3.6 (Nederlandse Radio × Spotify Premium)
+# 📻 Martin's Radio Mixer v3.7 (Nederlandse Radio × Spotify Premium)
 
-Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2**), **ICY Sync-vertraging** (zodat titels, **♡ Like**, **⏭ Skip** en reclame-terugkeer exact gelijk lopen met je geluid), **🎯 Reclame-Jingle herkenner** met piek-meter, **4 schakelbare retro-thema's** (waaronder een verlichte **1955 Jukebox** met lopende lichtjes), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏮/⏭ overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
+Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2**), **ICY Sync-vertraging**, **🎯 Reclame-Jingle herkenner** met piek-meter, **4 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox** met koepelboog, Art Deco chroomlijnen, opstijgende lichtbelletjes en exact uitgelijnde lopende lampjes!), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
 
 ---
 
@@ -12,7 +12,7 @@ Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Neder
   - Eén klik op **⏭** naast het radio-nummer schakelt direct over naar Spotify en komt automatisch terug zodra de volgende plaat op de radio begint.
 - **🎨 4 Retro-thema's + 📐 Mini-speler:**
   - **🪵 Walnoot Vintage (1968)** — klassieke houten radio
-  - **🎷 Retro Jukebox (1955)** — gewelfde Wurlitzer-kast met verlichte neon-rand en lopende lichtjes
+  - **🎷 Retro Jukebox (1955 Wurlitzer 1015)** — vloeiende koepelboog met Art Deco chroomlijnen, opstijgende lichtbelletjes, rondlopende lichtjes, vinyl-rondjes en afgeronde chroomtoetsen
   - **🎛️ Zilveren Hi-Fi (1979)** — geborsteld aluminium met blauw verlicht display
   - **🖤 Matzwart Studio** — strak en rustig voor op kantoor
   - **📐 Mini-speler** — klapt in tot één compact balkje

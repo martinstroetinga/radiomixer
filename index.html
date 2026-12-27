@@ -154,46 +154,48 @@
     }
 
     /* =========================================================================
-       THEME 2: 🎷 RETRO JUKEBOX (1955 WURLITZER MET LICHTJES LANGS DE RANDEN!)
+       THEME 2: 🎷 RETRO JUKEBOX (1955 WURLITZER 1015 — VLOEIENDE KOEPELBOOG!)
        ========================================================================= */
     body.theme-jukebox {
-      --brass: #ffd36e;
-      --brass-bright: #fff1c2;
-      --brass-dim: #b07834;
-      --amber: #ffe066;
-      --amber-glow: rgba(255, 195, 65, 0.65);
+      --brass: #ffd87a;
+      --brass-bright: #fff4d2;
+      --brass-dim: #b57c38;
+      --amber: #ffe270;
+      --amber-glow: rgba(255, 198, 72, 0.68);
       background:
-        radial-gradient(circle at 50% 10%, #44162d 0%, #1c0b1c 48%, #0a050c 100%);
+        radial-gradient(ellipse at 50% 8%, #521836 0%, #200b21 48%, #09040c 100%);
     }
 
     body.theme-jukebox .cabinet {
-      border-radius: 155px 155px 26px 26px;
-      padding: 32px 30px 24px;
-      border: 4px solid #e6edf5;
+      /* True unbroken elliptical Wurlitzer cathedral dome across the entire top */
+      border-radius: 405px 405px 38px 38px / 190px 190px 38px 38px;
+      padding: 32px 30px 26px;
+      border: 4px solid #eef4fb;
       background:
-        /* Chrome & neon inner ring */
-        linear-gradient(180deg, #4b1426 0%, #2c0c1b 38%, #1e0a16 100%);
+        radial-gradient(ellipse at 50% 6%, rgba(255, 205, 95, 0.28) 0%, transparent 44%),
+        linear-gradient(180deg, #56162c 0%, #300d1e 40%, #1d0916 100%);
       box-shadow:
-        0 0 0 3px #6b7b8f,
-        0 0 38px rgba(255, 72, 132, 0.45),
-        0 0 80px rgba(0, 224, 255, 0.25),
-        0 28px 70px rgba(0, 0, 0, 0.85),
-        inset 0 0 28px rgba(255, 200, 90, 0.35);
+        0 0 0 3px #7a8a9e,
+        0 0 0 6px rgba(235, 245, 255, 0.16),
+        0 0 42px rgba(255, 72, 132, 0.45),
+        0 0 90px rgba(0, 217, 255, 0.24),
+        0 30px 75px rgba(0, 0, 0, 0.86),
+        inset 0 0 32px rgba(255, 200, 90, 0.34);
     }
 
     body.theme-jukebox .cabinet::before {
-      /* Animated flowing Wurlitzer neon light tube along the entire arched rim! */
+      /* Flowing concentric Wurlitzer liquid-neon tube hugging the dome arch */
       content: "";
       position: absolute;
-      inset: 5px;
-      border-radius: 148px 148px 20px 20px;
+      inset: 6px;
+      border-radius: 399px 399px 32px 32px / 184px 184px 32px 32px;
       padding: 8px;
       background: conic-gradient(
         from var(--jb-angle, 0deg),
         #ff2a6d,
-        #ffae00,
-        #ffe600,
-        #00f59b,
+        #ff9e1b,
+        #ffe84d,
+        #00f5a0,
         #00d9ff,
         #c84bff,
         #ff2a6d
@@ -201,8 +203,8 @@
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      filter: drop-shadow(0 0 10px rgba(255, 180, 60, 0.85));
-      animation: jukeboxTubeFlow 7s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(255, 185, 70, 0.9));
+      animation: jukeboxTubeFlow 8s linear infinite;
       pointer-events: none;
       z-index: 1;
     }
@@ -228,8 +230,8 @@
       height: 11px;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 0 10px currentColor, 0 0 18px currentColor;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
       animation: jbChase 2.4s ease-in-out infinite;
     }
 
@@ -238,70 +240,202 @@
     }
 
     @keyframes jbChase {
-      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.86); }
-      45%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.18); }
+      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.84); }
+      45%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.22); }
+    }
+
+    /* Art Deco chrome arch filigree & rising bubbles inside the dome grille */
+    .jb-arch-svg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.theme-jukebox .jb-arch-svg {
+      display: block;
+    }
+    .jb-bubble {
+      animation: jbBubbleRise 4.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes jbBubbleRise {
+      0%   { transform: translateY(22px) scale(0.7); opacity: 0; }
+      25%  { opacity: 0.9; }
+      80%  { opacity: 0.75; }
+      100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
     }
 
     body.theme-jukebox .cabinet-inner {
-      border-radius: 122px 122px 16px 16px;
-      padding: 20px 18px 16px;
+      border-radius: 375px 375px 26px 26px / 158px 158px 26px 26px;
+      padding: 24px 20px 18px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 190, 90, 0.16) 0%, transparent 45%),
-        linear-gradient(180deg, #4b1a14 0%, #2b0f18 55%, #1d0b14 100%);
-      border: 3px solid #d5e0ec;
+        radial-gradient(ellipse at 50% 0%, rgba(255, 195, 95, 0.2) 0%, transparent 42%),
+        linear-gradient(180deg, #521c18 0%, #2d101c 50%, #1c0a14 100%);
+      border: 3px solid #dde8f5;
       box-shadow:
-        0 0 0 2px #5c6b7c,
-        inset 0 0 32px rgba(0, 0, 0, 0.7),
-        inset 0 2px 12px rgba(255, 210, 120, 0.25);
+        0 0 0 2px #5e6d80,
+        inset 0 0 34px rgba(0, 0, 0, 0.72),
+        inset 0 3px 16px rgba(255, 220, 140, 0.28);
     }
 
     body.theme-jukebox .grille {
-      border-radius: 95px 95px 12px 12px;
-      height: 132px;
-      padding: 18px 34px 12px;
-      border: 2.5px solid #dce6f2;
-      background-color: #36131c;
+      border-radius: 355px 355px 28px 28px / 134px 134px 28px 28px;
+      height: 162px;
+      padding: 46px 56px 14px;
+      align-items: flex-end;
+      border: 2.5px solid #e6effa;
+      background-color: #36121c;
       background-image:
-        repeating-linear-gradient(
-          180deg,
-          rgba(235, 245, 255, 0.72) 0px,
-          rgba(160, 178, 198, 0.72) 3px,
-          rgba(40, 12, 22, 0.25) 4px,
-          rgba(40, 12, 22, 0.25) 10px
-        ),
-        radial-gradient(ellipse at 50% 60%, rgba(255, 195, 70, 0.55) 0%, rgba(255, 55, 120, 0.35) 55%, rgba(25, 8, 20, 0.85) 100%);
+        radial-gradient(ellipse at 50% 105%, rgba(255, 206, 86, 0.65) 0%, rgba(255, 64, 129, 0.36) 52%, rgba(26, 8, 22, 0.9) 100%);
       box-shadow:
-        inset 0 6px 24px rgba(0, 0, 0, 0.65),
-        0 0 18px rgba(255, 180, 60, 0.3);
+        inset 0 8px 28px rgba(0, 0, 0, 0.65),
+        inset 0 -3px 14px rgba(255, 215, 120, 0.22),
+        0 0 22px rgba(255, 185, 70, 0.32);
     }
 
     body.theme-jukebox .badge-plaque {
-      background: linear-gradient(180deg, #2b0e1c, #14060d);
-      border: 2px solid #e2ebf5;
-      box-shadow: 0 0 14px rgba(255, 95, 155, 0.45), 0 4px 12px rgba(0,0,0,0.65);
+      position: relative;
+      z-index: 2;
+      border-radius: 26px 26px 16px 16px;
+      padding: 8px 16px;
+      background: linear-gradient(180deg, rgba(46, 14, 30, 0.94), rgba(20, 6, 14, 0.96));
+      border: 2px solid #e6effa;
+      box-shadow: 0 0 16px rgba(255, 95, 155, 0.45), 0 4px 12px rgba(0,0,0,0.65);
+    }
+
+    body.theme-jukebox .vu-housing {
+      position: relative;
+      z-index: 2;
+      height: 76px;
+      border-radius: 38px 38px 16px 16px;
+      border: 2px solid #e6effa;
+      background: linear-gradient(180deg, #3c1426 0%, #1d0914 100%);
+      box-shadow: 0 0 16px rgba(255, 190, 75, 0.32), 0 5px 14px rgba(0,0,0,0.65);
+    }
+    body.theme-jukebox .vu-face {
+      border-radius: 32px 32px 11px 11px;
+      background: radial-gradient(ellipse at 50% 105%, #fff0ba 0%, #f2b749 52%, #a8492a 100%);
+    }
+
+    body.theme-jukebox .station-bar {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: 2px solid rgba(226, 236, 248, 0.55);
+      background: linear-gradient(180deg, #331022 0%, #1e0a15 100%);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.65), 0 0 14px rgba(255, 180, 70, 0.14);
+    }
+    body.theme-jukebox .station-select-front {
+      border-radius: 999px;
+      padding: 7px 14px;
+      border-color: rgba(255, 214, 120, 0.55);
+      background: #170812;
     }
 
     body.theme-jukebox .dial-panel {
-      background: linear-gradient(180deg, #1b0b18 0%, #110710 100%);
-      border: 2.5px solid #cfdbe8;
+      border-radius: 34px 34px 26px 26px;
+      padding: 16px 20px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 217, 255, 0.1) 0%, transparent 55%),
+        linear-gradient(180deg, #1f0c1c 0%, #120712 100%);
+      border: 2.5px solid #d9e4f2;
       box-shadow:
-        inset 0 4px 22px rgba(0, 0, 0, 0.9),
-        0 0 16px rgba(0, 217, 255, 0.16);
+        inset 0 4px 24px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(0, 217, 255, 0.18);
+    }
+
+    body.theme-jukebox .source-tag {
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+    body.theme-jukebox .tuner-wrap {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border-color: rgba(224, 236, 248, 0.55);
+      background: linear-gradient(180deg, #160914 0%, #0d050c 100%);
+    }
+    body.theme-jukebox .tuner-scale {
+      border-radius: 999px;
+      padding: 0 14px;
+      background: linear-gradient(180deg, #381428 0%, #210b19 100%);
+      border-color: rgba(255, 214, 120, 0.5);
+    }
+    body.theme-jukebox .tuner-end {
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    body.theme-jukebox .np-card {
+      border-radius: 24px;
+      padding: 9px 14px;
+      border-color: rgba(226, 236, 248, 0.28);
+      background: linear-gradient(135deg, rgba(255, 200, 120, 0.06), rgba(255, 70, 130, 0.05));
+    }
+    body.theme-jukebox .np-art {
+      border-radius: 50%;
+      border: 2px solid rgba(255, 215, 130, 0.58);
+      box-shadow: 0 0 10px rgba(255, 180, 70, 0.25);
+    }
+    body.theme-jukebox .sp-ctrl-btn {
+      border-radius: 50%;
+      width: 34px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    body.theme-jukebox .knob {
+      border: 2.5px solid #e6effa;
+      background: radial-gradient(circle at 32% 28%, #c98653 0%, #7d2838 55%, #3a0f1d 100%);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.65), 0 0 12px rgba(255, 190, 75, 0.28);
+    }
+    body.theme-jukebox .knob-cap {
+      background: radial-gradient(circle at 35% 30%, #8c3448, #381020);
+      border-color: rgba(255, 235, 195, 0.6);
     }
 
     body.theme-jukebox .btn {
-      background: linear-gradient(180deg, #fff6dd 0%, #f3d285 55%, #cf9838 100%);
-      border-color: #dce6f2;
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: linear-gradient(180deg, #fff8e2 0%, #f5d588 55%, #cf9534 100%);
+      border-color: #e4eef8;
       box-shadow: 0 4px 0 #694111, 0 6px 14px rgba(0,0,0,0.55);
     }
     body.theme-jukebox .btn.btn-power {
-      background: linear-gradient(180deg, #ff5e93 0%, #d81b60 55%, #9c1143 100%);
-      border-color: #ffd0e0;
+      background: linear-gradient(180deg, #ff6699 0%, #d81b60 55%, #9c1143 100%);
+      border-color: #ffd6e5;
     }
     body.theme-jukebox .btn.btn-power.is-on {
-      background: linear-gradient(180deg, #4bffb5 0%, #00c878 55%, #008f54 100%);
-      border-color: #baffdf;
+      background: linear-gradient(180deg, #52ffba 0%, #00c878 55%, #008f54 100%);
+      border-color: #c2ffe4;
       color: #062516;
+    }
+    body.theme-jukebox .btn.btn-ad {
+      background: linear-gradient(180deg, #ffe08a 0%, #f09e24 58%, #be6b0e 100%);
+      border-color: #fff0c2;
+    }
+
+    body.theme-jukebox .quick-strip {
+      border-radius: 999px;
+      padding: 8px 14px;
+      border-color: rgba(224, 236, 248, 0.34);
+      background: linear-gradient(180deg, rgba(46, 15, 32, 0.72), rgba(22, 8, 18, 0.78));
+    }
+    body.theme-jukebox .mini-btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    body.theme-jukebox .drawer {
+      border-radius: 26px;
+      border-color: rgba(224, 236, 248, 0.42);
+      background: rgba(22, 8, 18, 0.84);
+    }
+    body.theme-jukebox .box {
+      border-radius: 18px;
+      border-color: rgba(255, 215, 130, 0.25);
     }
 
     /* =========================================================================
@@ -1012,9 +1146,11 @@
     .hidden { display: none !important; }
 
     @media (max-width: 640px) {
-      body.theme-jukebox .cabinet { border-radius: 80px 80px 20px 20px; padding: 22px 18px 18px; }
-      body.theme-jukebox .cabinet-inner { border-radius: 62px 62px 14px 14px; }
-      body.theme-jukebox .grille { border-radius: 50px 50px 10px 10px; padding: 14px 16px; height: auto; }
+      body.theme-jukebox .cabinet { border-radius: 50% 50% 24px 24px / 110px 110px 24px 24px; padding: 24px 18px 20px; }
+      body.theme-jukebox .cabinet::before { border-radius: 50% 50% 18px 18px / 104px 104px 18px 18px; }
+      body.theme-jukebox .cabinet-inner { border-radius: 50% 50% 16px 16px / 88px 88px 16px 16px; padding: 20px 14px 16px; }
+      body.theme-jukebox .grille { border-radius: 50% 50% 16px 16px / 70px 70px 16px 16px; padding: 34px 18px 14px; height: auto; align-items: center; }
+      body.theme-jukebox .station-bar, body.theme-jukebox .quick-strip { border-radius: 22px; }
       .grille { height: auto; flex-direction: column; padding: 12px; }
       .vu-housing { width: 100%; max-width: 100%; height: 74px; }
       .now-playing-grid { grid-template-columns: 1fr; }
@@ -1044,6 +1180,46 @@
 
       <!-- Speaker Grille + Brand Plaque + Analog VU Meter -->
       <section class="grille">
+        <!-- Flowing Art Deco Wurlitzer Chrome Arch & Bubble Filigree (visible in Jukebox theme) -->
+        <svg class="jb-arch-svg" viewBox="0 0 720 162" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="jbChrome" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a8bdd4" stop-opacity="0.7" />
+              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#ffe599" stop-opacity="0.95" />
+              <stop offset="72%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#a8bdd4" stop-opacity="0.7" />
+            </linearGradient>
+            <linearGradient id="jbTubeGlowL" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.8" />
+              <stop offset="55%" stop-color="#ffae00" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#ffe873" stop-opacity="0.4" />
+            </linearGradient>
+            <linearGradient id="jbTubeGlowR" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#00d9ff" stop-opacity="0.8" />
+              <stop offset="55%" stop-color="#00f59b" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#ffe873" stop-opacity="0.4" />
+            </linearGradient>
+          </defs>
+          <!-- Sweeping concentric cathedral chrome arches -->
+          <path d="M 14 158 C 14 38, 175 10, 360 10 C 545 10, 706 38, 706 158" fill="none" stroke="url(#jbChrome)" stroke-width="3.2" opacity="0.82" />
+          <path d="M 38 158 C 44 54, 190 24, 360 24 C 530 24, 676 54, 682 158" fill="none" stroke="url(#jbChrome)" stroke-width="2" opacity="0.62" />
+          <path d="M 68 158 C 82 72, 206 39, 360 39 C 514 39, 638 72, 652 158" fill="none" stroke="url(#jbChrome)" stroke-width="1.4" opacity="0.42" />
+          <!-- Graceful Art Deco wave swooshes meeting at top crest -->
+          <path d="M 22 146 Q 180 48, 360 16 Q 540 48, 698 146" fill="none" stroke="url(#jbChrome)" stroke-width="2.2" opacity="0.55" />
+          <path d="M 10 156 C 28 74, 108 32, 210 18" fill="none" stroke="url(#jbTubeGlowL)" stroke-width="8" stroke-linecap="round" opacity="0.55" />
+          <path d="M 710 156 C 692 74, 612 32, 510 18" fill="none" stroke="url(#jbTubeGlowR)" stroke-width="8" stroke-linecap="round" opacity="0.55" />
+          <!-- Central Art Deco sunburst crest at top center -->
+          <circle cx="360" cy="24" r="7" fill="#ffe875" stroke="#ffffff" stroke-width="1.8" opacity="0.92" />
+          <path d="M 318 28 Q 360 6, 402 28" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+          <!-- Rising champagne bubbles along the left & right curved light tubes -->
+          <circle class="jb-bubble" cx="46" cy="118" r="3.4" fill="#fff3c4" style="animation-delay:0s;" />
+          <circle class="jb-bubble" cx="76" cy="96" r="2.6" fill="#ffd2e2" style="animation-delay:1.1s;" />
+          <circle class="jb-bubble" cx="118" cy="72" r="3" fill="#ffe588" style="animation-delay:2.3s;" />
+          <circle class="jb-bubble" cx="674" cy="118" r="3.4" fill="#d4fbff" style="animation-delay:0.5s;" />
+          <circle class="jb-bubble" cx="644" cy="96" r="2.6" fill="#c8ffe9" style="animation-delay:1.7s;" />
+          <circle class="jb-bubble" cx="602" cy="72" r="3" fill="#ffe588" style="animation-delay:2.9s;" />
+        </svg>
         <div class="badge-plaque">
           <div class="brand">MARTIN'S RADIO MIXER</div>
           <div class="sub" id="stationSub">NPO RADIO 2 · STANDALONE WEB APP</div>
@@ -1410,7 +1586,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 3.6 — Ad-Free Listening · 12 NL Zenders × Spotify Premium · ICY Sync + Jingle</span>
+        <span>Firmware 3.7 — Ad-Free Listening · 12 NL Zenders × Spotify Premium · ICY Sync + Jingle</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
@@ -1737,44 +1913,98 @@
        ========================================================================= */
     function buildJukeboxBulbs() {
       const wrap = $("jukeboxBulbs");
+      const cab = $("cabinet");
+      if (!wrap || !cab) return;
       wrap.innerHTML = "";
-      const palette = ["#ff2a6d", "#ffae00", "#ffe84d", "#00f59b", "#00d9ff", "#d46bff"];
+
+      const W = cab.clientWidth || 810;
+      const H = cab.clientHeight || 820;
+      const isMobile = W <= 640;
+      const inset = isMobile ? 11 : 15;
+      const rx = Math.max(40, Math.min(W / 2, isMobile ? W / 2 : 405) - inset);
+      const ry = Math.max(40, Math.min(H * 0.42, isMobile ? 110 : 190) - inset);
+      const br = Math.max(8, (isMobile ? 24 : 38) - inset);
+      const cx = W / 2;
+      const topCy = inset + ry;
+
+      const palette = ["#ff2a6d", "#ff9e1b", "#ffe84d", "#00f5a0", "#00d9ff", "#d46bff"];
       const positions = [];
 
-      // Left pilaster bulbs (going up)
-      for (let i = 0; i < 10; i++) {
-        const y = 94 - i * 8.2;
-        positions.push({ x: 1.5, y });
+      // 1. Left pilaster (going up smoothly toward the arch springline)
+      const sideBottom = H - inset - br - 8;
+      const sideTop = topCy + 22;
+      const sideSpan = Math.max(0, sideBottom - sideTop);
+      const sideCount = Math.max(4, Math.round(sideSpan / 48));
+      for (let i = 0; i < sideCount; i++) {
+        const t = sideCount === 1 ? 0.5 : i / sideCount;
+        positions.push({ x: inset, y: sideBottom - t * sideSpan });
       }
-      // Arched top bulbs (11 bulbs curving smoothly across the Wurlitzer arch)
-      for (let i = 0; i <= 12; i++) {
-        const t = i / 12; // 0..1 left to right
-        const x = 6 + t * 88;
-        // Parabolic arch approximation matching 155px corner radii
-        const edge = Math.abs(t - 0.5) * 2; // 0 at center, 1 at ends
-        const y = 1.6 + Math.pow(edge, 3.2) * 11;
-        positions.push({ x, y });
+
+      // 2. Top cathedral arch (arc-length parameterized exact ellipse -> perfectly even spacing!)
+      const samples = [];
+      let totalLen = 0;
+      const steps = 160;
+      for (let s = 0; s <= steps; s++) {
+        const theta = Math.PI * (1 - s / steps); // PI (left) -> 0 (right)
+        const x = cx + rx * Math.cos(theta);
+        const y = topCy - ry * Math.sin(theta);
+        if (s > 0) {
+          const dx = x - samples[s - 1].x;
+          const dy = y - samples[s - 1].y;
+          totalLen += Math.hypot(dx, dy);
+        }
+        samples.push({ x, y, d: totalLen });
       }
-      // Right pilaster bulbs (going down)
-      for (let i = 0; i < 10; i++) {
-        const y = 20 + i * 8.2;
-        positions.push({ x: 98.5, y });
+      const archCount = isMobile ? 13 : 21;
+      for (let i = 0; i < archCount; i++) {
+        const targetD = (i / (archCount - 1)) * totalLen;
+        let lo = 0, hi = samples.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (samples[mid].d < targetD) lo = mid + 1;
+          else hi = mid;
+        }
+        const pt = samples[lo];
+        positions.push({ x: pt.x, y: pt.y });
       }
-      // Bottom rim bulbs
-      for (let i = 1; i <= 9; i++) {
-        positions.push({ x: 94 - i * 8.8, y: 98.4 });
+
+      // 3. Right pilaster (going down from arch springline)
+      for (let i = 1; i <= sideCount; i++) {
+        const t = sideCount === 1 ? 0.5 : i / sideCount;
+        positions.push({ x: W - inset, y: sideTop + t * sideSpan });
+      }
+
+      // 4. Bottom rim (right to left)
+      const botLeft = inset + br + 24;
+      const botRight = W - inset - br - 24;
+      const botSpan = Math.max(0, botRight - botLeft);
+      const botCount = Math.max(5, Math.round(botSpan / 62));
+      for (let i = 0; i <= botCount; i++) {
+        const t = i / botCount;
+        positions.push({ x: botRight - t * botSpan, y: H - inset });
       }
 
       positions.forEach((pos, idx) => {
         const b = document.createElement("span");
         b.className = "jb-bulb";
         const color = palette[idx % palette.length];
-        b.style.left = pos.x + "%";
-        b.style.top = pos.y + "%";
+        b.style.left = pos.x.toFixed(1) + "px";
+        b.style.top = pos.y.toFixed(1) + "px";
         b.style.color = color;
         b.style.background = color;
-        b.style.animationDelay = ((idx % 6) * 0.22).toFixed(2) + "s";
+        b.style.animationDelay = ((idx % 12) * 0.14).toFixed(2) + "s";
         wrap.appendChild(b);
+      });
+    }
+
+    let jukeboxBulbRaf = null;
+    function scheduleJukeboxBulbsReflow() {
+      if (jukeboxBulbRaf) cancelAnimationFrame(jukeboxBulbRaf);
+      jukeboxBulbRaf = requestAnimationFrame(() => {
+        jukeboxBulbRaf = null;
+        if (state.settings.theme === "jukebox" && !state.settings.miniMode) {
+          buildJukeboxBulbs();
+        }
       });
     }
 
@@ -1789,6 +2019,7 @@
       document.querySelectorAll("#themeSwitcher .theme-chip").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.theme === theme);
       });
+      if (theme === "jukebox") scheduleJukeboxBulbsReflow();
     }
 
     function applyMiniMode(enabled) {
@@ -3878,12 +4109,17 @@
     }
 
     async function boot() {
-      buildJukeboxBulbs();
       buildStationControls();
       applyHashConfigIfPresent();
       loadStoredTokens();
       syncInputsFromSettings();
       wireEvents();
+      buildJukeboxBulbs();
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => scheduleJukeboxBulbsReflow()).observe($("cabinet"));
+      } else {
+        window.addEventListener("resize", scheduleJukeboxBulbsReflow);
+      }
       if (window.Spotify && window.Spotify.Player) state.spotifySdkReady = true;
       await handleSpotifyCallbackIfPresent();
       await initSpotifySession();
@@ -3897,7 +4133,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v3.6 gereed (standaard: ${getCurrentStation().name} · Thema: ${state.settings.theme} · ICY Sync + Jingle).`, "ok");
+      addLog(`Martin's Radio Mixer v3.7 gereed (standaard: ${getCurrentStation().name} · Thema: ${state.settings.theme} · Vloeiende Jukebox + ICY Sync).`, "ok");
     }
 
     boot();
