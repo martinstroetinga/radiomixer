@@ -64,7 +64,8 @@
       padding: 0 4px;
     }
 
-    .theme-switcher {
+    .theme-switcher,
+    .view-controls {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -167,8 +168,8 @@
     }
 
     body.theme-jukebox .cabinet {
-      /* True unbroken elliptical Wurlitzer cathedral dome across the entire top */
-      border-radius: 405px 405px 38px 38px / 190px 190px 38px 38px;
+      /* True unbroken elliptical Wurlitzer cathedral dome across the entire top (scales cleanly to fullscreen too!) */
+      border-radius: 50% 50% 38px 38px / 190px 190px 38px 38px;
       padding: 32px 30px 26px;
       border: 4px solid #eef4fb;
       background:
@@ -188,7 +189,7 @@
       content: "";
       position: absolute;
       inset: 6px;
-      border-radius: 399px 399px 32px 32px / 184px 184px 32px 32px;
+      border-radius: 50% 50% 32px 32px / 184px 184px 32px 32px;
       padding: 8px;
       background: conic-gradient(
         from var(--jb-angle, 0deg),
@@ -270,7 +271,7 @@
     }
 
     body.theme-jukebox .cabinet-inner {
-      border-radius: 375px 375px 26px 26px / 158px 158px 26px 26px;
+      border-radius: 50% 50% 26px 26px / 158px 158px 26px 26px;
       padding: 24px 20px 18px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(255, 195, 95, 0.2) 0%, transparent 42%),
@@ -283,7 +284,7 @@
     }
 
     body.theme-jukebox .grille {
-      border-radius: 355px 355px 28px 28px / 134px 134px 28px 28px;
+      border-radius: 50% 50% 28px 28px / 134px 134px 28px 28px;
       height: 162px;
       padding: 46px 56px 14px;
       align-items: flex-end;
@@ -587,6 +588,43 @@
     body.mini-mode .deck { grid-template-columns: 1fr; padding: 0; }
     body.mini-mode .btn { padding: 8px 11px; font-size: 0.72rem; }
     body.mini-mode .quick-strip { padding: 6px 10px; }
+
+    /* =========================================================================
+       FULLSCREEN / KIOSK DISPLAY MODUS (⛶ VOLLEDIG SCHERM / SNELTOETS F)
+       ========================================================================= */
+    body.is-fullscreen {
+      justify-content: center;
+      padding: 14px 22px 22px;
+    }
+    body.is-fullscreen .top-toolbar {
+      max-width: 960px;
+      opacity: 0.34;
+      transition: opacity 0.25s ease;
+    }
+    body.is-fullscreen .top-toolbar:hover,
+    body.is-fullscreen .top-toolbar:focus-within {
+      opacity: 1;
+    }
+    body.is-fullscreen .cabinet {
+      max-width: 960px;
+    }
+    body.is-fullscreen .clock {
+      font-size: clamp(2.6rem, 6.5vw, 3.8rem);
+    }
+    body.is-fullscreen .np-title {
+      font-size: 0.94rem;
+    }
+    body.is-fullscreen .np-sub {
+      font-size: 0.78rem;
+    }
+    body.is-fullscreen .btn {
+      font-size: 0.86rem;
+      padding: 13px 20px;
+    }
+    body.is-fullscreen.theme-jukebox .grille {
+      height: 178px;
+      padding: 50px 68px 16px;
+    }
 
     /* =========================================================================
        CORE RADIO COMPONENTS
@@ -1161,7 +1199,7 @@
 </head>
 <body>
 
-  <!-- Theme Switcher & Compact Mini-Player Toggle -->
+  <!-- Theme Switcher, Mini-Player & Fullscreen Toggles -->
   <nav class="top-toolbar" aria-label="Thema en weergave">
     <div class="theme-switcher" id="themeSwitcher">
       <button type="button" class="theme-chip active" data-theme="walnut">🪵 Walnoot</button>
@@ -1169,7 +1207,10 @@
       <button type="button" class="theme-chip" data-theme="hifi">🎛️ Zilver Hi-Fi</button>
       <button type="button" class="theme-chip" data-theme="studio">🖤 Studio</button>
     </div>
-    <button type="button" class="theme-chip" id="btnMiniMode" title="Klap de radio in tot een compacte mini-speler">📐 Mini-speler</button>
+    <div class="view-controls">
+      <button type="button" class="theme-chip" id="btnMiniMode" title="Klap de radio in tot een compacte mini-speler">📐 Mini-speler</button>
+      <button type="button" class="theme-chip" id="btnFullscreen" title="Schakel volledig scherm in of uit (sneltoets: F)">⛶ Volledig scherm</button>
+    </div>
   </nav>
 
   <main class="cabinet" id="cabinet" aria-label="Martin's Radio Mixer">
@@ -1586,7 +1627,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 3.7 — Ad-Free Listening · 12 NL Zenders × Spotify Premium · ICY Sync + Jingle</span>
+        <span>Firmware 3.8 — Ad-Free Listening · 12 NL Zenders × Spotify Premium · Fullscreen</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
@@ -1804,6 +1845,8 @@
       inNewsNow: false,
       skipThisNewsBlock: false,
       isFading: false,
+      isFullscreen: false,
+      wakeLock: null,
       needlePos: 0.5,
 
       // Radio audio & ICY (with buffer-sync delay queue)
@@ -1921,7 +1964,7 @@
       const H = cab.clientHeight || 820;
       const isMobile = W <= 640;
       const inset = isMobile ? 11 : 15;
-      const rx = Math.max(40, Math.min(W / 2, isMobile ? W / 2 : 405) - inset);
+      const rx = Math.max(40, (W / 2) - inset);
       const ry = Math.max(40, Math.min(H * 0.42, isMobile ? 110 : 190) - inset);
       const br = Math.max(8, (isMobile ? 24 : 38) - inset);
       const cx = W / 2;
@@ -2029,6 +2072,72 @@
       const btn = $("btnMiniMode");
       btn.classList.toggle("active", state.settings.miniMode);
       btn.textContent = state.settings.miniMode ? "⊞ Volledige radio" : "📐 Mini-speler";
+    }
+
+    async function requestScreenWakeLock() {
+      if (!("wakeLock" in navigator) || state.wakeLock) return;
+      try {
+        state.wakeLock = await navigator.wakeLock.request("screen");
+        state.wakeLock.addEventListener("release", () => { state.wakeLock = null; });
+      } catch (_) {}
+    }
+
+    function releaseScreenWakeLock() {
+      if (!state.wakeLock) return;
+      try { state.wakeLock.release(); } catch (_) {}
+      state.wakeLock = null;
+    }
+
+    function applyFullscreenUi(active) {
+      state.isFullscreen = !!active;
+      document.body.classList.toggle("is-fullscreen", state.isFullscreen);
+      const btn = $("btnFullscreen");
+      if (btn) {
+        btn.classList.toggle("active", state.isFullscreen);
+        btn.textContent = state.isFullscreen ? "✕ Sluit volledig scherm" : "⛶ Volledig scherm";
+      }
+      if (state.isFullscreen) {
+        if (state.settings.miniMode) applyMiniMode(false);
+        $("drawer").classList.add("hidden");
+        $("btnToggleDrawer").textContent = "⚙️ Instellingen & Detectie ▸";
+        requestScreenWakeLock();
+      } else {
+        releaseScreenWakeLock();
+      }
+      setTimeout(scheduleJukeboxBulbsReflow, 120);
+    }
+
+    async function toggleFullscreen() {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) {
+        try {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (_) {
+          applyFullscreenUi(false);
+        }
+        return;
+      }
+      if (state.isFullscreen) {
+        applyFullscreenUi(false);
+        return;
+      }
+      const root = document.documentElement;
+      try {
+        if (root.requestFullscreen) {
+          await root.requestFullscreen();
+          applyFullscreenUi(true);
+        } else if (root.webkitRequestFullscreen) {
+          root.webkitRequestFullscreen();
+          applyFullscreenUi(true);
+        } else {
+          applyFullscreenUi(true);
+          showToast("⛶ Theatermodus actief (druk op Esc of de knop om te sluiten)");
+        }
+      } catch (_) {
+        applyFullscreenUi(true);
+        showToast("⛶ Theatermodus actief");
+      }
     }
 
     /* =========================================================================
@@ -3881,11 +3990,36 @@
     }
 
     function wireEvents() {
-      // Theme chips & Mini-player
+      // Theme chips, Mini-player & Fullscreen
       document.querySelectorAll("#themeSwitcher .theme-chip").forEach((btn) => {
         btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
       });
-      $("btnMiniMode").addEventListener("click", () => applyMiniMode(!state.settings.miniMode));
+      $("btnMiniMode").addEventListener("click", () => {
+        if (!state.settings.miniMode && state.isFullscreen) toggleFullscreen();
+        applyMiniMode(!state.settings.miniMode);
+      });
+      $("btnFullscreen").addEventListener("click", toggleFullscreen);
+
+      const onFsChange = () => {
+        const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        applyFullscreenUi(active);
+      };
+      document.addEventListener("fullscreenchange", onFsChange);
+      document.addEventListener("webkitfullscreenchange", onFsChange);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.isFullscreen) requestScreenWakeLock();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key === "Escape" && state.isFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+          applyFullscreenUi(false);
+        }
+      });
 
       // Main buttons
       $("btnPower").addEventListener("click", togglePower);
@@ -4133,7 +4267,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v3.7 gereed (standaard: ${getCurrentStation().name} · Thema: ${state.settings.theme} · Vloeiende Jukebox + ICY Sync).`, "ok");
+      addLog(`Martin's Radio Mixer v3.8 gereed (standaard: ${getCurrentStation().name} · Thema: ${state.settings.theme} · Fullscreen + Vloeiende Jukebox).`, "ok");
     }
 
     boot();
