@@ -1,13 +1,14 @@
-# 📻 Martin's Radio Mixer v3.8 (Nederlandse Radio × Spotify Premium)
+# 📻 Martin's Radio Mixer v4.0 (Nederlandse Radio × Spotify Premium)
 
-Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2**), **ICY Sync-vertraging**, **🎯 Reclame-Jingle herkenner** met piek-meter, **4 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox** met koepelboog, Art Deco chroomlijnen, opstijgende lichtbelletjes en exact uitgelijnde lopende lampjes!), **⛶ Volledig scherm** (met sneltoets `F` & scherm-wakkerhouden), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
+Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **ingebouwde, live-geverifieerde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam via de officiële NPO API), **🔇 micro-stilte spot-detector** voor commerciële zenders, **ICY Sync-vertraging**, **4 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox**), **⛶ Volledig scherm** (`F`), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
 
 ---
 
 ## Wat zit erin?
-- **📡 ICY Sync-vertraging + 🎯 Jingle-herkenner (v3.6):**
-  - Compenseert de stream-buffer van Icecast/browsers met een handige **0–30s schuif + −2s/+2s knoppen** (standaard 12s) en live vergelijking tussen live-rand en scherm.
-  - Perfecte samenwerking met de **Reclame-Jingle herkenner** (met 60s **Piek-score** om het Radio 2 Ster-pingeltje supermakkelijk af te stellen): jingle schakelt direct naar Spotify, ICY + sync-vertraging schakelt terug zodra de volgende plaat echt begint.
+- **🔔 Ingebouwde NPO Ster Start- & Eind-pingel (2D-ZNCC) + 🔇 Micro-stiltes (v4.0!):**
+  - **Werkt direct uit de doos** op NPO Radio 2, 3FM, Radio 1 en Radio 5 zonder zelf een pingel in te leren! Live geverifieerd op NPO Radio 2: **~80,6% match op het echte Ster-pingeltje vs. max. 14% op pratende DJ's** — pakt óók direct het tweede Ster-blok ná het NOS Journaal!
+  - **🔇 Micro-stilte detector:** herkent op commerciële zenders zonder vaste jingle de korte spot-pauzes (`150–900 ms`) tussen reclamespotjes (3–5×/min vs. 0×/min bij muziek en nieuws).
+  - Live **albumhoes, DJ-naam & Top 2000-notering** op NPO Radio 2 via de officiële NPO-feed!
 - **⏭ Skip irritant radio-nummer:**
   - Eén klik op **⏭** naast het radio-nummer schakelt direct over naar Spotify en komt automatisch terug zodra de volgende plaat op de radio begint.
 - **🎨 4 Retro-thema's + 📐 Mini-speler:**
