@@ -1691,7 +1691,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 4.1 — Ingebouwde NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Login Fix · Fullscreen</span>
+        <span>Firmware 4.2 — NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Storage-Safe Login · Fullscreen</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
@@ -1909,9 +1909,30 @@
       jinglesByStation: USER_DEFAULTS.jinglesByStation ? JSON.parse(JSON.stringify(USER_DEFAULTS.jinglesByStation)) : {}
     };
 
+    /* Safe Storage Wrappers (never crash even when Edge blocks localStorage/cookies!) */
+    const _memStore = new Map();
+    let _storageBlocked = false;
+
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { _storageBlocked = true; }
+      try { return window.sessionStorage.getItem(key); } catch (_) {}
+      return _memStore.has(key) ? _memStore.get(key) : null;
+    }
+    function safeStorageSet(key, val) {
+      _memStore.set(key, String(val));
+      try { window.localStorage.setItem(key, String(val)); return true; } catch (_) { _storageBlocked = true; }
+      try { window.sessionStorage.setItem(key, String(val)); return true; } catch (_) {}
+      return false;
+    }
+    function safeStorageRemove(key) {
+      _memStore.delete(key);
+      try { window.localStorage.removeItem(key); } catch (_) {}
+      try { window.sessionStorage.removeItem(key); } catch (_) {}
+    }
+
     function loadSettings() {
       let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
+      try { saved = JSON.parse(safeStorageGet(STORAGE_KEY) || "{}"); } catch (_) {}
       const merged = { ...DEFAULT_SETTINGS, ...saved };
 
       if (!STATIONS.some((st) => st.id === merged.stationId)) merged.stationId = "npo-radio2";
@@ -1928,7 +1949,7 @@
         if (merged.start1 === 55 && merged.stop1 === 6) { merged.start1 = 57; merged.stop1 = 4; }
         if ((merged.jingleThreshold || 0) > 58) merged.jingleThreshold = 50;
         merged.settingsVersion = 40;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (_) {}
+        safeStorageSet(STORAGE_KEY, JSON.stringify(merged));
       }
 
       if (!merged.spotifyClientId && USER_DEFAULTS.spotifyClientId) merged.spotifyClientId = USER_DEFAULTS.spotifyClientId;
@@ -1942,8 +1963,7 @@
     }
 
     function saveSettings() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.settings)); }
-      catch (e) { addLog("Kon instellingen niet opslaan: " + e.message, "warn"); }
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state.settings));
     }
 
     /* =========================================================================
@@ -3286,11 +3306,16 @@
         }
         const verifier = randomString(64);
         const challenge = await sha256Base64Url(verifier);
-        localStorage.setItem(VERIFIER_KEY, verifier);
-        const params = new URLSearchParams({
+        const savedInBrowser = safeStorageSet(VERIFIER_KEY, verifier);
+        const paramsObj = {
           response_type: "code", client_id: clientId, scope: SPOTIFY_SCOPES,
           code_challenge_method: "S256", code_challenge: challenge, redirect_uri: getRedirectUri()
-        });
+        };
+        // If Edge blocks localStorage/cookies, carry verifier+clientId safely across the OAuth redirect via state!
+        if (!savedInBrowser || _storageBlocked) {
+          paramsObj.state = btoa(JSON.stringify({ v: verifier, c: clientId }));
+        }
+        const params = new URLSearchParams(paramsObj);
         const authUrl = "https://accounts.spotify.com/authorize?" + params.toString();
 
         // Populate fallback link in case an installed Edge/Chrome PWA window blocks cross-origin navigation
@@ -3316,8 +3341,25 @@
         return;
       }
       if (!code) return;
-      const verifier = localStorage.getItem(VERIFIER_KEY);
-      const clientId = (state.settings.spotifyClientId || "").trim();
+
+      let verifier = safeStorageGet(VERIFIER_KEY);
+      let clientId = (state.settings.spotifyClientId || "").trim();
+
+      // Fallback when browser blocked localStorage during redirect: restore from OAuth state param
+      const oauthState = params.get("state");
+      if (oauthState && (!verifier || !clientId)) {
+        try {
+          const decoded = JSON.parse(atob(oauthState));
+          if (!verifier && decoded.v) verifier = decoded.v;
+          if (!clientId && decoded.c) {
+            clientId = String(decoded.c).trim();
+            state.settings.spotifyClientId = clientId;
+            if ($("inpClientId")) $("inpClientId").value = clientId;
+            saveSettings();
+          }
+        } catch (_) {}
+      }
+
       if (!verifier || !clientId) { history.replaceState({}, document.title, getRedirectUri()); return; }
 
       try {
@@ -3332,7 +3374,7 @@
         const data = await res.json();
         if (!res.ok || !data.access_token) throw new Error(data.error_description || data.error || "Token fout");
         storeSpotifyTokens(data);
-        localStorage.removeItem(VERIFIER_KEY);
+        safeStorageRemove(VERIFIER_KEY);
         history.replaceState({}, document.title, getRedirectUri());
         addLog("Spotify Premium succesvol gekoppeld!", "ok");
         showToast("🎵 Spotify gekoppeld!");
@@ -3350,12 +3392,12 @@
         refresh_token: data.refresh_token || prev.refresh_token || "",
         expires_at: Date.now() + ((data.expires_in || 3600) - 90) * 1000
       };
-      localStorage.setItem(TOKEN_KEY, JSON.stringify(state.spotifyTokens));
+      safeStorageSet(TOKEN_KEY, JSON.stringify(state.spotifyTokens));
     }
 
     function loadStoredTokens() {
       try {
-        const t = JSON.parse(localStorage.getItem(TOKEN_KEY) || "null");
+        const t = JSON.parse(safeStorageGet(TOKEN_KEY) || "null");
         if (t && t.access_token) state.spotifyTokens = t;
       } catch (_) {}
     }
@@ -3407,7 +3449,7 @@
       if (state.spotifyPlayer) { try { state.spotifyPlayer.disconnect(); } catch (_) {} state.spotifyPlayer = null; }
       state.spotifyTokens = null; state.spotifyUser = null; state.browserDeviceId = null;
       state.spotifyConnected = false; state.spotifyPlaying = false;
-      localStorage.removeItem(TOKEN_KEY);
+      safeStorageRemove(TOKEN_KEY);
       updateSpotifyUiStatus();
       updateLikeButtonState();
       if (notify) showToast("Uitgelogd bij Spotify");
@@ -4705,7 +4747,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v4.1 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
+      addLog(`Martin's Radio Mixer v4.2 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
     }
 
     boot();
