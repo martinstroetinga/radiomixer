@@ -406,13 +406,15 @@
       box-shadow: 0 4px 0 #694111, 0 6px 14px rgba(0,0,0,0.55);
     }
     body.theme-jukebox .btn.btn-power {
-      background: linear-gradient(180deg, #ff6699 0%, #d81b60 55%, #9c1143 100%);
-      border-color: #ffd6e5;
-    }
-    body.theme-jukebox .btn.btn-power.is-on {
       background: linear-gradient(180deg, #52ffba 0%, #00c878 55%, #008f54 100%);
       border-color: #c2ffe4;
       color: #062516;
+    }
+    body.theme-jukebox .btn.btn-power.is-on {
+      background: linear-gradient(180deg, #ff6699 0%, #d81b60 55%, #9c1143 100%);
+      border-color: #ffd6e5;
+      color: #fff6ea;
+      box-shadow: 0 4px 0 #5b0927, 0 0 16px rgba(216, 27, 96, 0.5);
     }
     body.theme-jukebox .btn.btn-ad {
       background: linear-gradient(180deg, #ffe08a 0%, #f09e24 58%, #be6b0e 100%);
@@ -1067,12 +1069,12 @@
     .btn:hover { filter: brightness(1.06); }
     .btn:active, .btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #5b4322, 0 2px 6px rgba(0,0,0,0.45); }
     .btn.btn-power {
-      background: linear-gradient(180deg, #ff7a6b 0%, #d84334 55%, #a82c20 100%);
-      color: #fff6ea; border-color: #f3a197; box-shadow: 0 4px 0 #5d1812, 0 6px 12px rgba(0,0,0,0.45);
+      background: linear-gradient(180deg, #52e37d 0%, #24ad4f 55%, #197f39 100%);
+      color: #fff6ea; border-color: #9bf5b7; box-shadow: 0 4px 0 #104f24, 0 6px 12px rgba(0,0,0,0.45);
     }
     .btn.btn-power.is-on {
-      background: linear-gradient(180deg, #52e37d 0%, #24ad4f 55%, #197f39 100%);
-      border-color: #9bf5b7; box-shadow: 0 4px 0 #104f24, 0 0 16px rgba(36, 173, 79, 0.45);
+      background: linear-gradient(180deg, #ff7a6b 0%, #d84334 55%, #a82c20 100%);
+      color: #fff6ea; border-color: #f3a197; box-shadow: 0 4px 0 #5d1812, 0 0 16px rgba(216, 67, 52, 0.45);
     }
     .btn.btn-ad {
       background: linear-gradient(180deg, #ffd479 0%, #e59d2c 60%, #b87414 100%);
@@ -1413,7 +1415,7 @@
         </div>
 
         <div class="buttons-wrap">
-          <button class="btn btn-power" id="btnPower" type="button">⏻ START</button>
+          <button class="btn btn-power" id="btnPower" type="button">▶ START</button>
           <button class="btn" id="btnRadio" type="button">📻 RADIO 2</button>
           <button class="btn active-mode" id="btnAuto" type="button">✨ AUTO</button>
           <button class="btn" id="btnSpotify" type="button">🎵 SPOTIFY</button>
@@ -1662,7 +1664,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 4.3 — NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Storage-Safe Login · Fullscreen</span>
+        <span>Firmware 4.4 — NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Storage-Safe Login · Fullscreen</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
@@ -1849,7 +1851,7 @@
       fadeDurationSec: 1.8,
 
       // Detection, ICY Sync, Anti-DJ Ster Jingle & Micro-Silences
-      settingsVersion: 43,
+      settingsVersion: 44,
       detectMode: "smart",
       icyDelaySec: 24,
       returnOnNewTrack: true,
@@ -1907,8 +1909,9 @@
       if (!["smart", "jingle", "timer"].includes(merged.detectMode)) merged.detectMode = "smart";
       if (!merged.jinglesByStation || typeof merged.jinglesByStation !== "object") merged.jinglesByStation = {};
 
-      // One-time v4.0 Anti-DJ + Built-in NPO Ster migration (preserves Spotify, theme, station, custom jingles & ICY delay!)
-      if ((merged.settingsVersion || 0) < 40) {
+      // One-time migrations based on saved.settingsVersion (not merged!) so legacy v3.x settings migrate reliably
+      const prevVer = parseInt(saved.settingsVersion, 10) || 0;
+      if (prevVer < 40) {
         merged.icyWindowOnly = true;
         merged.icyStartAd = true;
         merged.microSilenceAd = true;
@@ -1916,14 +1919,14 @@
         if (merged.start1 === 55 && merged.stop1 === 6) { merged.start1 = 57; merged.stop1 = 4; }
         if ((merged.jingleThreshold || 0) > 58) merged.jingleThreshold = 50;
       }
-      if ((merged.settingsVersion || 0) < 43) {
+      if (prevVer < 44) {
         delete merged.returnForNews;
         delete merged.newsDurationMin;
         delete merged.returnForHalfNews;
         delete merged.halfNewsDurationMin;
         if ((merged.icyDelaySec || 0) < 24 && merged.icyDelaySec !== 0) merged.icyDelaySec = 24;
         if ((merged.maxAdMinutes || 0) < 12) merged.maxAdMinutes = 12;
-        merged.settingsVersion = 43;
+        merged.settingsVersion = 44;
         safeStorageSet(STORAGE_KEY, JSON.stringify(merged));
       }
 
@@ -2310,8 +2313,7 @@
           }
           const opt = document.createElement("option");
           opt.value = st.id;
-          const badge = st.id === "custom" ? "" : (st.icy ? " • ICY+VU" : st.cors ? " • VU" : " • Stream");
-          opt.textContent = st.name + badge;
+          opt.textContent = st.name;
           groups[st.group].appendChild(opt);
         }
       };
@@ -4096,7 +4098,7 @@
 
       const pBtn = $("btnPower");
       pBtn.classList.toggle("is-on", state.poweredOn);
-      pBtn.textContent = state.poweredOn ? "⏻ AAN" : "⏻ START";
+      pBtn.textContent = state.poweredOn ? "⏹ STOP" : "▶ START";
 
       if (!state.poweredOn) {
         $("dotRadioConn").className = "dot";
@@ -4643,7 +4645,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v4.3 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
+      addLog(`Martin's Radio Mixer v4.4 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
     }
 
     boot();
