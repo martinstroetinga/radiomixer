@@ -1101,7 +1101,57 @@
     .mini-btn.spotify-cta { background: rgba(29, 185, 84, 0.22); border-color: rgba(29, 185, 84, 0.7); color: #9df7ba; }
     .mini-btn.spotify-cta:hover { background: rgba(29, 185, 84, 0.34); }
     .mini-btn.news-on { background: rgba(78, 161, 255, 0.2); border-color: rgba(78, 161, 255, 0.65); color: #b8dcff; }
+    .mini-btn.sonos-cta { background: rgba(255, 195, 85, 0.18); border-color: rgba(255, 207, 112, 0.65); color: #ffe5a8; }
+    .mini-btn.sonos-cta:hover { background: rgba(255, 195, 85, 0.32); }
     .mini-btn.danger { background: rgba(232, 75, 60, 0.16); border-color: rgba(232, 75, 60, 0.5); color: #ffada4; }
+
+    /* Sonos Connect Modal Overlay */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 950;
+      background: rgba(6, 4, 3, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 520px;
+      background: linear-gradient(180deg, #2a1910 0%, #190f09 100%);
+      border: 2px solid var(--brass);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.85), 0 0 28px rgba(255, 195, 85, 0.18);
+      color: var(--brass-bright);
+    }
+    body.theme-jukebox .modal-card {
+      border-radius: 26px;
+      border-color: #e4eef8;
+      background: linear-gradient(180deg, #3b1324 0%, #1c0814 100%);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.9), 0 0 32px rgba(255, 72, 132, 0.3);
+    }
+    body.theme-hifi .modal-card {
+      background: linear-gradient(180deg, #233040 0%, #141c26 100%);
+      border-color: #9ec8f0;
+    }
+    body.theme-studio .modal-card {
+      background: linear-gradient(180deg, #1d2026 0%, #121419 100%);
+      border-color: #464e5c;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(200, 168, 107, 0.28);
+    }
+    .modal-head h3 { margin: 0; font-size: 0.96rem; letter-spacing: 0.06em; color: var(--amber); }
+    .modal-section {
+      background: rgba(255, 220, 150, 0.05);
+      border: 1px solid rgba(200, 168, 107, 0.22);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .modal-section h4 { margin: 0 0 6px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
 
     /* Collapsible Settings Drawer */
     .drawer {
@@ -1367,7 +1417,6 @@
           <button class="btn" id="btnRadio" type="button">📻 RADIO 2</button>
           <button class="btn active-mode" id="btnAuto" type="button">✨ AUTO</button>
           <button class="btn" id="btnSpotify" type="button">🎵 SPOTIFY</button>
-          <button class="btn btn-ad" id="btnAdNow" type="button" title="Schakel nu naar Spotify en automatisch terug bij het nieuws of de volgende plaat">⚡ RECLAME!</button>
         </div>
 
         <div class="knob-group">
@@ -1385,15 +1434,16 @@
         <div class="quick-left">
           <button class="mini-btn spotify-cta" id="btnQuickSpotify" type="button">🎵 Verbind Spotify</button>
           <button class="mini-btn news-on" id="btnQuickNews" type="button" title="Schakel automatisch terug naar de radio als het nieuws begint">📰 Nieuws: AAN</button>
+          <button class="mini-btn sonos-cta" id="btnQuickSonos" type="button" title="Stream je Radio Mixer draadloos naar je Sonos-speakers">🔊 Sonos</button>
         </div>
-        <button class="mini-btn" id="btnToggleDrawer" type="button">⚙️ Instellingen &amp; Detectie ▾</button>
+        <button class="mini-btn" id="btnToggleDrawer" type="button">⚙️ Instellingen ▸</button>
       </section>
 
-      <!-- Collapsible Settings & Detection Drawer -->
-      <section class="drawer" id="drawer">
+      <!-- Collapsible Settings Drawer (starts cleanly folded; detection settings hidden under Advanced!) -->
+      <section class="drawer hidden" id="drawer">
         <div class="drawer-tabs">
           <button class="tab-btn active" data-tab="tabSpotify" type="button">🎵 Spotify</button>
-          <button class="tab-btn" data-tab="tabDetect" type="button">🎯 Reclame &amp; Nieuws</button>
+          <button class="tab-btn hidden" id="btnTabDetect" data-tab="tabDetect" type="button">🎯 Reclame &amp; Nieuws</button>
           <button class="tab-btn" data-tab="tabStation" type="button">📻 Zender &amp; Apparaten</button>
         </div>
 
@@ -1413,8 +1463,9 @@
                   <button class="mini-btn" id="btnCopyRedirect" type="button">Kopieer</button>
                 </div>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                 <button class="mini-btn spotify-cta" id="btnSpotifyLogin" type="button">Inloggen met Spotify</button>
+                <a class="mini-btn hidden" id="lnkSpotifyFallback" href="#" target="_blank" rel="noopener" style="text-decoration:none;">↗ Open login in tab</a>
                 <button class="mini-btn danger hidden" id="btnSpotifyLogout" type="button">Uitloggen</button>
               </div>
               <p class="hint" id="spotifyUserInfo">Niet ingelogd. Vul je Spotify Client ID in en log in om je eigen afspeellijst tijdens reclame te horen.</p>
@@ -1627,9 +1678,12 @@
           </div>
 
           <div class="box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
               <h4 style="margin:0;">📜 Live Detectie-logboek</h4>
-              <button class="mini-btn" id="btnClearLog" type="button">Leeg log</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="mini-btn" id="btnToggleAdvDetect" type="button" title="Toon of verberg de geavanceerde reclame-instellingen">🔧 Geavanceerde detectie</button>
+                <button class="mini-btn" id="btnClearLog" type="button">Leeg log</button>
+              </div>
             </div>
             <div class="log-box" id="logBox"></div>
           </div>
@@ -1637,11 +1691,45 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 4.0 — Ingebouwde NPO Ster-pingel (2D-ZNCC) · Micro-stiltes · NPO Live API · Fullscreen</span>
+        <span>Firmware 4.1 — Ingebouwde NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Login Fix · Fullscreen</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
   </main>
+
+  <!-- Sonos 1-klik Koppelingsvenster -->
+  <div class="modal-backdrop hidden" id="sonosModal" role="dialog" aria-modal="true" aria-labelledby="sonosModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="sonosModalTitle">🔊 Verbind met Sonos</h3>
+        <button class="mini-btn" id="btnCloseSonos" type="button" aria-label="Sluiten">✕ Sluit</button>
+      </div>
+
+      <div class="modal-section">
+        <h4>1. Direct starten op deze Windows-pc</h4>
+        <p style="margin:0 0 10px;">Start de lokale Sonos-streamer (<b>swyh-rs</b>) automatisch op de achtergrond met 16-bit lossless FLAC — en hervat direct op je laatst gekozen Sonos-speaker!</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mini-btn spotify-cta" id="btnSonosStart" type="button">▶ Start Sonos-stream</button>
+          <button class="mini-btn danger" id="btnSonosStop" type="button">⏹ Stop Sonos-stream</button>
+        </div>
+        <p class="hint" id="sonosModalStatus" style="margin-top:8px;">Vraagt je browser de eerste keer om toestemming voor <b>Radio Mixer Sonos</b>? Vink dan <i>Altijd toestaan</i> aan.</p>
+      </div>
+
+      <div class="modal-section">
+        <h4>2. Nog niet geïnstalleerd op deze Windows-pc?</h4>
+        <p style="margin:0 0 10px;">Download de gratis 1-klik installer hieronder en dubbelklik er 1× op. Hij installeert automatisch <b>swyh-rs</b>, zet <b>16-bit FLAC + stilte-injectie + auto-start</b> goed en activeert de knop hierboven (geen admin-rechten nodig!).</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <a class="mini-btn sonos-cta" href="Installeer-Sonos-Koppeling.bat" download="Installeer-Sonos-Koppeling.bat" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">⬇️ Installeer Sonos-koppeling (Windows)</a>
+          <a class="mini-btn" href="https://vb-audio.com/Cable/" target="_blank" rel="noopener" style="text-decoration:none;">🔌 Optioneel: VB-Cable (stille laptop)</a>
+        </div>
+      </div>
+
+      <div class="modal-section" style="margin-bottom:0;">
+        <h4>🍎 Mac, iPhone of iPad?</h4>
+        <p style="margin:0;">Op Apple-apparaten hoef je niets te installeren — kies via <b>AirPlay 2</b> rechtstreeks je Sonos-kamers!</p>
+      </div>
+    </div>
+  </div>
 
   <audio id="radioAudioCors" crossorigin="anonymous" preload="none"></audio>
   <audio id="radioAudioPlain" preload="none"></audio>
@@ -2139,6 +2227,30 @@
       state.wakeLock = null;
     }
 
+    function triggerSonosProtocol(action) {
+      const url = action === "stop" ? "radiomixer-sonos://stop" : "radiomixer-sonos://start";
+      const statusEl = $("sonosModalStatus");
+      if (action === "stop") {
+        statusEl.textContent = "⏹ Stop-signaal gestuurd naar Sonos-streamer…";
+        showToast("⏹ Sonos-stream wordt gestopt…");
+      } else {
+        statusEl.textContent = "▶ Start-signaal gestuurd! Gebeurt er na 3 sec niets? Installeer dan stap 2 hieronder.";
+        showToast("🔊 Sonos-stream wordt opgestart…");
+      }
+      let f = document.getElementById("sonosProtoFrame");
+      if (!f) {
+        f = document.createElement("iframe");
+        f.id = "sonosProtoFrame";
+        f.style.display = "none";
+        document.body.appendChild(f);
+      }
+      try { f.src = url; } catch (_) { window.location.href = url; }
+    }
+
+    function openSonosModal(show) {
+      $("sonosModal").classList.toggle("hidden", !show);
+    }
+
     function applyFullscreenUi(active) {
       state.isFullscreen = !!active;
       document.body.classList.toggle("is-fullscreen", state.isFullscreen);
@@ -2150,7 +2262,7 @@
       if (state.isFullscreen) {
         if (state.settings.miniMode) applyMiniMode(false);
         $("drawer").classList.add("hidden");
-        $("btnToggleDrawer").textContent = "⚙️ Instellingen & Detectie ▸";
+        $("btnToggleDrawer").textContent = "⚙️ Instellingen ▸";
         requestScreenWakeLock();
       } else {
         releaseScreenWakeLock();
@@ -3151,25 +3263,47 @@
     }
 
     async function startSpotifyLogin() {
-      const clientId = (state.settings.spotifyClientId || "").trim();
-      if (!clientId) {
-        showToast("Vul eerst je Spotify Client ID in onder Instellingen → Spotify.");
-        openDrawerTo("tabSpotify");
-        $("inpClientId").focus();
-        return;
+      try {
+        const inputVal = ($("inpClientId") && $("inpClientId").value || "").trim();
+        if (inputVal && inputVal !== state.settings.spotifyClientId) {
+          state.settings.spotifyClientId = inputVal;
+          saveSettings();
+        }
+        const clientId = (state.settings.spotifyClientId || "").trim();
+        if (!clientId) {
+          showToast("Vul eerst je Spotify Client ID in onder Instellingen → Spotify.");
+          openDrawerTo("tabSpotify");
+          $("inpClientId").focus();
+          return;
+        }
+        if (window.location.protocol === "file:") {
+          showToast("Spotify-login werkt via https://martinstroetinga.github.io/radiomixer/, niet via file://");
+          return;
+        }
+        if (!window.crypto || !window.crypto.subtle) {
+          showToast("Browser mist Web Crypto (open de site via HTTPS, niet via file://).");
+          return;
+        }
+        const verifier = randomString(64);
+        const challenge = await sha256Base64Url(verifier);
+        localStorage.setItem(VERIFIER_KEY, verifier);
+        const params = new URLSearchParams({
+          response_type: "code", client_id: clientId, scope: SPOTIFY_SCOPES,
+          code_challenge_method: "S256", code_challenge: challenge, redirect_uri: getRedirectUri()
+        });
+        const authUrl = "https://accounts.spotify.com/authorize?" + params.toString();
+
+        // Populate fallback link in case an installed Edge/Chrome PWA window blocks cross-origin navigation
+        const fb = $("lnkSpotifyFallback");
+        if (fb) { fb.href = authUrl; fb.classList.remove("hidden"); }
+
+        addLog("Doorsturen naar Spotify-inlogpagina…", "ok");
+        showToast("🎵 Doorsturen naar Spotify-inlog…");
+        window.location.assign(authUrl);
+      } catch (err) {
+        addLog("Spotify-login fout: " + err.message, "warn");
+        showToast("Spotify-login fout: " + err.message);
       }
-      if (window.location.protocol === "file:") {
-        showToast("Spotify-login werkt via https://martinstroetinga.github.io/radiomixer/, niet via file://");
-        return;
-      }
-      const verifier = randomString(64);
-      const challenge = await sha256Base64Url(verifier);
-      localStorage.setItem(VERIFIER_KEY, verifier);
-      const params = new URLSearchParams({
-        response_type: "code", client_id: clientId, scope: SPOTIFY_SCOPES,
-        code_challenge_method: "S256", code_challenge: challenge, redirect_uri: getRedirectUri()
-      });
-      window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
     }
 
     async function handleSpotifyCallbackIfPresent() {
@@ -4201,6 +4335,7 @@
     function openDrawerTo(tabId) {
       if (state.settings.miniMode) applyMiniMode(false);
       $("drawer").classList.remove("hidden");
+      $("btnToggleDrawer").textContent = "⚙️ Instellingen ▾";
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
     }
@@ -4274,8 +4409,11 @@
         if (e.key === "f" || e.key === "F") {
           e.preventDefault();
           toggleFullscreen();
-        } else if (e.key === "Escape" && state.isFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) {
-          applyFullscreenUi(false);
+        } else if (e.key === "Escape") {
+          if (!$("sonosModal").classList.contains("hidden")) { openSonosModal(false); return; }
+          if (state.isFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+            applyFullscreenUi(false);
+          }
         }
       });
 
@@ -4309,16 +4447,6 @@
         switchToSource("spotify", "Handmatig Spotify");
         updateAllUi();
       });
-      $("btnAdNow").addEventListener("click", () => {
-        state.mode = "auto";
-        state.manualAdOneShot = true;
-        state.skipTrackMode = false;
-        state.skippedTrackRaw = "";
-        if (state.inNewsNow) state.skipThisNewsBlock = true;
-        addLog("⚡ Handmatige Reclame-skip → Spotify aan, automatisch terug bij nieuws, muziek of volgend nummer!", "ad");
-        switchToSource("spotify", "⚡ Reclame-knop");
-        updateAllUi();
-      });
 
       // ⏭ Skip Radio Track + ❤️ Save Radio Track + ⏮ / ⏭ Spotify Skip
       $("btnSkipRadio").addEventListener("click", skipIrritatingRadioTrack);
@@ -4350,9 +4478,10 @@
         updateKnobVisuals();
       });
 
-      // Quick strip & settings jingle buttons
+      // Quick strip, Sonos modal & settings jingle buttons
       $("btnQuickSpotify").addEventListener("click", () => {
-        if (!state.spotifyConnected && state.settings.spotifyClientId) startSpotifyLogin();
+        const cid = (($("inpClientId") && $("inpClientId").value) || state.settings.spotifyClientId || "").trim();
+        if (!state.spotifyConnected && cid) startSpotifyLogin();
         else openDrawerTo("tabSpotify");
       });
       $("btnQuickNews").addEventListener("click", () => {
@@ -4362,6 +4491,11 @@
         updateNewsQuickButton();
         showToast(state.settings.returnForNews ? "📰 Terugschakelen voor nieuws AAN" : "📰 Terugschakelen voor nieuws UIT");
       });
+      $("btnQuickSonos").addEventListener("click", () => openSonosModal(true));
+      $("btnCloseSonos").addEventListener("click", () => openSonosModal(false));
+      $("sonosModal").addEventListener("click", (e) => { if (e.target === $("sonosModal")) openSonosModal(false); });
+      $("btnSonosStart").addEventListener("click", () => triggerSonosProtocol("start"));
+      $("btnSonosStop").addEventListener("click", () => triggerSonosProtocol("stop"));
       $("btnLearnStart").addEventListener("click", () => captureJingleTemplate("start"));
       $("btnLearnEnd").addEventListener("click", () => captureJingleTemplate("end"));
       $("btnRestoreNpoJingle").addEventListener("click", () => {
@@ -4386,17 +4520,38 @@
       $("btnToggleDrawer").addEventListener("click", () => {
         if (state.settings.miniMode) applyMiniMode(false);
         const hidden = $("drawer").classList.toggle("hidden");
-        $("btnToggleDrawer").textContent = hidden ? "⚙️ Instellingen & Detectie ▸" : "⚙️ Instellingen & Detectie ▾";
+        $("btnToggleDrawer").textContent = hidden ? "⚙️ Instellingen ▸" : "⚙️ Instellingen ▾";
+      });
+      $("btnToggleAdvDetect").addEventListener("click", () => {
+        const tabBtn = $("btnTabDetect");
+        const nowHidden = tabBtn.classList.toggle("hidden");
+        $("btnToggleAdvDetect").textContent = nowHidden ? "🔧 Geavanceerde detectie" : "🔒 Verberg detectie-tab";
+        if (!nowHidden) {
+          openDrawerTo("tabDetect");
+        } else if ($("tabDetect").classList.contains("active")) {
+          openDrawerTo("tabStation");
+        }
       });
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => openDrawerTo(btn.dataset.tab));
       });
 
-      // Spotify Tab
+      // Spotify Tab (save Client ID live on input AND change so immediate click always works!)
+      $("inpClientId").addEventListener("input", (e) => {
+        state.settings.spotifyClientId = e.target.value.trim();
+        saveSettings();
+      });
       $("inpClientId").addEventListener("change", (e) => {
         state.settings.spotifyClientId = e.target.value.trim();
         saveSettings();
-        showToast("Spotify Client ID opgeslagen.");
+        if (state.settings.spotifyClientId) showToast("Spotify Client ID opgeslagen.");
+      });
+      window.addEventListener("storage", (e) => {
+        if (e.key === TOKEN_KEY && e.newValue && !state.spotifyConnected) {
+          loadStoredTokens();
+          initSpotifySession();
+          showToast("🎵 Spotify-sessie automatisch overgenomen!");
+        }
       });
       $("btnCopyRedirect").addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(getRedirectUri()); showToast("Redirect URI gekopieerd!"); }
@@ -4550,7 +4705,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v4.0 gereed (standaard: ${getCurrentStation().name} · Ingebouwde NPO Ster-pingel actief!).`, "ok");
+      addLog(`Martin's Radio Mixer v4.1 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
     }
 
     boot();
