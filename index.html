@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Martin's Radio Mixer — Nederlandse Radio × Spotify</title>
   <meta name="theme-color" content="#3a2615" />
-  <meta name="description" content="Retro Nederlandse radiomixer (standaard NPO Radio 2) met Spotify Premium integratie, 1-klik radio-nummers opslaan, thema's incl. verlichte Jukebox, live ICY-metadata en automatisch terug voor het nieuws." />
+  <meta name="description" content="Retro Nederlandse radiomixer (standaard NPO Radio 2) met Spotify Premium integratie, 1-klik radio-nummers opslaan, thema's incl. verlichte Jukebox, live ICY-metadata, ingebouwde NPO Ster-pingels en 1-klik Sonos-koppeling." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a2615'/%3E%3Crect x='6' y='8' width='52' height='22' rx='5' fill='%23bba57b'/%3E%3Crect x='8' y='34' width='48' height='18' rx='4' fill='%231d130e' stroke='%23c5a76b' stroke-width='2'/%3E%3Ccircle cx='32' cy='43' r='4' fill='%23e0473c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1386,7 +1386,7 @@
                 <span id="spotifyStateBadge">Gepauzeerd</span>
               </div>
               <div class="np-title" id="spotifyTrackTitle">Koppel Spotify Premium</div>
-              <div class="np-sub" id="spotifyTrackArtist">Pauzeert automatisch bij radio &amp; nieuws</div>
+              <div class="np-sub" id="spotifyTrackArtist">Pauzeert automatisch bij radio</div>
             </div>
             <div class="sp-controls" aria-label="Spotify bediening">
               <button class="sp-ctrl-btn" id="btnSpPrev" type="button" title="Vorig Spotify-nummer" disabled>⏮</button>
@@ -1429,11 +1429,10 @@
         </div>
       </section>
 
-      <!-- Clean Quick Action Strip (without pingel buttons on main page) -->
+      <!-- Clean Quick Action Strip (without pingel or news buttons on main page) -->
       <section class="quick-strip">
         <div class="quick-left">
           <button class="mini-btn spotify-cta" id="btnQuickSpotify" type="button">🎵 Verbind Spotify</button>
-          <button class="mini-btn news-on" id="btnQuickNews" type="button" title="Schakel automatisch terug naar de radio als het nieuws begint">📰 Nieuws: AAN</button>
           <button class="mini-btn sonos-cta" id="btnQuickSonos" type="button" title="Stream je Radio Mixer draadloos naar je Sonos-speakers">🔊 Sonos</button>
         </div>
         <button class="mini-btn" id="btnToggleDrawer" type="button">⚙️ Instellingen ▸</button>
@@ -1443,7 +1442,7 @@
       <section class="drawer hidden" id="drawer">
         <div class="drawer-tabs">
           <button class="tab-btn active" data-tab="tabSpotify" type="button">🎵 Spotify</button>
-          <button class="tab-btn hidden" id="btnTabDetect" data-tab="tabDetect" type="button">🎯 Reclame &amp; Nieuws</button>
+          <button class="tab-btn hidden" id="btnTabDetect" data-tab="tabDetect" type="button">🎯 Reclame-detectie</button>
           <button class="tab-btn" data-tab="tabStation" type="button">📻 Zender &amp; Apparaten</button>
         </div>
 
@@ -1505,42 +1504,14 @@
           </div>
         </div>
 
-        <!-- TAB 2: RECLAMEDETECTIE & NIEUWS -->
+        <!-- TAB 2: RECLAMEDETECTIE -->
         <div class="tab-panel" id="tabDetect">
-          <!-- NIEUWS-BLOK -->
-          <div class="box" style="margin-bottom:12px; border-color: rgba(78, 161, 255, 0.45); background: rgba(78, 161, 255, 0.06);">
-            <h4 style="color:#9fd0ff;">📰 Automatisch terugschakelen voor het Nieuws</h4>
-            <div class="field-grid" style="margin-bottom:0;">
-              <div>
-                <label class="row">
-                  <span><b>Hele uur nieuws</b> (schakelt terug om :59:55)</span>
-                  <input type="checkbox" id="chkReturnForNews" />
-                </label>
-                <label class="row">
-                  <span>Duur hele-uur nieuws (minuten, bijv. 2.8)</span>
-                  <input type="number" class="tiny" id="inpNewsMin" min="1" max="6" step="0.5" />
-                </label>
-              </div>
-              <div>
-                <label class="row">
-                  <span><b>Halve uur nieuws</b> (schakelt terug om :29:55)</span>
-                  <input type="checkbox" id="chkReturnHalfNews" />
-                </label>
-                <label class="row">
-                  <span>Duur halve-uur nieuws (minuten, bijv. 1.5)</span>
-                  <input type="number" class="tiny" id="inpHalfNewsMin" min="1" max="4" step="0.5" />
-                </label>
-              </div>
-            </div>
-            <p class="hint">Zo mis je het NOS Journaal / ANP Nieuws nooit! Komt er ná het nieuws nog een kort reclameblokje, dan schakelt de mixer daarna gewoon nog even terug naar Spotify tot het eerste liedje begint.</p>
-          </div>
-
           <!-- ICY SYNC-VERTRAGING -->
           <div class="box" style="margin-bottom:12px; border-color: rgba(255, 207, 112, 0.42); background: rgba(255, 195, 85, 0.06);">
             <h4>📡 ICY Sync-vertraging (gelijkzetten met je geluid)</h4>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
-              <span style="font-size:0.78rem;">Vertraging: <b id="lblIcyDelayVal" style="color:var(--amber);">12 sec</b></span>
-              <input type="range" id="rngIcyDelay" min="0" max="30" step="1" style="flex:1; min-width:140px;" />
+              <span style="font-size:0.78rem;">Vertraging: <b id="lblIcyDelayVal" style="color:var(--amber);">24 sec</b></span>
+              <input type="range" id="rngIcyDelay" min="0" max="45" step="1" style="flex:1; min-width:140px;" />
               <div style="display:flex; gap:4px;">
                 <button class="mini-btn" id="btnIcyMinus" type="button">−2s</button>
                 <button class="mini-btn" id="btnIcyPlus" type="button">+2s</button>
@@ -1558,7 +1529,7 @@
                 <select id="selDetectMode">
                   <option value="smart">✨ Slim Auto (ICY + Sync-delay + Jingle + vangnet)</option>
                   <option value="jingle">🔔 Reclame-jingle + ICY terug bij volgend nummer</option>
-                  <option value="timer">⏱️ Klassieke timer (met nieuws &amp; vroeg terug)</option>
+                  <option value="timer">⏱️ Klassieke timer (met vroeg terug bij nieuw nummer)</option>
                 </select>
               </label>
               <label class="row">
@@ -1585,7 +1556,7 @@
                 <span>Max. duur op Spotify na reclame-trigger (min)</span>
                 <input type="number" class="tiny" id="inpMaxAdMin" min="2" max="20" />
               </label>
-              <p class="hint" id="lblSilenceGaps">Spot-pauzes (60s): 0 / 3 · Post-nieuws DJ wordt 45s extra beschermd.</p>
+              <p class="hint" id="lblSilenceGaps">Spot-pauzes (60s): 0 / 3 (voor commerciële zenders zonder jingle).</p>
             </div>
 
             <div class="box">
@@ -1640,7 +1611,7 @@
                 Stop <input type="number" class="tiny" id="inpStop2" min="0" max="59" />
               </span>
             </div>
-            <p class="hint">Tijdens het nieuwsmoment (:59:55–:02:45) krijgt het nieuws automatisch voorrang op dit reclamevenster.</p>
+            <p class="hint">Optioneel vangnet op vaste minuten (standaard uit — de NPO Ster-pingel en ICY regelen het automatisch).</p>
           </div>
         </div>
 
@@ -1691,7 +1662,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 4.2 — NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Storage-Safe Login · Fullscreen</span>
+        <span>Firmware 4.3 — NPO Ster-pingel · 🔊 Sonos 1-klik · Edge Storage-Safe Login · Fullscreen</span>
         <span>Made for Martin Stroetinga</span>
       </footer>
     </div>
@@ -1877,20 +1848,16 @@
       volume: 85,
       fadeDurationSec: 1.8,
 
-      // Detection, ICY Sync, Anti-DJ Ster Jingle, Micro-Silences & News Return
-      settingsVersion: 40,
+      // Detection, ICY Sync, Anti-DJ Ster Jingle & Micro-Silences
+      settingsVersion: 43,
       detectMode: "smart",
-      icyDelaySec: 12,
-      returnForNews: true,
-      newsDurationMin: 2.9,
-      returnForHalfNews: false,
-      halfNewsDurationMin: 1.5,
+      icyDelaySec: 24,
       returnOnNewTrack: true,
       microSilenceAd: true,
       icyStartAd: true,
       icyWindowOnly: true,
       icyGraceSec: 25,
-      maxAdMinutes: 9,
+      maxAdMinutes: 12,
       fallbackTimer: false,
       start1: 57,
       stop1: 4,
@@ -1948,7 +1915,15 @@
         if ((merged.icyGraceSec || 0) < 20) merged.icyGraceSec = 25;
         if (merged.start1 === 55 && merged.stop1 === 6) { merged.start1 = 57; merged.stop1 = 4; }
         if ((merged.jingleThreshold || 0) > 58) merged.jingleThreshold = 50;
-        merged.settingsVersion = 40;
+      }
+      if ((merged.settingsVersion || 0) < 43) {
+        delete merged.returnForNews;
+        delete merged.newsDurationMin;
+        delete merged.returnForHalfNews;
+        delete merged.halfNewsDurationMin;
+        if ((merged.icyDelaySec || 0) < 24 && merged.icyDelaySec !== 0) merged.icyDelaySec = 24;
+        if ((merged.maxAdMinutes || 0) < 12) merged.maxAdMinutes = 12;
+        merged.settingsVersion = 43;
         safeStorageSet(STORAGE_KEY, JSON.stringify(merged));
       }
 
@@ -1982,9 +1957,6 @@
       skippedTrackRaw: "",
       skipStartedAt: 0,
       suppressWindowUntilOutOfWindow: false,
-      inNewsNow: false,
-      newsEndedAt: 0,
-      skipThisNewsBlock: false,
       isFading: false,
       isFullscreen: false,
       wakeLock: null,
@@ -2425,7 +2397,7 @@
           ? "✓ Volledig: audio + live ICY-titels + VU-meter + jingle-herkenning."
           : st.cors
             ? "✓ Audio + VU-meter + jingle-herkenning (geen publieke ICY-header)."
-            : "✓ Directe audio + nieuws + timer + ⚡ RECLAME!-knop.";
+            : "✓ Directe audio + timer-vangnet.";
       $("stationCapsHint").textContent = caps;
     }
 
@@ -2635,7 +2607,7 @@
       const st = getCurrentStation();
       if (!state.poweredOn) { showToast("Zet eerst de radio AAN."); return; }
       if (state.usingPlainAudio || !state.webAudioOk) {
-        showToast(`${st.name} ondersteunt geen audio-analyse (CORS); gebruik timer of ⚡ RECLAME!.`);
+        showToast(`${st.name} ondersteunt geen audio-analyse (CORS); gebruik de timer.`);
         return;
       }
       const skipTail = 12, winLen = 60;
@@ -2802,14 +2774,14 @@
       updateLikeButtonState();
 
       $("radioTrackTitle").textContent = info.kind === "non_music" && state.npoPresenter
-        ? (state.inNewsNow ? "NOS Journaal / Nieuws" : `🎙️ ${state.npoPresenter}`)
+        ? `🎙️ ${state.npoPresenter}`
         : info.title;
       $("radioTrackArtist").textContent = info.kind === "non_music" && state.npoProgram
         ? state.npoProgram
         : (info.kind === "music" && state.npoChartPos ? `${info.artist} · #${state.npoChartPos}` : info.artist);
       $("radioClassBadge").textContent =
         info.kind === "music" ? (state.npoChartPos ? `🎵 #${state.npoChartPos}` : "🎵 Muziek") :
-        info.kind === "ad_explicit" ? "📢 Reclame" : (state.inNewsNow ? "📰 Nieuws" : "🎙️ DJ / Praat");
+        info.kind === "ad_explicit" ? "📢 Reclame" : "🎙️ DJ / Praat";
 
       if ($("radioArt")) {
         $("radioArt").innerHTML = (info.kind === "music" && state.npoCoverUrl)
@@ -2882,7 +2854,7 @@
           const untilMs = tp.until ? Date.parse(tp.until.replace(" ", "T")) : 0;
           const nowMs = Date.now();
           state.npoTrackUntilMs = isFinite(untilMs) ? untilMs : 0;
-          const isStillPlaying = untilMs && nowMs < untilMs + (state.settings.icyDelaySec || 12) * 1000;
+          const isStillPlaying = untilMs && nowMs < untilMs + (getEffectiveIcyDelaySec() || 24) * 1000;
           state.npoCoverUrl = (isStillPlaying && tp.radioTracks && tp.radioTracks.coverUrl) ? tp.radioTracks.coverUrl : "";
           state.npoChartPos = (isStillPlaying && tp.cmsChartEditionPositions && tp.cmsChartEditionPositions.position)
             ? String(tp.cmsChartEditionPositions.position) : "";
@@ -2894,7 +2866,7 @@
           }
           if (state.lastIcyClass === "music" && state.npoChartPos) {
             $("radioClassBadge").textContent = `🎵 #${state.npoChartPos}`;
-          } else if (state.lastIcyClass === "non_music" && state.npoPresenter && !state.inNewsNow) {
+          } else if (state.lastIcyClass === "non_music" && state.npoPresenter) {
             $("radioTrackTitle").textContent = `🎙️ ${state.npoPresenter}`;
             if (state.npoProgram) $("radioTrackArtist").textContent = state.npoProgram;
           }
@@ -2913,27 +2885,51 @@
       state.npoMetaTimer = null;
     }
 
+    function getMeasuredAudioBufferLagSec() {
+      if (!state.poweredOn) return 0;
+      const el = state.usingPlainAudio ? radioAudioPlain : radioAudioCors;
+      if (!el || !el.buffered || el.buffered.length === 0) return 0;
+      try {
+        const end = el.buffered.end(el.buffered.length - 1);
+        const lag = end - (el.currentTime || 0);
+        if (isFinite(lag) && lag >= 2 && lag <= 40) return Math.round(lag);
+      } catch (_) {}
+      return 0;
+    }
+
+    function getEffectiveIcyDelaySec() {
+      const userDelay = Math.max(0, Math.min(45, parseInt(state.settings.icyDelaySec, 10) || 0));
+      if (userDelay === 0) return 0;
+      const bufLag = getMeasuredAudioBufferLagSec();
+      return Math.max(userDelay, bufLag > 0 ? Math.min(45, bufLag + 2) : 0);
+    }
+
     function updateIcySyncInfo() {
       const el = $("lblIcySyncInfo");
       if (!el) return;
-      const delaySec = Math.max(0, Math.min(30, parseInt(state.settings.icyDelaySec, 10) || 0));
-      $("lblIcyDelayVal").textContent = delaySec === 0 ? "0 sec (direct)" : `${delaySec} sec`;
+      const userDelay = Math.max(0, Math.min(45, parseInt(state.settings.icyDelaySec, 10) || 0));
+      const effDelay = getEffectiveIcyDelaySec();
+      const bufLag = getMeasuredAudioBufferLagSec();
+      $("lblIcyDelayVal").textContent = userDelay === 0
+        ? "0 sec (direct)"
+        : (effDelay > userDelay ? `${effDelay} sec (auto-buffer ${bufLag}s)` : `${userDelay} sec`);
       if (!state.poweredOn) {
         el.textContent = "Start de radio om live ICY-sync te zien.";
         return;
       }
       const st = getCurrentStation();
       if (!st.icy) {
-        el.textContent = `${st.name} stuurt geen publieke ICY-titels mee (gebruik Jingle, Nieuws of timer).`;
+        el.textContent = `${st.name} stuurt geen publieke ICY-titels mee (gebruik Jingle of timer).`;
         return;
       }
       const liveTxt = state.lastRawIcyLive === null ? "wacht…" : (state.lastRawIcyLive || "(leeg)");
       const shownTxt = state.lastIcyRaw === null ? "wacht…" : (state.lastIcyRaw || "(leeg)");
+      const bufNote = bufLag > 0 ? ` · Stream-buffer: ~${bufLag}s` : "";
       if (state.icyQueue.length) {
         const nextIn = Math.max(1, Math.ceil((state.icyQueue[0].applyAt - Date.now()) / 1000));
-        el.textContent = `Live-rand: "${liveTxt}" (komt over ${nextIn}s op scherm) · Nu zichtbaar: "${shownTxt}"`;
+        el.textContent = `Live-rand: "${liveTxt}" (over ${nextIn}s op scherm) · Nu: "${shownTxt}"${bufNote}`;
       } else {
-        el.textContent = `Live & scherm gelijk: "${shownTxt}" (vertraging: ${delaySec}s)`;
+        el.textContent = `Live & scherm gelijk: "${shownTxt}" (sync: ${effDelay}s${bufNote})`;
       }
     }
 
@@ -2981,7 +2977,7 @@
         return;
       }
 
-      const delaySec = Math.max(0, Math.min(30, parseInt(state.settings.icyDelaySec, 10) || 0));
+      const delaySec = getEffectiveIcyDelaySec();
       $("dotIcy").className = "dot on-green";
       $("lblIcy").textContent = delaySec > 0 ? `ICY: Sync -${delaySec}s` : "ICY: Live";
 
@@ -3012,22 +3008,8 @@
     }
 
     /* =========================================================================
-       NEWS WINDOW & HYBRID DETECTION ENGINE
+       HYBRID DETECTION ENGINE (JINGLE + SYNCED ICY + MICRO-SILENCE + TIMER)
        ========================================================================= */
-    function isNewsWindow(now) {
-      const s = state.settings;
-      const secInHour = now.getMinutes() * 60 + now.getSeconds();
-      if (s.returnForNews) {
-        const dur = Math.round((parseFloat(s.newsDurationMin) || 2.8) * 60);
-        if (secInHour >= 3595 || secInHour < dur) return true;
-      }
-      if (s.returnForHalfNews) {
-        const dur = Math.round((parseFloat(s.halfNewsDurationMin) || 1.5) * 60);
-        if (secInHour >= 1795 && secInHour < 1800 + dur) return true;
-      }
-      return false;
-    }
-
     function isMinuteInBlock(minute, start, stop) {
       start = ((start % 60) + 60) % 60;
       stop = ((stop % 60) + 60) % 60;
@@ -3045,8 +3027,6 @@
     function getNextWindowSwitch(now) {
       const mins = [state.settings.start1 % 60, state.settings.stop1 % 60];
       if (state.settings.extraBlock) mins.push(state.settings.start2 % 60, state.settings.stop2 % 60);
-      if (state.settings.returnForNews) mins.push(0);
-      if (state.settings.returnForHalfNews) mins.push(30);
       let best = null;
       for (const m of mins) {
         const cand = new Date(now.getTime());
@@ -3068,53 +3048,7 @@
       const jingles = getStationJingles(st.id);
       const thresh = s.jingleThreshold / 100;
 
-      // 0. NEWS PRIORITY (with post-news Ster Start-pingel early exit after 85s of news!)
-      const newsNow = isNewsWindow(now);
-      const prevNews = state.inNewsNow;
-      state.inNewsNow = newsNow;
-
-      if (newsNow && !prevNews) {
-        state.skipThisNewsBlock = false;
-        addLog(`📰 Het nieuws begint op ${st.shortName}!`, "news");
-        updateAllUi();
-      } else if (!newsNow && prevNews) {
-        state.skipThisNewsBlock = false;
-        state.newsEndedAt = nowMs;
-        if (state.lastIcyClass !== "music") state.nonMusicSince = nowMs;
-        addLog("📰 Nieuwsblok afgelopen — 45s DJ-intro bescherming actief.", "news");
-        updateAllUi();
-      }
-
-      if (newsNow && !state.skipThisNewsBlock && (state.mode === "auto" || state.manualAdOneShot || state.skipTrackMode)) {
-        if (state.activeSource === "spotify") {
-          addLog(`📰 Terug naar ${st.shortName} voor het nieuws!`, "news");
-          state.manualAdOneShot = false;
-          state.skipTrackMode = false;
-          state.skippedTrackRaw = "";
-          switchToSource("radio", "📰 Nieuws");
-          return;
-        }
-        // Check if NOS Journaal ended early and post-news Ster Block #2 already started!
-        const secInHour = now.getMinutes() * 60 + now.getSeconds();
-        const pastCoreNews = (secInHour >= 85 && secInHour < 600) || (secInHour >= 1860 && secInHour < 2200);
-        if (pastCoreNews && jingles.start && !state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 66) {
-          const score = computeTemplateScore(jingles.start);
-          state.liveStartScore = score;
-          if (score > state.peakStartScore) { state.peakStartScore = score; state.peakStartAt = nowMs; }
-          if (score >= Math.max(thresh, 0.52) && nowMs - state.lastStartMatchTime > 20000 && s.detectMode !== "timer") {
-            state.lastStartMatchTime = nowMs;
-            state.skipThisNewsBlock = true;
-            const pct = Math.round(score * 100);
-            addLog(`🎯 Post-nieuws Ster start-pingel herkend (${pct}%) → Spotify!`, "ad");
-            showToast(`🎯 Ster-reclame ná nieuws (${pct}%) → Spotify`);
-            switchToSource("spotify", `Ster-pingel (${pct}%)`);
-            return;
-          }
-        }
-        return;
-      }
-
-      // 0.5 SKIP-IRRITANT-NUMMER SAFETY TIMEOUT (voor zenders zonder ICY of vastgelopen ICY)
+      // 0. SKIP-IRRITANT-NUMMER SAFETY TIMEOUT (voor zenders zonder ICY of vastgelopen ICY)
       if (state.skipTrackMode && state.activeSource === "spotify") {
         const elapsedSec = (nowMs - state.skipStartedAt) / 1000;
         const limitSec = st.icy ? Math.max(300, s.maxAdMinutes * 60) : 210;
@@ -3127,45 +3061,52 @@
         }
       }
 
-      // 1. Live Jingle Matching (2D-ZNCC anti-DJ met 60s piek-meter + ingebouwde NPO Ster-pingels!)
+      // 1. Live Jingle Matching (2D-ZNCC anti-DJ + Start/End onderlinge uitsluiting!)
       if (nowMs - state.peakStartAt > 60000) state.peakStartScore = 0;
       if (nowMs - state.peakEndAt > 60000) state.peakEndScore = 0;
 
       if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 66) {
+        const startScore = jingles.start ? computeTemplateScore(jingles.start) : 0;
+        const endScore = jingles.end ? computeTemplateScore(jingles.end) : 0;
+        state.liveStartScore = startScore;
+        state.liveEndScore = endScore;
+        if (startScore > state.peakStartScore) { state.peakStartScore = startScore; state.peakStartAt = nowMs; }
+        if (endScore > state.peakEndScore) { state.peakEndScore = endScore; state.peakEndAt = nowMs; }
+
+        const startBeatsEnd = !jingles.end || (startScore >= endScore + 0.05);
+        const endThresh = Math.max(thresh, 0.56);
+        const endBeatsStart = !jingles.start || (endScore >= startScore + 0.05);
+
         if (jingles.start) {
-          const score = computeTemplateScore(jingles.start);
-          state.liveStartScore = score;
-          if (score > state.peakStartScore) { state.peakStartScore = score; state.peakStartAt = nowMs; }
-          if (score >= 0.38 && score < thresh && nowMs - state.lastStartNearLogAt > 15000) {
+          if (startScore >= 0.38 && startScore < thresh && startBeatsEnd && nowMs - state.lastStartNearLogAt > 15000) {
             state.lastStartNearLogAt = nowMs;
-            addLog(`🎯 Start-jingle bijna-match: ${Math.round(score * 100)}% (drempel staat op ${s.jingleThreshold}%).`, "ok");
+            addLog(`🎯 Start-jingle bijna-match: ${Math.round(startScore * 100)}% (drempel staat op ${s.jingleThreshold}%).`, "ok");
           }
           if (
-            score >= thresh &&
+            startScore >= thresh &&
+            startBeatsEnd &&
             nowMs - state.lastStartMatchTime > 20000 &&
             state.mode === "auto" &&
             s.detectMode !== "timer" &&
             state.activeSource === "radio"
           ) {
             state.lastStartMatchTime = nowMs;
-            const pct = Math.round(score * 100);
-            addLog(`🎯 Reclame-start jingle herkend (${pct}%) op ${st.shortName} → Spotify!`, "ad");
+            const pct = Math.round(startScore * 100);
+            addLog(`🎯 Reclame-start jingle herkend (${pct}% vs eind ${Math.round(endScore * 100)}%) op ${st.shortName} → Spotify!`, "ad");
             showToast(`🎯 Start-jingle (${pct}%) → Spotify`);
             switchToSource("spotify", `Jingle (${pct}%)`);
             return;
           }
-        } else { state.liveStartScore = 0; }
+        }
 
         if (jingles.end) {
-          const score = computeTemplateScore(jingles.end);
-          state.liveEndScore = score;
-          if (score > state.peakEndScore) { state.peakEndScore = score; state.peakEndAt = nowMs; }
-          if (score >= 0.38 && score < thresh && nowMs - state.lastEndNearLogAt > 15000) {
+          if (endScore >= 0.42 && endScore < endThresh && endBeatsStart && nowMs - state.lastEndNearLogAt > 15000) {
             state.lastEndNearLogAt = nowMs;
-            addLog(`🎯 Eind-jingle bijna-match: ${Math.round(score * 100)}% (drempel staat op ${s.jingleThreshold}%).`, "ok");
+            addLog(`🎯 Eind-jingle bijna-match: ${Math.round(endScore * 100)}% (drempel staat op ${Math.round(endThresh * 100)}%).`, "ok");
           }
           if (
-            score >= thresh &&
+            endScore >= endThresh &&
+            endBeatsStart &&
             nowMs - state.lastEndMatchTime > 20000 &&
             (state.mode === "auto" || state.manualAdOneShot) &&
             !state.skipTrackMode &&
@@ -3173,15 +3114,15 @@
             nowMs - state.adStartedAt > 18000
           ) {
             state.lastEndMatchTime = nowMs;
-            const pct = Math.round(score * 100);
-            addLog(`🎯 Reclame-einde jingle herkend (${pct}%) → terug naar ${st.shortName}!`, "ok");
+            const pct = Math.round(endScore * 100);
+            addLog(`🎯 Reclame-einde jingle herkend (${pct}% vs start ${Math.round(startScore * 100)}%) → terug naar ${st.shortName}!`, "ok");
             showToast(`🎯 Einde reclame (${pct}%) → terug naar ${st.shortName}`);
             state.manualAdOneShot = false;
             if (nowMs - state.adStartedAt >= 45000) state.suppressWindowUntilOutOfWindow = true;
             switchToSource("radio", `Eind-jingle (${pct}%)`);
             return;
           }
-        } else { state.liveEndScore = 0; }
+        }
       } else {
         state.liveStartScore = 0;
         state.liveEndScore = 0;
@@ -3210,7 +3151,6 @@
             switchToSource("spotify", "ICY Reclame");
             return;
           }
-          const postNewsDjGuard = state.newsEndedAt > 0 && (nowMs - state.newsEndedAt < 45000);
           const npoSongStillRunning = state.settings.stationId === "npo-radio2" && state.npoTrackUntilMs > nowMs + 5000;
           // Micro-silence spot-gap detector for commercial stations without a jingle!
           if (
@@ -3218,7 +3158,6 @@
             !jingles.start &&
             !state.usingPlainAudio &&
             state.webAudioOk &&
-            !postNewsDjGuard &&
             !npoSongStillRunning &&
             inWindow &&
             !state.suppressWindowUntilOutOfWindow &&
@@ -3231,7 +3170,7 @@
             switchToSource("spotify", `🔇 Spot-pauzes (${gaps}×)`);
             return;
           }
-          const allowIcyFallback = s.icyStartAd && !jingles.start && !postNewsDjGuard && !npoSongStillRunning;
+          const allowIcyFallback = s.icyStartAd && !jingles.start && !npoSongStillRunning;
           if (
             allowIcyFallback &&
             state.lastIcyClass === "non_music" &&
@@ -3907,7 +3846,7 @@
         $("dotIcy").className = "dot on-blue";
         $("lblIcy").textContent = "ICY: N.v.t.";
         $("radioTrackTitle").textContent = st.name + " Live";
-        $("radioTrackArtist").textContent = st.cors ? "VU-meter & jingle-detectie actief" : "Nieuws, timer & ⚡ RECLAME!-knop actief";
+        $("radioTrackArtist").textContent = st.cors ? "VU-meter & jingle-detectie actief" : "Directe audio & timer-vangnet actief";
       }
       startNpoMetaPolling();
       addLog(`${st.name} gestart — luisteren maar!`, "ok");
@@ -3922,7 +3861,6 @@
       state.manualAdOneShot = false;
       state.skippedTrackRaw = state.lastIcyRaw || "";
       state.skipStartedAt = Date.now();
-      if (state.inNewsNow) state.skipThisNewsBlock = true;
 
       const trackLabel = state.skippedTrackRaw ? `'${state.skippedTrackRaw}'` : "huidige plaat";
       if (st.icy) {
@@ -4092,7 +4030,7 @@
       if (!state.spotifyConnected) {
         badge.textContent = "Niet gekoppeld";
         $("spotifyTrackTitle").textContent = "Koppel Spotify Premium";
-        $("spotifyTrackArtist").textContent = "Pauzeert automatisch bij radio & nieuws";
+        $("spotifyTrackArtist").textContent = "Pauzeert automatisch bij radio";
         $("spotifyArt").innerHTML = "🎵";
         return;
       }
@@ -4152,15 +4090,6 @@
       }
     }
 
-    function updateNewsQuickButton() {
-      const on = state.settings.returnForNews || state.settings.returnForHalfNews;
-      const btn = $("btnQuickNews");
-      btn.classList.toggle("news-on", on);
-      btn.textContent = on
-        ? (state.settings.returnForHalfNews ? "📰 Nieuws: :00 + :30" : "📰 Nieuws: AAN")
-        : "📰 Nieuws: UIT";
-    }
-
     function updateAllUi() {
       const st = getCurrentStation();
       document.body.classList.toggle("is-playing", state.poweredOn);
@@ -4178,28 +4107,22 @@
 
       const tag = $("sourceTag");
       tag.className = "source-tag";
-      $("cardRadio").classList.remove("active-radio", "active-news");
+      $("cardRadio").classList.remove("active-radio");
       $("cardSpotify").classList.remove("active-spotify");
 
       if (!state.poweredOn) {
         tag.textContent = "STAND-BY";
       } else if (state.activeSource === "radio") {
-        if (state.inNewsNow && (state.settings.returnForNews || state.settings.returnForHalfNews)) {
-          tag.textContent = `📰 NIEUWS OP ${st.shortName.toUpperCase()}`;
-          tag.classList.add("is-news");
-          $("cardRadio").classList.add("active-news");
-        } else {
-          tag.textContent = `📻 ${st.shortName.toUpperCase()} LIVE`;
-          tag.classList.add("is-radio");
-          $("cardRadio").classList.add("active-radio");
-        }
+        tag.textContent = `📻 ${st.shortName.toUpperCase()} LIVE`;
+        tag.classList.add("is-radio");
+        $("cardRadio").classList.add("active-radio");
       } else if (state.activeSource === "spotify") {
         tag.textContent = "🎵 SPOTIFY SPEELT";
         tag.classList.add("is-spotify");
         $("cardSpotify").classList.add("active-spotify");
       }
 
-      $("ledRadio").className = "dot" + (state.poweredOn && state.activeSource === "radio" ? (state.inNewsNow ? " on-blue" : " on-green") : "");
+      $("ledRadio").className = "dot" + (state.poweredOn && state.activeSource === "radio" ? " on-green" : "");
       $("ledAuto").className = "dot" + (state.poweredOn && state.mode === "auto" ? " on-amber" : "");
       $("ledSpotify").className = "dot" + (state.poweredOn && state.activeSource === "spotify" ? " on-spotify" : "");
       $("ledOverride").className = "dot" + (state.poweredOn && state.mode === "override" ? " on-red" : "");
@@ -4215,7 +4138,7 @@
 
       const modeName =
         state.skipTrackMode ? "⏭ Plaat overgeslagen (terug bij volgend nummer)" :
-        state.manualAdOneShot ? "Reclame-skip (terug bij nieuws of volgende plaat)" :
+        state.manualAdOneShot ? "Reclame-skip (terug bij volgende plaat)" :
         state.mode === "override" ? "Handmatige Override" :
         state.settings.detectMode === "smart" ? "Slim Auto (ICY Sync + Jingle)" :
         state.settings.detectMode === "jingle" ? "Jingle + ICY Sync" : "Klassieke Timer";
@@ -4224,8 +4147,6 @@
 
       if (!state.poweredOn) {
         $("statusText").textContent = `Klaar voor gebruik — klik op START om ${st.name} aan te zetten`;
-      } else if (state.activeSource === "radio" && state.inNewsNow) {
-        $("statusText").textContent = `📰 Nieuws op ${st.name} — reclamedetectie wacht tot het nieuws klaar is`;
       } else if (state.activeSource === "spotify") {
         if (etaSec > 0 && (state.skipTrackMode || state.mode === "auto" || state.manualAdOneShot)) {
           $("statusText").textContent = `⏳ Volgend nummer gespot op ${st.shortName} — schakelt synchroon terug over ${etaSec}s…`;
@@ -4233,14 +4154,13 @@
           $("statusText").textContent = `⏭ Plaat overgeslagen → Spotify actief tot de volgende plaat op ${st.shortName} begint`;
         } else {
           $("statusText").textContent = state.spotifyConnected
-            ? `Spotify actief (${state.adTriggerReason || modeName}) · wacht op volgende plaat of nieuws`
+            ? `Spotify actief (${state.adTriggerReason || modeName}) · wacht op eind-pingel of volgende plaat`
             : `${st.shortName} gedempt tijdens reclame (${state.adTriggerReason || modeName}) · koppel Spotify`;
         }
       } else {
         $("statusText").textContent = `${st.name} actief · Modus: ${modeName}`;
       }
 
-      updateNewsQuickButton();
       updateKnobVisuals();
       renderSpotifyTrackCard();
       updateLikeButtonState();
@@ -4262,15 +4182,11 @@
         const diffSec = Math.max(0, Math.floor((nextSw - now) / 1000));
         const mm = String(Math.floor(diffSec / 60)).padStart(2, "0");
         const ss = String(diffSec % 60).padStart(2, "0");
-        if (state.inNewsNow) {
-          $("countdownText").textContent = "📰 Nieuws bezig";
-        } else if (etaSec > 0) {
+        if (etaSec > 0) {
           $("countdownText").textContent = `Terug over: ${etaSec}s`;
         } else if (state.skipTrackMode && !st.icy && state.activeSource === "spotify") {
           const rem = Math.max(0, Math.ceil(210 - (Date.now() - state.skipStartedAt) / 1000));
           $("countdownText").textContent = `Skip eindigt: ${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
-        } else if (nextSw.getMinutes() === 0 && state.settings.returnForNews) {
-          $("countdownText").textContent = `Nieuws over: ${mm}:${ss}`;
         } else {
           $("countdownText").textContent = isInConfiguredAdWindow(now) ? `Venster eindigt: ${mm}:${ss}` : `Volgend venster: ${mm}:${ss}`;
         }
@@ -4292,7 +4208,7 @@
         const hasJingle = !!getStationJingles().start;
         $("lblSilenceGaps").textContent = hasJingle
           ? `Spot-pauzes (60s): ${state.silenceGapTimes.length} · Ster-jingle actief (geen DJ-storing!)`
-          : `Spot-pauzes (60s): ${state.silenceGapTimes.length} / 3 · Post-nieuws DJ wordt 45s extra beschermd.`;
+          : `Spot-pauzes (60s): ${state.silenceGapTimes.length} / 3 (voor commerciële zenders zonder jingle).`;
       }
       updateIcySyncInfo();
     }
@@ -4347,8 +4263,6 @@
         theme: s.theme, stationId: s.stationId, spotifyClientId: s.spotifyClientId,
         playlistUri: s.playlistUri, customPlaylistLabel: s.customPlaylistLabel, shuffle: s.shuffle,
         detectMode: s.detectMode, icyDelaySec: s.icyDelaySec,
-        returnForNews: s.returnForNews, newsDurationMin: s.newsDurationMin,
-        returnForHalfNews: s.returnForHalfNews, halfNewsDurationMin: s.halfNewsDurationMin,
         returnOnNewTrack: s.returnOnNewTrack, microSilenceAd: s.microSilenceAd,
         icyStartAd: s.icyStartAd, icyWindowOnly: s.icyWindowOnly,
         icyGraceSec: s.icyGraceSec, maxAdMinutes: s.maxAdMinutes, fallbackTimer: s.fallbackTimer,
@@ -4388,11 +4302,6 @@
       $("redirectUriDisplay").textContent = getRedirectUri();
       $("chkShuffle").checked = !!s.shuffle;
 
-      $("chkReturnForNews").checked = !!s.returnForNews;
-      $("inpNewsMin").value = s.newsDurationMin;
-      $("chkReturnHalfNews").checked = !!s.returnForHalfNews;
-      $("inpHalfNewsMin").value = s.halfNewsDurationMin;
-
       $("rngIcyDelay").value = s.icyDelaySec;
       updateIcySyncInfo();
 
@@ -4420,7 +4329,6 @@
       applyMiniMode(s.miniMode);
       updateStationLabels();
       updateJingleLabels();
-      updateNewsQuickButton();
       updateKnobVisuals();
     }
 
@@ -4475,7 +4383,6 @@
         state.manualAdOneShot = false;
         state.skipTrackMode = false;
         state.skippedTrackRaw = "";
-        state.skipThisNewsBlock = false;
         addLog("Automatische detectiemodus ingeschakeld.", "ok");
         updateAllUi();
         evaluateDetection();
@@ -4485,7 +4392,6 @@
         state.manualAdOneShot = false;
         state.skipTrackMode = false;
         state.skippedTrackRaw = "";
-        if (state.inNewsNow) state.skipThisNewsBlock = true;
         switchToSource("spotify", "Handmatig Spotify");
         updateAllUi();
       });
@@ -4525,13 +4431,6 @@
         const cid = (($("inpClientId") && $("inpClientId").value) || state.settings.spotifyClientId || "").trim();
         if (!state.spotifyConnected && cid) startSpotifyLogin();
         else openDrawerTo("tabSpotify");
-      });
-      $("btnQuickNews").addEventListener("click", () => {
-        state.settings.returnForNews = !state.settings.returnForNews;
-        $("chkReturnForNews").checked = state.settings.returnForNews;
-        saveSettings();
-        updateNewsQuickButton();
-        showToast(state.settings.returnForNews ? "📰 Terugschakelen voor nieuws AAN" : "📰 Terugschakelen voor nieuws UIT");
       });
       $("btnQuickSonos").addEventListener("click", () => openSonosModal(true));
       $("btnCloseSonos").addEventListener("click", () => openSonosModal(false));
@@ -4615,7 +4514,7 @@
         showToast("Spotify-lijsten en apparaten ververst!");
       });
 
-      // Detection & News inputs
+      // Detection inputs
       const bindSetting = (id, key, transform = (v) => v) => {
         const el = $(id);
         const evt = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
@@ -4626,17 +4525,14 @@
           updateAllUi();
         });
       };
-      bindSetting("chkReturnForNews", "returnForNews");
-      bindSetting("inpNewsMin", "newsDurationMin", (v) => Math.max(1, Math.min(6, parseFloat(v) || 2.8)));
-      bindSetting("chkReturnHalfNews", "returnForHalfNews");
-      bindSetting("inpHalfNewsMin", "halfNewsDurationMin", (v) => Math.max(1, Math.min(4, parseFloat(v) || 1.5)));
       const setIcyDelay = (sec) => {
-        const clamped = Math.max(0, Math.min(30, parseInt(sec, 10) || 0));
+        const clamped = Math.max(0, Math.min(45, parseInt(sec, 10) || 0));
         state.settings.icyDelaySec = clamped;
         $("rngIcyDelay").value = clamped;
         saveSettings();
+        const eff = getEffectiveIcyDelaySec();
         if (state.poweredOn && getCurrentStation().icy) {
-          $("lblIcy").textContent = clamped > 0 ? `ICY: Sync -${clamped}s` : "ICY: Live";
+          $("lblIcy").textContent = eff > 0 ? `ICY: Sync -${eff}s` : "ICY: Live";
         }
         updateIcySyncInfo();
       };
@@ -4649,7 +4545,7 @@
       bindSetting("chkIcyStartAd", "icyStartAd");
       bindSetting("chkIcyWindowOnly", "icyWindowOnly");
       bindSetting("inpIcyGrace", "icyGraceSec", (v) => Math.max(5, Math.min(90, parseInt(v, 10) || 25)));
-      bindSetting("inpMaxAdMin", "maxAdMinutes", (v) => Math.max(2, Math.min(20, parseInt(v, 10) || 9)));
+      bindSetting("inpMaxAdMin", "maxAdMinutes", (v) => Math.max(2, Math.min(20, parseInt(v, 10) || 12)));
       bindSetting("chkFallbackTimer", "fallbackTimer");
       bindSetting("inpStart1", "start1", (v) => ((parseInt(v, 10) || 0) % 60 + 60) % 60);
       bindSetting("inpStop1", "stop1", (v) => ((parseInt(v, 10) || 0) % 60 + 60) % 60);
@@ -4747,7 +4643,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v4.2 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
+      addLog(`Martin's Radio Mixer v4.3 gereed (standaard: ${getCurrentStation().name} · NPO Ster-pingel + 🔊 Sonos 1-klik).`, "ok");
     }
 
     boot();

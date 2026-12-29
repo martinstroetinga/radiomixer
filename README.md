@@ -1,6 +1,6 @@
-# 📻 Martin's Radio Mixer v4.1 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
+# 📻 Martin's Radio Mixer v4.3 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
 
-Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **ingebouwde, live-geverifieerde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **4 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox**), **⛶ Volledig scherm** (`F`), **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**), en **automatisch terugschakelen voor het nieuws**.
+Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **ingebouwde, live-geverifieerde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **4 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox**), **⛶ Volledig scherm** (`F`) en **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**).
 
 ---
 
@@ -26,5 +26,7 @@ Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Neder
   - **♡ Bewaar radio-plaat op Spotify:** 1 klik naast het Radio-nummer zoekt hem op en bewaart hem direct in je Spotify Liked Songs.
   - **Alle afspeellijsten + ❤️ Liked Songs + eigen playlist-link plakken.**
   - **⏮ / ⏭ knoppen** om Spotify-nummers over te slaan, plus **echt pauzeren & hervatten**.
-- **📰 Automatisch terug voor het nieuws (standaard AAN):**
-  - Schakelt om **`:59:55`** automatisch terug voor het NOS Journaal / ANP Nieuws (en optioneel ook om `:29:55`).
+- **🔊 1-klik Sonos & strakke timing (v4.3):**
+  - Open het **🔊 Sonos**-venster om direct de Windows Sonos-stream te starten/stoppen of eenmalig te installeren.
+  - Automatische Icecast stream-buffer synchronisatie (**24s+ auto-buffer**) en strikte Start/Eind-pingel scheiding, zodat de mixer nooit meer te vroeg terugschakelt tijdens nog lopende reclame rond het hele uur of aan het einde van het blok.
+  - Geavanceerde detectie-instellingen staan veilig opgeborgen achter *Instellingen → Zender & Apparaten → Geavanceerde detectie*.
