@@ -1428,6 +1428,116 @@
     }
 
     /* =========================================================================
+       THEME 7: 🌑 ALLEEN KLOK (SUPER MINIMALISTISCH — PUUR ZWART + GROTE KLOK)
+       ========================================================================= */
+    .zen-exit-btn { display: none; }
+
+    body.theme-zen {
+      background: #000000 !important;
+      padding: 0 !important;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    body.theme-zen .top-toolbar,
+    body.theme-zen .jukebox-bulbs,
+    body.theme-zen .winamp-titlebar,
+    body.theme-zen .winamp-subbar,
+    body.theme-zen .station-clock-banner,
+    body.theme-zen .station-steam-canvas,
+    body.theme-zen .grille,
+    body.theme-zen .station-bar,
+    body.theme-zen .dial-top,
+    body.theme-zen .tuner-wrap,
+    body.theme-zen .now-playing-grid,
+    body.theme-zen .status-bar,
+    body.theme-zen .deck,
+    body.theme-zen .quick-strip,
+    body.theme-zen .drawer,
+    body.theme-zen .footer {
+      display: none !important;
+    }
+    body.theme-zen .cabinet,
+    body.theme-zen .cabinet-inner,
+    body.theme-zen .dial-panel {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+    }
+    body.theme-zen .cabinet::before {
+      display: none !important;
+    }
+    body.theme-zen .clock-row {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 0 !important;
+      padding: 24px !important;
+      background: transparent !important;
+      border: none !important;
+      min-height: 100vh;
+    }
+    body.theme-zen .clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(4.2rem, 16vw, 11.5rem) !important;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #f0f0f0;
+      text-shadow: 0 0 28px rgba(255, 255, 255, 0.09);
+    }
+    body.theme-zen .source-tag {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 8px !important;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.28);
+    }
+    body.theme-zen .source-tag.is-radio {
+      color: rgba(180, 220, 195, 0.42);
+    }
+    body.theme-zen .source-tag.is-spotify {
+      color: rgba(95, 215, 140, 0.48);
+    }
+    body.theme-zen .zen-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 40;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.22);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    body.theme-zen .zen-exit-btn:hover {
+      color: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* =========================================================================
        COMPACT MINI-SPELER MODUS
        ========================================================================= */
     body.mini-mode .grille,
@@ -2135,6 +2245,7 @@
         <option value="studio">🖤 Studio</option>
         <option value="winamp">⚡ Winamp (1999)</option>
         <option value="station">🚂 Treinstation</option>
+        <option value="zen">🌑 Alleen klok (Minimaal)</option>
       </select>
     </div>
     <div class="view-controls">
@@ -2142,6 +2253,9 @@
       <button type="button" class="theme-chip" id="btnFullscreen" title="Schakel volledig scherm in of uit (sneltoets: F)">⛶ Volledig scherm</button>
     </div>
   </nav>
+
+  <!-- Discreet top-right exit button (visible only in Minimalist Clock Zen theme) -->
+  <button type="button" class="zen-exit-btn" id="btnExitZen" title="Terug naar vorige stijl (Esc)" aria-label="Sluit klok-modus">×</button>
 
   <!-- Live Churning Volumetric Steam Canvas (visible only in Station theme) -->
   <canvas class="station-steam-canvas" id="stationSteamCanvas" aria-hidden="true"></canvas>
@@ -2658,7 +2772,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 5.3 — 🛡️ Opstart-beveiliging (:48–:12) · 🚂 Treinstation · ⚡ Winamp 2.x · 6 VU-meters</span>
+        <span>Firmware 5.4 — 🌑 Alleen klok (Minimaal) · 🎵 VU bij Radio &amp; Spotify · 🚂 Treinstation · ⚡ Winamp</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -2900,7 +3014,7 @@
       const merged = { ...DEFAULT_SETTINGS, ...saved };
 
       if (!STATIONS.some((st) => st.id === merged.stationId)) merged.stationId = "npo-radio2";
-      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station"].includes(merged.theme)) merged.theme = "walnut";
+      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station", "zen"].includes(merged.theme)) merged.theme = "walnut";
       if (!["smart", "jingle", "timer"].includes(merged.detectMode)) merged.detectMode = "smart";
       if (!merged.jinglesByStation || typeof merged.jinglesByStation !== "object") merged.jinglesByStation = {};
 
@@ -2959,6 +3073,7 @@
       isFading: false,
       isFullscreen: false,
       wakeLock: null,
+      lastNonZenTheme: "walnut",
       needlePos: 0.5,
 
       // NPO Radio 2 official live API enrichment (cover art, DJ name, Top 2000 pos)
@@ -3200,17 +3315,21 @@
     }
 
     function applyTheme(theme) {
-      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station"].includes(theme)) theme = "walnut";
+      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station", "zen"].includes(theme)) theme = "walnut";
+      if (theme !== "zen") state.lastNonZenTheme = theme;
       state.settings.theme = theme;
       saveSettings();
 
-      document.body.classList.remove("theme-walnut", "theme-jukebox", "theme-hifi", "theme-studio", "theme-winamp", "theme-station");
+      document.body.classList.remove("theme-walnut", "theme-jukebox", "theme-hifi", "theme-studio", "theme-winamp", "theme-station", "theme-zen");
       document.body.classList.add("theme-" + theme);
 
       if ($("selTheme")) $("selTheme").value = theme;
       if (theme === "jukebox") scheduleJukeboxBulbsReflow();
       if (theme === "station") startStationSteamLoop();
       else stopStationSteamLoop();
+      if (theme === "zen") requestScreenWakeLock();
+      else if (!state.isFullscreen) releaseScreenWakeLock();
+      updateAllUi();
       drawVuMeter();
     }
 
@@ -3560,21 +3679,128 @@
     const vuTimeDomainBuf = new Uint8Array(1024);
 
     function sampleAudioFrame() {
-      if (!state.poweredOn || state.usingPlainAudio || !state.webAudioOk || !state.analyserNode || !state.jingleBands) {
-        state.vuLevel *= 0.85;
-        state.vuLevelL *= 0.85;
-        state.vuLevelR *= 0.85;
-        state.vuPeakL = Math.max(0, state.vuPeakL - 0.02);
-        state.vuPeakR = Math.max(0, state.vuPeakR - 0.02);
+      const hasWebAudio = !!(state.poweredOn && !state.usingPlainAudio && state.webAudioOk && state.analyserNode && state.jingleBands);
+      const showRadioMeters = hasWebAudio && state.activeSource === "radio";
+      const showSpotifyMeters = !!(state.poweredOn && state.activeSource === "spotify" && state.spotifyPlaying && state.settings.volume > 0);
+
+      // A. VISUAL VU METERS (Radio = echte live Web Audio; Spotify = ritmische animatie zolang muziek speelt; anders 0!)
+      if (showSpotifyMeters) {
+        const t = performance.now() / 1000;
+        const volScale = Math.max(0.15, Math.min(1, state.settings.volume / 100));
+        // Subtle per-track groove variation seeded from current Spotify track title
+        let seed = 114;
+        const name = (state.spotifyTrack && state.spotifyTrack.name) || "";
+        for (let i = 0; i < name.length; i++) seed = (seed * 31 + name.charCodeAt(i)) % 997;
+        const beatHz = 1.65 + (seed % 45) * 0.011; // ~99..129 BPM organic groove
+        const beatPhase = (t * beatHz) % 1;
+        const kick = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2.1);
+        const offBeat = Math.pow(Math.max(0, 1 - (((t * beatHz + 0.5) % 1) * 3.0)), 2.0);
+        const swell = 0.52 + 0.24 * Math.sin(t * 0.75 + seed) + 0.14 * Math.sin(t * 1.9 + seed * 0.3);
+        const jitter = (Math.random() - 0.5) * 0.09;
+        const targetVu = Math.max(0.08, Math.min(0.95, (swell * 0.55 + kick * 0.38 + offBeat * 0.14 + jitter) * volScale));
+        state.vuLevel = state.vuLevel * 0.48 + targetVu * 0.52;
+
+        const stereoDrift = 0.07 * Math.sin(t * 2.3 + seed);
+        const tL = Math.max(0.05, Math.min(0.98, targetVu + stereoDrift + (Math.random() - 0.5) * 0.06));
+        const tR = Math.max(0.05, Math.min(0.98, targetVu - stereoDrift + (Math.random() - 0.5) * 0.06));
+        state.vuLevelL = state.vuLevelL * 0.45 + tL * 0.55;
+        state.vuLevelR = state.vuLevelR * 0.45 + tR * 0.55;
+        state.vuPeakL = state.vuLevelL >= state.vuPeakL ? state.vuLevelL : Math.max(state.vuLevelL, state.vuPeakL - 0.016);
+        state.vuPeakR = state.vuLevelR >= state.vuPeakR ? state.vuLevelR : Math.max(state.vuLevelR, state.vuPeakR - 0.016);
+
+        if (state.settings.theme === "studio") {
+          const amp = (0.28 + state.vuLevel * 0.65);
+          for (let i = 0; i < 64; i++) {
+            const p = i / 63;
+            const win = Math.sin(p * Math.PI);
+            const wave =
+              0.52 * Math.sin(p * 14 + t * 18) +
+              0.30 * Math.sin(p * 31 - t * 27 + seed) +
+              0.18 * Math.sin(p * 53 + t * 41);
+            state.scopeSamples[i] = wave * win * amp;
+          }
+        }
+
+        if (state.settings.theme === "winamp" || state.settings.theme === "jukebox") {
+          for (let b = 0; b < 16; b++) {
+            const frac = b / 15;
+            const bassWeight = Math.max(0, 1 - frac * 2.2) * kick * 0.72;
+            const midWeight = Math.exp(-Math.pow((frac - 0.42) / 0.28, 2)) * (0.45 + 0.35 * Math.sin(t * 2.8 + b * 0.7 + seed)) * 0.7;
+            const hiWeight = Math.max(0, frac - 0.45) * (offBeat * 0.55 + Math.random() * 0.38);
+            const target = Math.max(0.04, Math.min(0.98, (bassWeight + midWeight + hiWeight + 0.14 * swell) * volScale));
+            state.winampBars[b] = target > state.winampBars[b]
+              ? state.winampBars[b] * 0.32 + target * 0.68
+              : Math.max(0, state.winampBars[b] - 0.075);
+            state.winampPeaks[b] = state.winampBars[b] >= state.winampPeaks[b]
+              ? state.winampBars[b]
+              : Math.max(state.winampBars[b], state.winampPeaks[b] - 0.022);
+          }
+        }
+      } else if (showRadioMeters) {
+        // Delayed RMS + waveform + 16-band spectrum (after delay) for all 6 unique theme VU meters!
+        const vuSrc = state.vuAnalyserNode || state.analyserNode;
+        vuSrc.getByteTimeDomainData(vuTimeDomainBuf);
+        let vuSumSq = 0, vuSumEven = 0, vuSumOdd = 0;
+        for (let i = 0; i < vuTimeDomainBuf.length; i++) {
+          const v = (vuTimeDomainBuf[i] - 128) / 128;
+          vuSumSq += v * v;
+          if ((i & 1) === 0) vuSumEven += v * v; else vuSumOdd += v * v;
+        }
+        const vuRms = Math.sqrt(vuSumSq / vuTimeDomainBuf.length);
+        const targetVu = Math.min(1, vuRms * 3.1);
+        state.vuLevel = state.vuLevel * 0.62 + targetVu * 0.38;
+
+        const tL = Math.min(1, Math.sqrt(vuSumEven / (vuTimeDomainBuf.length / 2)) * 3.15);
+        const tR = Math.min(1, Math.sqrt(vuSumOdd / (vuTimeDomainBuf.length / 2)) * 3.05 + Math.sin(performance.now() * 0.011) * 0.04 * targetVu);
+        state.vuLevelL = state.vuLevelL * 0.52 + Math.max(0, Math.min(1, tL)) * 0.48;
+        state.vuLevelR = state.vuLevelR * 0.52 + Math.max(0, Math.min(1, tR)) * 0.48;
+        state.vuPeakL = state.vuLevelL >= state.vuPeakL ? state.vuLevelL : Math.max(state.vuLevelL, state.vuPeakL - 0.016);
+        state.vuPeakR = state.vuLevelR >= state.vuPeakR ? state.vuLevelR : Math.max(state.vuLevelR, state.vuPeakR - 0.016);
+
+        if (state.settings.theme === "studio") {
+          const stride = Math.floor(vuTimeDomainBuf.length / 64);
+          for (let i = 0; i < 64; i++) {
+            state.scopeSamples[i] = (vuTimeDomainBuf[i * stride] - 128) / 128;
+          }
+        }
+
+        if (state.settings.theme === "winamp" || state.settings.theme === "jukebox") {
+          vuSrc.getFloatFrequencyData(vuFreqFloatBuf);
+          for (let b = 0; b < 16; b++) {
+            const [i0, i1] = state.jingleBands[b];
+            let acc = 0;
+            for (let k = i0; k < i1; k++) acc += isFinite(vuFreqFloatBuf[k]) ? Math.max(-96, vuFreqFloatBuf[k]) : -96;
+            const db = acc / (i1 - i0);
+            const target = Math.max(0, Math.min(1, (db + 74) / 48));
+            state.winampBars[b] = target > state.winampBars[b]
+              ? state.winampBars[b] * 0.35 + target * 0.65
+              : Math.max(0, state.winampBars[b] - 0.08);
+            state.winampPeaks[b] = state.winampBars[b] >= state.winampPeaks[b]
+              ? state.winampBars[b]
+              : Math.max(state.winampBars[b], state.winampPeaks[b] - 0.022);
+          }
+        }
+      } else {
+        // Geen geluid actief (stand-by of gepauzeerd) -> alles netjes terug naar 0!
+        state.vuLevel *= 0.80;
+        state.vuLevelL *= 0.80;
+        state.vuLevelR *= 0.80;
+        if (state.vuLevel < 0.005) state.vuLevel = 0;
+        if (state.vuLevelL < 0.005) state.vuLevelL = 0;
+        if (state.vuLevelR < 0.005) state.vuLevelR = 0;
+        state.vuPeakL = Math.max(0, state.vuPeakL - 0.025);
+        state.vuPeakR = Math.max(0, state.vuPeakR - 0.025);
         state.scopeSamples.fill(0);
         for (let b = 0; b < 16; b++) {
-          state.winampBars[b] *= 0.82;
-          state.winampPeaks[b] = Math.max(0, state.winampPeaks[b] - 0.025);
+          state.winampBars[b] *= 0.78;
+          if (state.winampBars[b] < 0.005) state.winampBars[b] = 0;
+          state.winampPeaks[b] = Math.max(0, state.winampPeaks[b] - 0.028);
         }
-        return;
       }
 
-      // 1. Live RMS (t = 0, before delay) for commercial micro-silence spot-gap detection
+      // B. LIVE RADIO ACHTERGROND-ANALYSE (loopt altijd door op t = 0 voor Ster Start/Eind-pingel & spot-pauzes!)
+      if (!hasWebAudio) return;
+
       state.analyserNode.getByteTimeDomainData(timeDomainBuf);
       let sumSq = 0;
       for (let i = 0; i < timeDomainBuf.length; i++) {
@@ -3582,58 +3808,6 @@
         sumSq += v * v;
       }
       const rms = Math.sqrt(sumSq / timeDomainBuf.length);
-
-      // 2. Delayed RMS + waveform + 16-band spectrum (after delay) for all 6 unique theme VU meters!
-      const vuSrc = state.vuAnalyserNode || state.analyserNode;
-      vuSrc.getByteTimeDomainData(vuTimeDomainBuf);
-      let vuSumSq = 0, vuSumEven = 0, vuSumOdd = 0;
-      for (let i = 0; i < vuTimeDomainBuf.length; i++) {
-        const v = (vuTimeDomainBuf[i] - 128) / 128;
-        vuSumSq += v * v;
-        if ((i & 1) === 0) vuSumEven += v * v; else vuSumOdd += v * v;
-      }
-      const vuRms = Math.sqrt(vuSumSq / vuTimeDomainBuf.length);
-      const showRadioMeters = state.activeSource === "radio";
-      const targetVu = showRadioMeters ? Math.min(1, vuRms * 3.1) : 0;
-      state.vuLevel = state.vuLevel * 0.62 + targetVu * 0.38;
-
-      // Subtle dual-channel level + peak-hold for 1979 Hi-Fi VFD & Studio PPM
-      const tL = showRadioMeters ? Math.min(1, Math.sqrt(vuSumEven / (vuTimeDomainBuf.length / 2)) * 3.15) : 0;
-      const tR = showRadioMeters ? Math.min(1, Math.sqrt(vuSumOdd / (vuTimeDomainBuf.length / 2)) * 3.05 + Math.sin(performance.now() * 0.011) * 0.04 * targetVu) : 0;
-      state.vuLevelL = state.vuLevelL * 0.52 + Math.max(0, Math.min(1, tL)) * 0.48;
-      state.vuLevelR = state.vuLevelR * 0.52 + Math.max(0, Math.min(1, tR)) * 0.48;
-      state.vuPeakL = state.vuLevelL >= state.vuPeakL ? state.vuLevelL : Math.max(state.vuLevelL, state.vuPeakL - 0.016);
-      state.vuPeakR = state.vuLevelR >= state.vuPeakR ? state.vuLevelR : Math.max(state.vuLevelR, state.vuPeakR - 0.016);
-
-      // 64-point live oscilloscope slice for Studio theme
-      if (state.settings.theme === "studio") {
-        const stride = Math.floor(vuTimeDomainBuf.length / 64);
-        for (let i = 0; i < 64; i++) {
-          state.scopeSamples[i] = showRadioMeters ? ((vuTimeDomainBuf[i * stride] - 128) / 128) : 0;
-        }
-      }
-
-      if (state.settings.theme === "winamp" || state.settings.theme === "jukebox") {
-        vuSrc.getFloatFrequencyData(vuFreqFloatBuf);
-        for (let b = 0; b < 16; b++) {
-          let target = 0;
-          if (showRadioMeters) {
-            const [i0, i1] = state.jingleBands[b];
-            let acc = 0;
-            for (let k = i0; k < i1; k++) acc += isFinite(vuFreqFloatBuf[k]) ? Math.max(-96, vuFreqFloatBuf[k]) : -96;
-            const db = acc / (i1 - i0);
-            target = Math.max(0, Math.min(1, (db + 74) / 48));
-          }
-          state.winampBars[b] = target > state.winampBars[b]
-            ? state.winampBars[b] * 0.35 + target * 0.65
-            : Math.max(0, state.winampBars[b] - 0.08);
-          if (state.winampBars[b] >= state.winampPeaks[b]) {
-            state.winampPeaks[b] = state.winampBars[b];
-          } else {
-            state.winampPeaks[b] = Math.max(state.winampBars[b], state.winampPeaks[b] - 0.022);
-          }
-        }
-      }
 
       // Micro-silence spot-gap detector (150ms..900ms < -34 dB between commercial spots!)
       const rmsDb = rms > 1e-6 ? 20 * Math.log10(rms) : -100;
@@ -5857,16 +6031,20 @@
       $("cardRadio").classList.remove("active-radio");
       $("cardSpotify").classList.remove("active-spotify");
 
+      const isZen = state.settings.theme === "zen";
       if (!state.poweredOn) {
-        tag.textContent = "STAND-BY";
+        tag.textContent = isZen ? "Stand-by" : "STAND-BY";
+        $("vuLabel").textContent = `VU · ${st.shortName.toUpperCase()}`;
       } else if (state.activeSource === "radio") {
-        tag.textContent = `📻 ${st.shortName.toUpperCase()} LIVE`;
+        tag.textContent = isZen ? `● ${st.name}` : `📻 ${st.shortName.toUpperCase()} LIVE`;
         tag.classList.add("is-radio");
         $("cardRadio").classList.add("active-radio");
+        $("vuLabel").textContent = `VU · ${st.shortName.toUpperCase()}`;
       } else if (state.activeSource === "spotify") {
-        tag.textContent = "🎵 SPOTIFY SPEELT";
+        tag.textContent = isZen ? "● Spotify" : "🎵 SPOTIFY SPEELT";
         tag.classList.add("is-spotify");
         $("cardSpotify").classList.add("active-spotify");
+        $("vuLabel").textContent = state.spotifyPlaying ? "VU · SPOTIFY" : `VU · ${st.shortName.toUpperCase()}`;
       }
 
       $("ledRadio").className = "dot" + (state.poweredOn && state.activeSource === "radio" ? " on-green" : "");
@@ -6144,8 +6322,9 @@
     }
 
     function wireEvents() {
-      // Theme dropdown, Mini-player & Fullscreen
+      // Theme dropdown, Zen exit button, Mini-player & Fullscreen
       $("selTheme").addEventListener("change", (e) => applyTheme(e.target.value));
+      $("btnExitZen").addEventListener("click", () => applyTheme(state.lastNonZenTheme || "walnut"));
       $("btnMiniMode").addEventListener("click", () => {
         if (!state.settings.miniMode && state.isFullscreen) toggleFullscreen();
         applyMiniMode(!state.settings.miniMode);
@@ -6170,6 +6349,10 @@
           toggleFullscreen();
         } else if (e.key === "Escape") {
           if (!$("sonosModal").classList.contains("hidden")) { openSonosModal(false); return; }
+          if (state.settings.theme === "zen" && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+            applyTheme(state.lastNonZenTheme || "walnut");
+            return;
+          }
           if (state.isFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) {
             applyFullscreenUi(false);
           }
@@ -6476,7 +6659,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v5.3 gereed (standaard: ${getCurrentStation().name} · 🛡️ Opstart-beveiliging :48–:12 + 🚂 Treinstation + ⚡ Winamp 2.x).`, "ok");
+      addLog(`Martin's Radio Mixer v5.4 gereed (standaard: ${getCurrentStation().name} · 🎵 VU actief bij Radio & Spotify + 🛡️ Opstart-beveiliging).`, "ok");
     }
 
     boot();
