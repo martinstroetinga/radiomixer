@@ -1,4 +1,4 @@
-# 📻 Martin's Radio Mixer v4.9 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
+# 📻 Martin's Radio Mixer v5.0 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
 
 Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **⏪ 6s vooruitluister-buffer** zodat hij **vóór het Ster-pingeltje** al knipt + **ingebouwde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **5 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox** én **⚡ Winamp Classic 1999** met live 16-bands LED spectrum analyzer!), **⛶ Volledig scherm** (`F`) en **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**).
 
@@ -16,7 +16,7 @@ Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Neder
   - **🎷 Retro Jukebox (1955 Wurlitzer 1015)** — vloeiende koepelboog met Art Deco chroomlijnen, opstijgende lichtbelletjes, rondlopende lichtjes, vinyl-rondjes en afgeronde chroomtoetsen
   - **🎛️ Zilveren Hi-Fi (1979)** — geborsteld aluminium met blauw verlicht display
   - **🖤 Matzwart Studio** — strak en rustig voor op kantoor
-  - **⚡ Winamp Classic (1999)** — klassieke blauwgrijze 3D-bevel skin met gouden titelbalk, pikzwart neon-groen LCD-display en een **live 16-bands groen-geel-rode LED Spectrum Analyzer** met zwevende piekblokjes!
+  - **⚡ Winamp Classic (1999 2.x Edition)** — authentieke gestapelde Winamp-vensters (`WINAMP`, `WINAMP PLAYLIST`, `WINAMP MIXER`) met glanzende gouden titelbalkjes, `192 kbps · 48 kHz · stereo` LCD-display, zilveren knoppen met groene LED-indicator, koningsblauwe playlist-selectiebalk (`#0000c6`), gouden ⚡ en een **live 16-bands groen-geel-rode LED Spectrum Analyzer** met zwevende piekblokjes!
   - **📐 Mini-speler** — klapt in tot één compact balkje
   - **⛶ Volledig scherm (sneltoets `F`)** — gecentreerde grootbeeldweergave voor tablet/monitor met subtiel vervagende bovenbalk en automatische scherm-wakkerhouder
 - **📻 12 geverifieerde Nederlandse zenders via één strakke dropdown (standaard: NPO Radio 2):**

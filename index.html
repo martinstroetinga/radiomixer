@@ -558,329 +558,506 @@
     }
 
     /* =========================================================================
-       THEME 5: ⚡ WINAMP CLASSIC (1999 2.x SKIN — METALLIC SLATE + NEON LCD)
+       THEME 5: ⚡ WINAMP CLASSIC (1999 2.x SKIN — 1-OP-1 GESTAPELDE VENSTERS)
        ========================================================================= */
-    .winamp-titlebar { display: none; }
+    .winamp-titlebar,
+    .winamp-subbar,
+    .wa-specs,
+    .wa-clutter,
+    .wa-deck-bolt { display: none; }
 
     body.theme-winamp {
-      --brass: #8fa0be;
-      --brass-bright: #e4ecfa;
-      --brass-dim: #5e6b85;
+      --brass: #9aa8c4;
+      --brass-bright: #ffffff;
+      --brass-dim: #66738f;
       --amber: #00ff41;
-      --amber-glow: rgba(0, 255, 65, 0.55);
-      --ivory: #9aa7c0;
-      --ivory-hi: #cfd8ea;
-      --ivory-text: #0e121c;
+      --amber-glow: rgba(0, 255, 65, 0.6);
+      --ivory: #a8b3c9;
+      --ivory-hi: #dce3f2;
+      --ivory-text: #101420;
       background:
-        radial-gradient(circle at 50% 0%, #1d2236 0%, #0d101b 65%, #06080f 100%);
+        radial-gradient(circle at 50% 0%, #1c2238 0%, #0d101b 65%, #060810 100%);
     }
 
     body.theme-winamp .top-toolbar .theme-chip {
-      border-radius: 3px;
+      border-radius: 2px;
       border: 1px solid #59627e;
-      background: linear-gradient(180deg, #3a4059 0%, #232738 100%);
+      background: linear-gradient(180deg, #3c425c 0%, #232738 100%);
       color: #d6e0f5;
+      font-family: 'JetBrains Mono', monospace;
     }
     body.theme-winamp .top-toolbar .theme-chip.active {
-      background: linear-gradient(180deg, #1b3822 0%, #0c1f11 100%);
+      background: linear-gradient(180deg, #163820 0%, #0a1f10 100%);
       border-color: #00ff41;
       color: #00ff41;
-      box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.35);
     }
 
     body.theme-winamp .cabinet {
-      border-radius: 4px;
-      padding: 6px;
-      border: 2px solid #0e1019;
-      background: linear-gradient(180deg, #3f455e 0%, #282c3f 18%, #212435 82%, #171a26 100%);
+      border-radius: 3px;
+      padding: 5px;
+      border: 2px solid #090b12;
+      background: linear-gradient(180deg, #383e56 0%, #262b3e 20%, #1d2133 80%, #141724 100%);
       box-shadow:
-        0 26px 65px rgba(0, 0, 0, 0.85),
-        inset 1px 1px 0 #6b7494,
-        inset -1px -1px 0 #10121c;
+        0 26px 65px rgba(0, 0, 0, 0.88),
+        inset 1px 1px 0 #707a9c,
+        inset -1px -1px 0 #0d0f18;
     }
 
-    body.theme-winamp .winamp-titlebar {
+    /* Classic Winamp gleaming gold-bar titlebars (Main + Playlist + Mixer!) */
+    body.theme-winamp .winamp-titlebar,
+    body.theme-winamp .winamp-subbar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      height: 22px;
-      padding: 0 6px 4px;
-      margin-bottom: 2px;
+      gap: 7px;
+      height: 20px;
+      padding: 0 5px;
+      margin-bottom: 4px;
+      background: linear-gradient(180deg, #2d3247 0%, #1b1f30 100%);
+      border-top: 1px solid #5d6685;
+      border-left: 1px solid #5d6685;
+      border-right: 1px solid #0b0d14;
+      border-bottom: 1px solid #0b0d14;
       user-select: none;
     }
+    body.theme-winamp .winamp-subbar {
+      margin: 4px -12px 2px;
+      padding: 0 8px;
+      border-top: 2px solid #080a10;
+      box-shadow: inset 0 1px 0 #5f698a;
+    }
+    body.theme-winamp .winamp-subbar.winamp-plbar {
+      margin: 10px -12px 8px;
+    }
     body.theme-winamp .wa-bolt {
-      font-size: 0.82rem;
-      color: #f5d86c;
-      text-shadow: 0 0 6px rgba(245, 216, 108, 0.65);
+      font-size: 0.78rem;
+      color: #f8de70;
+      text-shadow: 0 0 6px rgba(248, 222, 112, 0.75);
     }
     body.theme-winamp .wa-bars {
       flex: 1;
-      height: 11px;
-      background: repeating-linear-gradient(
+      height: 8px;
+      border-radius: 1px;
+      background: linear-gradient(
         180deg,
-        #dfd086 0px, #dfd086 1px,
-        #534b28 1px, #534b28 2px,
-        transparent 2px, transparent 3px
+        #fff5be 0%,
+        #d8c474 28%,
+        #756734 50%,
+        #d8c474 72%,
+        #665928 100%
       );
-      opacity: 0.9;
+      border-top: 1px solid #fffad6;
+      border-bottom: 1px solid #302910;
     }
     body.theme-winamp .wa-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.16em;
-      color: #e8e1be;
-      text-shadow: 1px 1px 0 #11131d;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #0a0c14;
       white-space: nowrap;
     }
     body.theme-winamp .wa-winbtns {
       display: flex;
-      gap: 3px;
+      gap: 2px;
     }
     body.theme-winamp .wa-winbtn {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.56rem;
-      line-height: 10px;
+      font-size: 0.54rem;
+      line-height: 9px;
       text-align: center;
-      color: #d9e2f5;
-      background: linear-gradient(180deg, #5d6685 0%, #2d3247 100%);
-      border-top: 1px solid #8c96b8;
-      border-left: 1px solid #8c96b8;
-      border-right: 1px solid #131621;
-      border-bottom: 1px solid #131621;
+      color: #e4ecfc;
+      background: linear-gradient(180deg, #687396 0%, #30364c 100%);
+      border-top: 1px solid #9aa6c9;
+      border-left: 1px solid #9aa6c9;
+      border-right: 1px solid #10131e;
+      border-bottom: 1px solid #10131e;
       border-radius: 1px;
     }
 
     body.theme-winamp .cabinet-inner {
       border-radius: 2px;
-      padding: 12px;
-      background: linear-gradient(180deg, #272b3d 0%, #1d2030 55%, #181a27 100%);
-      border-top: 1px solid #11131d;
-      border-left: 1px solid #11131d;
-      border-right: 1px solid #4d5573;
-      border-bottom: 1px solid #4d5573;
+      padding: 10px 12px 12px;
+      gap: 10px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 4px),
+        linear-gradient(180deg, #2b3045 0%, #1e2233 52%, #171a29 100%);
+      border-top: 1px solid #0d0f18;
+      border-left: 1px solid #0d0f18;
+      border-right: 1px solid #525b7a;
+      border-bottom: 1px solid #525b7a;
       box-shadow: none;
     }
 
     body.theme-winamp .grille {
       border-radius: 2px;
-      padding: 10px 12px;
-      background-color: #161926;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(110, 125, 165, 0.14) 0px, rgba(110, 125, 165, 0.14) 1px, transparent 1px, transparent 3px);
-      border-top: 2px solid #0c0e17;
-      border-left: 2px solid #0c0e17;
-      border-right: 2px solid #4b5470;
-      border-bottom: 2px solid #4b5470;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-
-    body.theme-winamp .brand-plaque {
-      border-radius: 2px;
-      background: #000000;
-      border-top: 1px solid #0b0d14;
-      border-left: 1px solid #0b0d14;
-      border-right: 1px solid #444d69;
-      border-bottom: 1px solid #444d69;
-      box-shadow: inset 0 0 12px rgba(0, 255, 65, 0.1);
-    }
-    body.theme-winamp .brand-plaque h1 {
-      font-family: 'JetBrains Mono', monospace;
-      color: #00ff41;
-      text-shadow: 0 0 8px rgba(0, 255, 65, 0.55);
-      letter-spacing: 0.08em;
-    }
-    body.theme-winamp .brand-plaque .sub {
-      font-family: 'JetBrains Mono', monospace;
-      color: #69d984;
-    }
-
-    body.theme-winamp .vu-window {
-      border-radius: 2px;
-      background: #000000;
+      padding: 8px 10px;
+      background-color: #1c2030;
+      background-image: linear-gradient(180deg, #252a3d 0%, #181c2b 100%);
       border-top: 2px solid #090b12;
       border-left: 2px solid #090b12;
-      border-right: 2px solid #4d5673;
-      border-bottom: 2px solid #4d5673;
-      padding: 4px 6px 2px;
+      border-right: 2px solid #4e5775;
+      border-bottom: 2px solid #4e5775;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Left LCD Brand + authentic 192 kbps / 48 kHz / mono / stereo badges */
+    body.theme-winamp .badge-plaque {
+      border-radius: 2px;
+      padding: 8px 10px;
+      background: #000000;
+      border-top: 2px solid #080a10;
+      border-left: 2px solid #080a10;
+      border-right: 1px solid #4f5978;
+      border-bottom: 1px solid #4f5978;
+      box-shadow: inset 0 0 12px rgba(0, 255, 65, 0.08);
+      text-align: left;
+    }
+    body.theme-winamp .badge-plaque .brand {
+      font-family: 'JetBrains Mono', monospace;
+      color: #00ff41;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+      letter-spacing: 0.08em;
+      font-size: 0.88rem;
+    }
+    body.theme-winamp .badge-plaque .sub {
+      font-family: 'JetBrains Mono', monospace;
+      color: #4bd16e;
+      font-size: 0.6rem;
+    }
+    body.theme-winamp .wa-specs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #8fa0be;
+    }
+    body.theme-winamp .wa-lcd-box {
+      padding: 1px 5px;
+      background: #000000;
+      color: #00ff41;
+      border: 1px solid #394361;
+      font-weight: 700;
+      text-shadow: 0 0 6px rgba(0, 255, 65, 0.55);
+    }
+    body.theme-winamp .wa-mono {
+      margin-left: auto;
+      color: #4d566e;
+      font-weight: 700;
+    }
+    body.theme-winamp .wa-stereo {
+      color: #00ff41;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.85);
+    }
+
+    /* Right LCD Spectrum Box with iconic O A I D V vertical clutter bar */
+    body.theme-winamp .vu-housing {
+      border-radius: 2px;
+      padding: 3px;
+      background: #141824;
+      border-top: 2px solid #080a10;
+      border-left: 2px solid #080a10;
+      border-right: 2px solid #525c7d;
+      border-bottom: 2px solid #525c7d;
+      box-shadow: none;
     }
     body.theme-winamp .vu-face {
+      position: relative;
+      display: flex;
+      align-items: stretch;
       background: #000000;
       border-radius: 1px;
+      padding-left: 14px;
       box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.12);
+    }
+    body.theme-winamp .wa-clutter {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: absolute;
+      left: 3px;
+      top: 4px;
+      bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.48rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #54607d;
+      user-select: none;
     }
     body.theme-winamp .vu-label {
       font-family: 'JetBrains Mono', monospace;
       color: #00e639;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
     }
 
+    /* Station Bar styled like Winamp marquee */
     body.theme-winamp .station-bar {
       border-radius: 2px;
-      background: #141724;
-      border-top: 1px solid #4d5673;
-      border-left: 1px solid #4d5673;
-      border-right: 1px solid #0b0d14;
-      border-bottom: 1px solid #0b0d14;
+      padding: 6px 8px;
+      background: #181c2b;
+      border-top: 1px solid #4e5878;
+      border-left: 1px solid #4e5878;
+      border-right: 1px solid #090b12;
+      border-bottom: 1px solid #090b12;
     }
-    body.theme-winamp .station-bar label {
+    body.theme-winamp .station-bar-label {
       font-family: 'JetBrains Mono', monospace;
-      color: #b7c5e0;
+      color: #c2d0eb;
     }
     body.theme-winamp .station-select-front {
       border-radius: 2px;
       background: #000000;
       color: #00ff41;
       font-family: 'JetBrains Mono', monospace;
-      border-top: 1px solid #0a0c12;
-      border-left: 1px solid #0a0c12;
-      border-right: 1px solid #4d5673;
-      border-bottom: 1px solid #4d5673;
+      border-top: 2px solid #07090f;
+      border-left: 2px solid #07090f;
+      border-right: 1px solid #4e5878;
+      border-bottom: 1px solid #4e5878;
     }
 
+    /* Main LCD Dial Panel */
     body.theme-winamp .dial-panel {
       border-radius: 2px;
-      background: #000000;
+      padding: 10px 12px 10px;
+      background: #191d2d;
       border-top: 2px solid #090b12;
       border-left: 2px solid #090b12;
-      border-right: 2px solid #4e5878;
-      border-bottom: 2px solid #4e5878;
-      box-shadow: inset 0 0 18px rgba(0, 255, 65, 0.1);
+      border-right: 2px solid #525c7d;
+      border-bottom: 2px solid #525c7d;
+      box-shadow: none;
     }
     body.theme-winamp .pill {
       border-radius: 2px;
-      background: #0d111a;
-      border: 1px solid #2b334a;
+      background: #000000;
+      border: 1px solid #384260;
       font-family: 'JetBrains Mono', monospace;
       color: #b7c7e2;
     }
+    body.theme-winamp .clock-row {
+      background: #000000;
+      padding: 6px 10px;
+      border-top: 2px solid #07090f;
+      border-left: 2px solid #07090f;
+      border-right: 1px solid #4c5675;
+      border-bottom: 1px solid #4c5675;
+      margin-bottom: 8px;
+    }
     body.theme-winamp .clock {
       color: #00ff41;
-      text-shadow: 0 0 10px rgba(0, 255, 65, 0.65);
+      text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
     }
     body.theme-winamp .source-tag {
       border-radius: 2px;
       font-family: 'JetBrains Mono', monospace;
       border-color: #3a4463;
-      background: #0b121c;
+      background: #080d17;
     }
     body.theme-winamp .source-tag.is-radio {
       color: #00ff41;
       border-color: #00ff41;
-      background: rgba(0, 255, 65, 0.12);
+      background: rgba(0, 255, 65, 0.14);
     }
     body.theme-winamp .source-tag.is-spotify {
       color: #6eff9d;
       border-color: #1db954;
-      background: rgba(29, 185, 84, 0.18);
+      background: rgba(29, 185, 84, 0.2);
     }
 
-    body.theme-winamp .tuner-track {
+    /* Classic Winamp Seek / Balance Slider Bar (orange -> green track + gold thumb!) */
+    body.theme-winamp .tuner-scale {
       border-radius: 2px;
-      background: linear-gradient(90deg, #003810 0%, #3a3d08 50%, #421208 100%);
-      border-top: 1px solid #06080d;
-      border-left: 1px solid #06080d;
-      border-right: 1px solid #47506d;
-      border-bottom: 1px solid #47506d;
+      height: 28px;
+      background: linear-gradient(90deg, #1b8c1f 0%, #c9b516 48%, #d96b14 100%);
+      border-top: 2px solid #07090f;
+      border-left: 2px solid #07090f;
+      border-right: 1px solid #525c7d;
+      border-bottom: 1px solid #525c7d;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    body.theme-winamp .tuner-ticks { opacity: 0.28; }
+    body.theme-winamp .tuner-end {
+      font-family: 'JetBrains Mono', monospace;
+      color: #ffffff;
+      text-shadow: 1px 1px 2px #000000;
     }
     body.theme-winamp .tuner-needle {
-      width: 10px;
+      width: 24px;
+      margin-left: -12px;
+      top: 2px;
+      bottom: 2px;
       border-radius: 1px;
-      background: linear-gradient(180deg, #e2d48c 0%, #9b8a49 55%, #5e5329 100%);
-      border: 1px solid #fff3b8;
-      box-shadow: 0 0 8px rgba(240, 215, 110, 0.6);
+      background: linear-gradient(180deg, #fff5be 0%, #cbb665 45%, #73652e 100%);
+      border-top: 1px solid #fffbe0;
+      border-left: 1px solid #fffbe0;
+      border-right: 1px solid #2b250e;
+      border-bottom: 1px solid #2b250e;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
     }
     body.theme-winamp .tuner-needle::before { display: none; }
 
+    /* WINAMP PLAYLIST EDITOR Window look: Pitch-black box + ICONIC ROYAL BLUE #0000c6 active bar! */
+    body.theme-winamp .now-playing-grid {
+      background: #000000;
+      padding: 6px;
+      gap: 4px;
+      border-top: 2px solid #06080d;
+      border-left: 2px solid #06080d;
+      border-right: 1px solid #4d5675;
+      border-bottom: 1px solid #4d5675;
+    }
     body.theme-winamp .np-card {
-      border-radius: 2px;
-      background: #04070d;
-      border-top: 1px solid #090b12;
-      border-left: 1px solid #090b12;
-      border-right: 1px solid #353e59;
-      border-bottom: 1px solid #353e59;
+      border-radius: 1px;
+      background: #000000;
+      border: 1px solid #161d2e;
+      transition: background 0.12s, border-color 0.12s;
     }
     body.theme-winamp .np-card.active-radio,
     body.theme-winamp .np-card.active-spotify {
-      border-color: #00ff41;
-      background: #031209;
-      box-shadow: inset 0 0 12px rgba(0, 255, 65, 0.14);
+      background: #0000c6;
+      border-color: #4a6aff;
+      box-shadow: none;
     }
     body.theme-winamp .np-art {
-      border-radius: 2px;
+      border-radius: 1px;
       border-color: #3d4766;
-      background: #0b0f1a;
+      background: #090d17;
     }
     body.theme-winamp .np-kicker {
       font-family: 'JetBrains Mono', monospace;
-      color: #8296ba;
+      color: #4cc267;
     }
     body.theme-winamp .np-title {
       font-family: 'JetBrains Mono', monospace;
-      color: #00ff41;
+      color: #00e83a;
     }
     body.theme-winamp .np-sub {
       font-family: 'JetBrains Mono', monospace;
-      color: #87d69c;
+      color: #29a849;
+    }
+    body.theme-winamp .np-card.active-radio .np-kicker,
+    body.theme-winamp .np-card.active-spotify .np-kicker {
+      color: #cfe0ff;
+    }
+    body.theme-winamp .np-card.active-radio .np-title,
+    body.theme-winamp .np-card.active-spotify .np-title {
+      color: #ffffff;
+    }
+    body.theme-winamp .np-card.active-radio .np-sub,
+    body.theme-winamp .np-card.active-spotify .np-sub {
+      color: #b8d0ff;
     }
     body.theme-winamp .status-bar {
+      margin-top: 8px;
+      padding: 5px 8px;
+      background: #000000;
+      border: 1px solid #353f5c;
       font-family: 'JetBrains Mono', monospace;
-      color: #00e639;
-      border-top-color: #232b40;
+      color: #00ff41;
+      font-size: 0.7rem;
     }
 
+    /* WINAMP MIXER DECK — Silver 3D beveled transport buttons + Green LED strips + Gold Bolt! */
+    body.theme-winamp .deck {
+      padding: 6px 4px 2px;
+      background: linear-gradient(180deg, #25293b 0%, #1a1e2e 100%);
+      border-top: 1px solid #0b0d14;
+      border-left: 1px solid #0b0d14;
+      border-right: 1px solid #4c5675;
+      border-bottom: 1px solid #4c5675;
+    }
+    body.theme-winamp .buttons-wrap {
+      align-items: center;
+      gap: 6px;
+    }
     body.theme-winamp .btn {
-      border-radius: 2px;
+      position: relative;
+      border-radius: 1px;
+      padding: 10px 12px 9px 14px;
       font-family: 'JetBrains Mono', monospace;
-      background: linear-gradient(180deg, #b6c1d6 0%, #8390ab 52%, #5e6a85 100%);
-      color: #0f131f;
-      border-top: 2px solid #dfe7f7;
-      border-left: 2px solid #dfe7f7;
-      border-right: 2px solid #1b2030;
-      border-bottom: 2px solid #1b2030;
-      box-shadow: 0 2px 0 #0c0e17;
+      font-size: 0.74rem;
+      background: linear-gradient(180deg, #ccd4e6 0%, #99a4bd 48%, #6d7894 100%);
+      color: #101522;
+      border-top: 2px solid #edf2fc;
+      border-left: 2px solid #edf2fc;
+      border-right: 2px solid #202638;
+      border-bottom: 2px solid #202638;
+      box-shadow: 0 2px 0 #090b12;
+    }
+    /* Signature Winamp top-left mini LED indicator on mode buttons (like ON / AUTO / SHUFFLE / EQ / PL!) */
+    body.theme-winamp .btn:not(.btn-power)::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 6px;
+      height: 4px;
+      border-radius: 1px;
+      background: #28362c;
+      border: 1px solid #161e18;
+    }
+    body.theme-winamp .btn.active-mode:not(.btn-power)::before {
+      background: #00ff41;
+      border-color: #0b5e20;
+      box-shadow: 0 0 6px #00ff41;
     }
     body.theme-winamp .btn:active,
     body.theme-winamp .btn.pressed {
       transform: translateY(1px);
-      border-top: 2px solid #1b2030;
-      border-left: 2px solid #1b2030;
-      border-right: 2px solid #dfe7f7;
-      border-bottom: 2px solid #dfe7f7;
+      border-top: 2px solid #202638;
+      border-left: 2px solid #202638;
+      border-right: 2px solid #edf2fc;
+      border-bottom: 2px solid #edf2fc;
     }
     body.theme-winamp .btn.btn-power {
-      background: linear-gradient(180deg, #42e86c 0%, #19a33c 55%, #0e6b25 100%);
-      color: #031708;
-      border-top-color: #9effb8;
-      border-left-color: #9effb8;
-      border-right-color: #073311;
-      border-bottom-color: #073311;
+      background: linear-gradient(180deg, #54ed78 0%, #1da63e 52%, #116e27 100%);
+      color: #041a09;
+      border-top-color: #adffc1;
+      border-left-color: #adffc1;
+      border-right-color: #063010;
+      border-bottom-color: #063010;
     }
     body.theme-winamp .btn.btn-power.is-on {
-      background: linear-gradient(180deg, #ff6b6b 0%, #cc2929 55%, #8a1616 100%);
+      background: linear-gradient(180deg, #ff7070 0%, #cf2929 52%, #8a1515 100%);
       color: #fff5f5;
-      border-top-color: #ffb8b8;
-      border-left-color: #ffb8b8;
-      border-right-color: #420808;
-      border-bottom-color: #420808;
+      border-top-color: #ffc2c2;
+      border-left-color: #ffc2c2;
+      border-right-color: #420707;
+      border-bottom-color: #420707;
       box-shadow: 0 0 12px rgba(255, 50, 50, 0.45);
     }
     body.theme-winamp .btn.active-mode {
-      outline: 2px solid #00ff41;
-      outline-offset: 1px;
-      box-shadow: 0 0 12px rgba(0, 255, 65, 0.4);
+      outline: none;
+      background: linear-gradient(180deg, #dfe6f5 0%, #aeb9d1 48%, #7d89a6 100%);
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.35), 0 2px 0 #090b12;
+    }
+    body.theme-winamp .wa-deck-bolt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-left: 4px;
+      color: #f5b920;
+      text-shadow: 0 0 8px rgba(245, 185, 32, 0.65), 1px 1px 0 #261602;
+      user-select: none;
     }
 
+    /* Classic Winamp EQ yellow-lime accent on Volume & Crossfade knobs */
     body.theme-winamp .knob {
-      background: radial-gradient(circle at 32% 28%, #5b6582 0%, #2d3347 58%, #141824 100%);
-      border: 2px solid #7d89ab;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(220, 232, 255, 0.35);
+      background: radial-gradient(circle at 32% 28%, #636e8f 0%, #2e354a 58%, #141826 100%);
+      border: 2px solid #c9d42a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75), 0 0 8px rgba(201, 212, 42, 0.25);
     }
     body.theme-winamp .knob-cap {
-      background: radial-gradient(circle at 35% 30%, #3a4159, #181c29);
-      border-color: #6b7699;
+      background: radial-gradient(circle at 35% 30%, #424b66, #1b2030);
+      border-color: #8490b5;
     }
     body.theme-winamp .knob-pointer {
       background: #00ff41;
@@ -888,32 +1065,42 @@
     }
     body.theme-winamp .knob-label {
       font-family: 'JetBrains Mono', monospace;
-      color: #b7c5e0;
+      color: #c2d0eb;
     }
     body.theme-winamp .knob-val {
-      color: #00ff41;
+      color: #e6eb36;
     }
 
+    /* EQ / PL style silver micro-bevel buttons */
     body.theme-winamp .mini-btn,
     body.theme-winamp .sp-ctrl-btn,
-    body.theme-winamp .like-radio-btn,
+    body.theme-winamp .like-btn,
     body.theme-winamp .skip-radio-btn {
-      border-radius: 2px;
+      border-radius: 1px;
       font-family: 'JetBrains Mono', monospace;
-      background: linear-gradient(180deg, #434b66 0%, #272c40 100%);
-      color: #dce6fa;
-      border-top: 1px solid #7884a8;
-      border-left: 1px solid #7884a8;
-      border-right: 1px solid #10131e;
-      border-bottom: 1px solid #10131e;
+      background: linear-gradient(180deg, #b8c2d6 0%, #7d89a3 55%, #5b6680 100%);
+      color: #101522;
+      border-top: 1px solid #e4ecfc;
+      border-left: 1px solid #e4ecfc;
+      border-right: 1px solid #161b29;
+      border-bottom: 1px solid #161b29;
+    }
+    body.theme-winamp .mini-btn:hover,
+    body.theme-winamp .sp-ctrl-btn:hover {
+      filter: brightness(1.08);
+      color: #050810;
     }
     body.theme-winamp .mini-btn.spotify-cta {
-      color: #6eff9d;
-      border-color: #2ba859;
+      background: linear-gradient(180deg, #c2d4c8 0%, #86a390 55%, #5d7a67 100%);
+      color: #07210f;
     }
     body.theme-winamp .mini-btn.sonos-cta {
-      color: #f5df82;
-      border-color: #8f7e3d;
+      background: linear-gradient(180deg, #ded7b6 0%, #a89d6c 55%, #786f46 100%);
+      color: #1f1a06;
+    }
+    body.theme-winamp.mini-mode .winamp-subbar,
+    body.theme-winamp.mini-mode .wa-deck-bolt {
+      display: none !important;
     }
     body.theme-winamp .drawer,
     body.theme-winamp .box,
@@ -1652,7 +1839,7 @@
     <div class="winamp-titlebar" aria-hidden="true">
       <span class="wa-bolt">⚡</span>
       <span class="wa-bars"></span>
-      <span class="wa-title">WINAMP · MARTIN'S RADIO MIXER</span>
+      <span class="wa-title">WINAMP</span>
       <span class="wa-bars"></span>
       <span class="wa-winbtns">
         <span class="wa-winbtn">_</span>
@@ -1711,9 +1898,16 @@
         <div class="badge-plaque">
           <div class="brand">MARTIN'S RADIO MIXER</div>
           <div class="sub" id="stationSub">NPO RADIO 2 · STANDALONE WEB APP</div>
+          <div class="wa-specs" aria-hidden="true">
+            <span class="wa-lcd-box">192</span><span>kbps</span>
+            <span class="wa-lcd-box">48</span><span>kHz</span>
+            <span class="wa-mono">mono</span>
+            <span class="wa-stereo">stereo</span>
+          </div>
         </div>
         <div class="vu-housing" title="Live geluidsniveau van de radiozender">
           <div class="vu-face">
+            <div class="wa-clutter" aria-hidden="true"><span>O</span><span>A</span><span>I</span><span>D</span><span>V</span></div>
             <canvas id="vuCanvas" width="220" height="80"></canvas>
             <span class="vu-label" id="vuLabel">VU · RADIO 2</span>
           </div>
@@ -1757,6 +1951,14 @@
           </div>
         </div>
 
+        <!-- Classic Winamp Playlist Sub-window Titlebar (visible only in Winamp theme) -->
+        <div class="winamp-subbar winamp-plbar" aria-hidden="true">
+          <span class="wa-bars"></span>
+          <span class="wa-title">WINAMP PLAYLIST</span>
+          <span class="wa-bars"></span>
+          <span class="wa-winbtns"><span class="wa-winbtn">×</span></span>
+        </div>
+
         <!-- Now Playing Dual Cards -->
         <div class="now-playing-grid">
           <div class="np-card" id="cardRadio">
@@ -1798,6 +2000,14 @@
         </div>
       </section>
 
+      <!-- Classic Winamp Mixer Sub-window Titlebar (visible only in Winamp theme) -->
+      <div class="winamp-subbar" aria-hidden="true">
+        <span class="wa-bars"></span>
+        <span class="wa-title">WINAMP MIXER</span>
+        <span class="wa-bars"></span>
+        <span class="wa-winbtns"><span class="wa-winbtn">×</span></span>
+      </div>
+
       <!-- Hardware Control Deck -->
       <section class="deck">
         <div class="knob-group">
@@ -1814,6 +2024,7 @@
           <button class="btn" id="btnRadio" type="button">📻 RADIO 2</button>
           <button class="btn active-mode" id="btnAuto" type="button">✨ AUTO</button>
           <button class="btn" id="btnSpotify" type="button">🎵 SPOTIFY</button>
+          <span class="wa-deck-bolt" aria-hidden="true">⚡</span>
         </div>
 
         <div class="knob-group">
@@ -2076,7 +2287,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 4.9 — ⚡ Winamp Classic + Spectrum · 🎵 Spotify Buffer-brug · ⏪ 6s Vooruitluisteren</span>
+        <span>Firmware 5.0 — ⚡ Winamp 2.x Classic Edition · 🎵 Spotify Buffer-brug · ⏪ 6s Vooruitluisteren</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -5460,7 +5671,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v4.9 gereed (standaard: ${getCurrentStation().name} · ⚡ Winamp Classic + 🎵 Spotify Buffer-brug + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
+      addLog(`Martin's Radio Mixer v5.0 gereed (standaard: ${getCurrentStation().name} · ⚡ Winamp 2.x Classic + 🎵 Spotify Buffer-brug + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
     }
 
     boot();
