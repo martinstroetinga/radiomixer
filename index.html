@@ -3005,9 +3005,9 @@
     body.theme-dj .knob-pointer { background: #ff8c1a; box-shadow: 0 0 6px #ff8c1a; }
 
     /* =========================================================================
-       STANDALONE DISPLAY MODE: 🕒 ALLEEN KLOK (PUUR ZWART + GROTE KLOK, LOS KNOPJE BOVENAAN!)
+       STANDALONE DISPLAY MODE: 🕒 ALLEEN KLOK (GROOT / KLEIN LINKSBOVEN / UIT)
        ========================================================================= */
-    .zen-exit-btn { display: none; }
+    .zen-controls { display: none; }
 
     body.zen-mode {
       background: #000000 !important;
@@ -3099,29 +3099,106 @@
     body.zen-mode .source-tag.is-spotify {
       color: rgba(95, 215, 140, 0.5) !important;
     }
-    body.zen-mode .zen-exit-btn {
+
+    /* Variant 2: Kleine klok subtiel linksboven */
+    body.zen-mode.zen-clock-corner .clock-row {
+      position: fixed;
+      top: 16px;
+      left: 22px;
+      min-height: 0 !important;
+      padding: 0 !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      gap: 3px !important;
+      z-index: 30;
+    }
+    body.zen-mode.zen-clock-corner .clock {
+      font-size: 1.45rem !important;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.54) !important;
+      text-shadow: none !important;
+    }
+    body.zen-mode.zen-clock-corner .source-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      padding: 0 !important;
+      opacity: 0.78;
+    }
+
+    /* Variant 3: Klok helemaal uit (100% pikzwart scherm) */
+    body.zen-mode.zen-clock-off .clock-row {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Discreet top-right control bar in Alleen Klok mode (Groot · Klein · Uit · ×) */
+    body.zen-mode .zen-controls {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 4px;
       position: fixed;
       top: 14px;
       right: 16px;
       z-index: 40;
+      opacity: 0.36;
+      transition: opacity 0.22s ease;
+    }
+    body.zen-mode.zen-clock-off .zen-controls {
+      opacity: 0.14;
+    }
+    body.zen-mode .zen-controls:hover,
+    body.zen-mode .zen-controls:focus-within {
+      opacity: 1;
+    }
+    body.zen-mode .zen-mode-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    body.zen-mode .zen-mode-btn.is-active {
+      color: rgba(255, 255, 255, 0.92);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    body.zen-mode .zen-mode-btn:hover,
+    body.zen-mode .zen-mode-btn:focus-visible {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    body.zen-mode .zen-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 28px;
       height: 28px;
+      margin-left: 2px;
       border-radius: 50%;
       border: 1px solid transparent;
       background: transparent;
-      color: rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.72);
       font-size: 1rem;
       line-height: 1;
       cursor: pointer;
       transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    body.zen-mode .zen-exit-btn:hover {
-      color: rgba(255, 255, 255, 0.88);
-      border-color: rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
+    body.zen-mode .zen-exit-btn:hover,
+    body.zen-mode .zen-exit-btn:focus-visible {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
     }
 
     /* =========================================================================
@@ -3923,8 +4000,13 @@
     </div>
   </nav>
 
-  <!-- Discreet top-right exit button (visible only in standalone Alleen Klok mode) -->
-  <button type="button" class="zen-exit-btn" id="btnExitZen" title="Terug naar speler (Esc)" aria-label="Sluit klokmodus">×</button>
+  <!-- Discreet top-right controls (visible only in standalone Alleen Klok mode) -->
+  <div class="zen-controls" id="zenControls" role="group" aria-label="Klokweergave">
+    <button type="button" class="zen-mode-btn is-active" id="btnZenLarge" data-zen-style="large" title="Grote klok in het midden (sneltoets: K)">Groot</button>
+    <button type="button" class="zen-mode-btn" id="btnZenCorner" data-zen-style="corner" title="Kleine klok linksboven (sneltoets: K)">Klein</button>
+    <button type="button" class="zen-mode-btn" id="btnZenOff" data-zen-style="off" title="Klok helemaal uit — puur zwart scherm (sneltoets: K)">Uit</button>
+    <button type="button" class="zen-exit-btn" id="btnExitZen" title="Terug naar speler (Esc)" aria-label="Sluit klokmodus">×</button>
+  </div>
 
   <!-- Live Churning Volumetric Steam Canvas (visible only in Station theme) -->
   <canvas class="station-steam-canvas" id="stationSteamCanvas" aria-hidden="true"></canvas>
@@ -4711,7 +4793,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 6.5 — 🎷 Wurlitzer Neon Glow + 3D Album Kaartenflipper · 📰 Nieuws AAN/UIT · 🎯 Ster (98%)</span>
+        <span>Firmware 6.6 — 🌑 Klokmodus Groot/Klein/Uit · 🎷 Wurlitzer Glow &amp; 3D Flip · 📰 Nieuws AAN/UIT</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -4895,6 +4977,7 @@
     const DEFAULT_SETTINGS = {
       theme: USER_DEFAULTS.defaultTheme || "walnut", // walnut | jukebox | hifi | studio
       miniMode: false,
+      zenClockStyle: "large", // large | corner | off
       stationId: USER_DEFAULTS.defaultStationId || "npo-radio2",
       customUrl: "",
       volume: 85,
@@ -5446,6 +5529,17 @@
       setTimeout(fitFullscreenLayout, 120);
     }
 
+    function applyZenClockStyle(style) {
+      if (!["large", "corner", "off"].includes(style)) style = "large";
+      state.settings.zenClockStyle = style;
+      saveSettings();
+      document.body.classList.toggle("zen-clock-corner", style === "corner");
+      document.body.classList.toggle("zen-clock-off", style === "off");
+      if ($("btnZenLarge")) $("btnZenLarge").classList.toggle("is-active", style === "large");
+      if ($("btnZenCorner")) $("btnZenCorner").classList.toggle("is-active", style === "corner");
+      if ($("btnZenOff")) $("btnZenOff").classList.toggle("is-active", style === "off");
+    }
+
     function applyZenMode(enabled) {
       state.zenMode = !!enabled;
       document.body.classList.toggle("zen-mode", state.zenMode);
@@ -5453,6 +5547,7 @@
       if (btn) btn.classList.toggle("active", state.zenMode);
       if (state.zenMode) {
         if (state.settings.miniMode) applyMiniMode(false);
+        applyZenClockStyle(state.settings.zenClockStyle || "large");
         requestScreenWakeLock();
       } else if (!state.isFullscreen) {
         releaseScreenWakeLock();
@@ -9003,6 +9098,9 @@
       $("selTheme").addEventListener("change", (e) => applyTheme(e.target.value));
       $("btnZenMode").addEventListener("click", () => applyZenMode(!state.zenMode));
       $("btnExitZen").addEventListener("click", () => applyZenMode(false));
+      if ($("btnZenLarge")) $("btnZenLarge").addEventListener("click", () => applyZenClockStyle("large"));
+      if ($("btnZenCorner")) $("btnZenCorner").addEventListener("click", () => applyZenClockStyle("corner"));
+      if ($("btnZenOff")) $("btnZenOff").addEventListener("click", () => applyZenClockStyle("off"));
       $("btnMiniMode").addEventListener("click", () => {
         if (!state.settings.miniMode && state.isFullscreen) toggleFullscreen();
         if (!state.settings.miniMode && state.zenMode) applyZenMode(false);
@@ -9035,6 +9133,11 @@
         if (e.key === "f" || e.key === "F") {
           e.preventDefault();
           toggleFullscreen();
+        } else if ((e.key === "k" || e.key === "K") && state.zenMode) {
+          e.preventDefault();
+          const order = ["large", "corner", "off"];
+          const next = order[(order.indexOf(state.settings.zenClockStyle || "large") + 1) % order.length];
+          applyZenClockStyle(next);
         } else if (e.key === "Escape") {
           if (!$("sonosModal").classList.contains("hidden")) { openSonosModal(false); return; }
           if (state.zenMode && !(document.fullscreenElement || document.webkitFullscreenElement)) {
@@ -9389,7 +9492,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v6.5 gereed (standaard: ${getCurrentStation().name} · 🎷 Wurlitzer Neon Glow + 3D Album Kaartenflipper · 📰 Nieuws ${state.settings.playNews !== false ? "AAN" : "UIT"}).`, "ok");
+      addLog(`Martin's Radio Mixer v6.6 gereed (standaard: ${getCurrentStation().name} · 🌑 Klokmodus Groot/Klein/Uit · 🎷 Wurlitzer Glow & 3D Flip · 📰 Nieuws ${state.settings.playNews !== false ? "AAN" : "UIT"}).`, "ok");
     }
 
     boot();

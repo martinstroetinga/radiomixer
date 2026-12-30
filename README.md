@@ -1,4 +1,4 @@
-# 📻 Martin's Radio Mixer v6.5 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
+# 📻 Martin's Radio Mixer v6.6 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
 
 Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **⏪ 6s vooruitluister-buffer** zodat hij **vóór het Ster-pingeltje** al knipt + **ingebouwde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **6 schakelbare retro-thema's** (waaronder een **🚂 Victoriaans Treinstation** met grote live werkende stationsklok & stoomlocomotieven, **⚡ Winamp Classic 1999** en een vloeiende **1955 Wurlitzer Jukebox**!), **⛶ Volledig scherm** (`F`) en **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**).
 
@@ -25,7 +25,7 @@ Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Neder
   - **🖤 Matzwart Studio** — strak en rustig met **live gouden audio-oscilloscoop + mastering dBFS-balk**
   - **⚡ Winamp Classic (1999 2.x Edition)** — gestapelde Winamp-vensters (`WINAMP`, `WINAMP PLAYLIST`, `WINAMP MIXER`), koningsblauwe selectiebalk (`#0000c6`), zilveren knoppen met groene LED-indicator, gouden ⚡ en een **live 16-bands LED Spectrum Analyzer** met zwevende piekblokjes
   - **🚂 Treinstation (Victoriaanse Stoomexpres)** — historische stationshal met glazen boogkap, klassieke stoomlocomotieven, **live kolkende `<canvas>` stoomsimulatie**, **grote verlichte stationsklok met Romeinse cijfers & bewegende rode spoorweg-secondewijzer**, en een **antieke stoomdruk-manometer (`0–12 BAR`)** als VU-meter!
-  - **🌑 Alleen klok (Minimaal)** — pikzwart scherm met uitsluitend de grote klok in het midden, daaronder heel subtiel `● NPO Radio 2` of `● Spotify`, en rechtsboven een discreet `×`-knopje (of `Esc`) om direct terug te keren naar je vorige stijl.
+  - **🌑 Alleen klok (Minimaal, v6.6)** — pikzwart scherm met rechtsboven discrete opties voor **Groot** (grote klok in het midden), **Klein** (subtiele kleine klok linksboven) of **Uit** (100% pikzwart scherm — ideaal voor OLED/TV!), plus `×` (of `Esc`) om direct terug te keren naar je vorige stijl.
   - **📐 Mini-speler** — klapt in tot één compact balkje
   - **⛶ Volledig scherm (sneltoets `F`)** — gecentreerde grootbeeldweergave voor tablet/monitor met subtiel vervagende bovenbalk en automatische scherm-wakkerhouder
 - **📻 12 geverifieerde Nederlandse zenders via één strakke dropdown (standaard: NPO Radio 2):**
