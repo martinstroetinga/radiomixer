@@ -2658,7 +2658,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 5.2 — 🚂 Treinstation + Grote Live Klok &amp; Stoom · ⚡ Winamp 2.x · 6 VU-meters</span>
+        <span>Firmware 5.3 — 🛡️ Opstart-beveiliging (:48–:12) · 🚂 Treinstation · ⚡ Winamp 2.x · 6 VU-meters</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -2984,6 +2984,8 @@
       radioPlayingStartedAt: 0,
       startupWarmup: false,
       startupWarmupStartedAt: 0,
+      startupGuardEligible: false,
+      startupAdGuard: false,
       pendingSwitch: null,
       icyTimer: null,
       icyFetching: false,
@@ -3386,6 +3388,8 @@
         $("radioClassBadge").textContent = "—";
 
         const bridgeOnSpotify = state.mode === "auto" && state.spotifyConnected;
+        state.startupAdGuard = false;
+        state.startupGuardEligible = false;
         if (bridgeOnSpotify) {
           state.startupWarmup = true;
           state.startupWarmupStartedAt = Date.now();
@@ -4178,6 +4182,19 @@
       return false;
     }
 
+    function isInStartupAdGuardWindow(now) {
+      const m = now.getMinutes();
+      return m >= 48 || m < 12;
+    }
+
+    function getStartupAdGuardRemainingSec(now) {
+      if (!isInStartupAdGuardWindow(now)) return 0;
+      const target = new Date(now.getTime());
+      if (now.getMinutes() >= 48) target.setHours(target.getHours() + 1);
+      target.setMinutes(12, 0, 0);
+      return Math.max(0, Math.ceil((target - now) / 1000));
+    }
+
     function getNextWindowSwitch(now) {
       const mins = [state.settings.start1 % 60, state.settings.stop1 % 60];
       if (state.settings.extraBlock) mins.push(state.settings.start2 % 60, state.settings.stop2 % 60);
@@ -4232,8 +4249,19 @@
             }
           }
           if (delayFilled) {
+            const guardNow = state.startupGuardEligible && isInStartupAdGuardWindow(now);
             state.startupWarmup = false;
+            state.startupGuardEligible = false;
             state.bufferReadyAt = 0;
+            if (guardNow) {
+              state.startupAdGuard = true;
+              state.adStartedAt = nowMs;
+              state.adTriggerReason = "🛡️ Opstart-beveiliging (:48–:12)";
+              addLog(`🛡️ Gestart rond het hele uur (:48–:12) — blijft veilig op Spotify tot het Ster eind-pingeltje of :12!`, "ad");
+              showToast(`🛡️ Mogelijk reclameblok — blijft op Spotify tot eind-pingel of :12`);
+              updateAllUi();
+              return;
+            }
             addLog(`📻 ${st.shortName} is live (groen) & gebufferd — fadet nu vloeiend over van Spotify naar radio!`, "ok");
             showToast(`📻 ${st.shortName} live — schakelt over van Spotify!`);
             switchToSource("radio", `📻 ${st.shortName} klaar`);
@@ -4277,6 +4305,19 @@
             switchToSource("radio", ps.reason);
             return;
           }
+        }
+      }
+
+      // 0.02 OPSTART-BEVEILIGING (:48–:12) VRIJGEVEN ZODRA :12 VERSTREKEN IS (als eind-pingel nog niet geweest is)
+      if (state.startupAdGuard) {
+        if (state.activeSource !== "spotify" || state.mode !== "auto") {
+          state.startupAdGuard = false;
+        } else if (!isInStartupAdGuardWindow(now) && state.radioLive && !state.pendingSwitch && !state.isFading) {
+          state.startupAdGuard = false;
+          addLog(`🛡️ Opstart-beveiliging (:12) verstreken → schakelt nu over naar ${st.shortName}!`, "ok");
+          showToast(`🛡️ Tijd (:12) verstreken → schakelt over naar ${st.shortName}`);
+          switchToSource("radio", "🛡️ Venster :12 voorbij");
+          return;
         }
       }
 
@@ -4354,10 +4395,11 @@
             (state.mode === "auto" || state.manualAdOneShot) &&
             !state.skipTrackMode &&
             state.activeSource === "spotify" &&
-            nowMs - state.adStartedAt > 18000 &&
+            (state.startupAdGuard || nowMs - state.adStartedAt > 18000) &&
             !(state.pendingSwitch && state.pendingSwitch.target === "radio")
           ) {
             state.lastEndMatchTime = nowMs;
+            state.startupAdGuard = false;
             const pct = Math.round(endScore * 100);
             const lookSec = getActiveLookAheadSec();
             const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - 0.2) * 1000)) : 0;
@@ -4384,7 +4426,7 @@
       const inWindow = isInConfiguredAdWindow(now);
       if (!inWindow) state.suppressWindowUntilOutOfWindow = false;
 
-      if (state.activeSource === "spotify" && !state.skipTrackMode && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
+      if (state.activeSource === "spotify" && !state.skipTrackMode && !state.startupAdGuard && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
         const elapsedMin = (nowMs - state.adStartedAt) / 60000;
         if (elapsedMin >= s.maxAdMinutes && !(s.detectMode === "timer" && inWindow)) {
           addLog(`Max. reclameduur (${s.maxAdMinutes} min) bereikt → terug naar ${st.shortName}.`, "ok");
@@ -5070,6 +5112,8 @@
         state.radioBufferingSince = 0;
         state.radioPlayingStartedAt = 0;
         state.startupWarmup = false;
+        state.startupGuardEligible = false;
+        state.startupAdGuard = false;
         stopIcyPolling();
         stopNpoMetaPolling();
         clearTimeout(state.reconnectTimer);
@@ -5100,6 +5144,8 @@
       state.radioPlayingStartedAt = 0;
       state.startupWarmup = useSpotifyWarmup;
       state.startupWarmupStartedAt = useSpotifyWarmup ? Date.now() : 0;
+      state.startupGuardEligible = useSpotifyWarmup;
+      state.startupAdGuard = false;
       state.activeSource = useSpotifyWarmup ? "spotify" : "radio";
       state.adTriggerReason = useSpotifyWarmup ? `Opstart-buffer (${st.shortName})` : "";
       state.needlePos = useSpotifyWarmup ? 0.92 : 0.08;
@@ -5862,6 +5908,8 @@
         $("statusText").textContent = `🎯 Ster-blok vooruit gespot — knipt vóór reclame naar Spotify (${psRemSec}s)…`;
       } else if (state.pendingSwitch && state.pendingSwitch.target === "radio" && state.activeSource === "spotify") {
         $("statusText").textContent = `🎯 Einde reclame gespot — schakelt strak terug naar ${st.shortName} over ${psRemSec}s…`;
+      } else if (state.startupAdGuard && state.activeSource === "spotify") {
+        $("statusText").textContent = `🛡️ Mogelijk reclameblok (:48–:12) — blijft op Spotify tot Ster eind-pingel of :12`;
       } else if (state.activeSource === "radio" && bufRemSec > 0) {
         $("statusText").textContent = `⏪ Vooruitluister-buffer vullen (${bufRemSec}s) — knipt straks vóór het Ster-pingeltje!`;
       } else if (state.activeSource === "spotify") {
@@ -5917,6 +5965,8 @@
         $("statusText").textContent = `🎯 Ster-blok vooruit gespot — knipt vóór reclame naar Spotify (${psRemSec}s)…`;
       } else if (state.poweredOn && state.pendingSwitch && state.pendingSwitch.target === "radio" && state.activeSource === "spotify") {
         $("statusText").textContent = `🎯 Einde reclame gespot — schakelt strak terug naar ${st.shortName} over ${psRemSec}s…`;
+      } else if (state.poweredOn && state.startupAdGuard && state.activeSource === "spotify") {
+        $("statusText").textContent = `🛡️ Mogelijk reclameblok (:48–:12) — blijft op Spotify tot Ster eind-pingel of :12`;
       } else if (state.activeSource === "radio" && bufRemSec > 0) {
         $("statusText").textContent = `⏪ Vooruitluister-buffer vullen (${bufRemSec}s) — knipt straks vóór het Ster-pingeltje!`;
       } else if (!state.startupWarmup && state.bufferReadyAt > 0 && nowMs >= state.bufferReadyAt) {
@@ -5935,6 +5985,11 @@
           $("countdownText").textContent = state.radioLive && state.radioPlayingStartedAt > 0 && bufRemSec > 0 ? `Radio over: ${bufRemSec}s` : "Wacht op groen…";
         } else if (psRemSec > 0) {
           $("countdownText").textContent = state.pendingSwitch.target === "spotify" ? `Spotify over: ${psRemSec}s` : `Terug over: ${psRemSec}s`;
+        } else if (state.startupAdGuard && state.activeSource === "spotify") {
+          const gRem = getStartupAdGuardRemainingSec(now);
+          const gm = String(Math.floor(gRem / 60)).padStart(2, "0");
+          const gs = String(gRem % 60).padStart(2, "0");
+          $("countdownText").textContent = `Tot :12: ${gm}:${gs}`;
         } else if (bufRemSec > 0) {
           $("countdownText").textContent = `Buffer: ${bufRemSec}s`;
         } else if (etaSec > 0) {
@@ -6130,6 +6185,8 @@
         state.skipTrackMode = false;
         state.skippedTrackRaw = "";
         state.startupWarmup = false;
+        state.startupGuardEligible = false;
+        state.startupAdGuard = false;
         cancelPendingSwitch();
         if (state.poweredOn && state.activeSource === "radio") setRadioOutputGain(state.settings.volume / 100);
         switchToSource("radio", `Handmatig ${st.shortName}`);
@@ -6151,6 +6208,8 @@
         state.skipTrackMode = false;
         state.skippedTrackRaw = "";
         state.startupWarmup = false;
+        state.startupGuardEligible = false;
+        state.startupAdGuard = false;
         cancelPendingSwitch();
         switchToSource("spotify", "Handmatig Spotify");
         updateAllUi();
@@ -6417,7 +6476,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v5.2 gereed (standaard: ${getCurrentStation().name} · 🚂 Treinstation + ⚡ Winamp 2.x + 6 VU-meters).`, "ok");
+      addLog(`Martin's Radio Mixer v5.3 gereed (standaard: ${getCurrentStation().name} · 🛡️ Opstart-beveiliging :48–:12 + 🚂 Treinstation + ⚡ Winamp 2.x).`, "ok");
     }
 
     boot();
