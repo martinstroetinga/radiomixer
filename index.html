@@ -95,6 +95,36 @@
       box-shadow: 0 0 12px rgba(255, 200, 92, 0.45);
       font-weight: 800;
     }
+    .theme-select-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(245, 219, 156, 0.85);
+      white-space: nowrap;
+    }
+    .theme-select {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 168, 107, 0.48);
+      background: rgba(25, 16, 10, 0.82);
+      color: var(--brass-bright);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .theme-select:hover,
+    .theme-select:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 10px rgba(255, 200, 92, 0.25);
+    }
+    .theme-select option {
+      background: #1b130d;
+      color: #fff3d6;
+    }
 
     /* =========================================================================
        CABINET BASE: WALNOOT VINTAGE (1968)
@@ -311,15 +341,13 @@
     body.theme-jukebox .vu-housing {
       position: relative;
       z-index: 2;
-      height: 76px;
-      border-radius: 38px 38px 16px 16px;
+      border-radius: 34px 34px 14px 14px;
       border: 2px solid #e6effa;
       background: linear-gradient(180deg, #3c1426 0%, #1d0914 100%);
       box-shadow: 0 0 16px rgba(255, 190, 75, 0.32), 0 5px 14px rgba(0,0,0,0.65);
     }
     body.theme-jukebox .vu-face {
-      border-radius: 32px 32px 11px 11px;
-      background: radial-gradient(ellipse at 50% 105%, #fff0ba 0%, #f2b749 52%, #a8492a 100%);
+      border-radius: 28px 28px 10px 10px;
     }
 
     body.theme-jukebox .station-bar {
@@ -579,12 +607,26 @@
         radial-gradient(circle at 50% 0%, #1c2238 0%, #0d101b 65%, #060810 100%);
     }
 
-    body.theme-winamp .top-toolbar .theme-chip {
+    body.theme-winamp .top-toolbar .theme-chip,
+    body.theme-winamp .top-toolbar .theme-select {
       border-radius: 2px;
       border: 1px solid #59627e;
       background: linear-gradient(180deg, #3c425c 0%, #232738 100%);
       color: #d6e0f5;
       font-family: 'JetBrains Mono', monospace;
+    }
+    body.theme-winamp .top-toolbar .theme-select {
+      background: #000000;
+      color: #00ff41;
+      border-color: #4f5978;
+    }
+    body.theme-winamp .top-toolbar .theme-select option {
+      background: #0a0e17;
+      color: #00ff41;
+    }
+    body.theme-winamp .top-toolbar .theme-select-label {
+      font-family: 'JetBrains Mono', monospace;
+      color: #c2d0eb;
     }
     body.theme-winamp .top-toolbar .theme-chip.active {
       background: linear-gradient(180deg, #163820 0%, #0a1f10 100%);
@@ -784,7 +826,7 @@
       position: absolute;
       left: 3px;
       top: 4px;
-      bottom: 14px;
+      bottom: 4px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.48rem;
       font-weight: 800;
@@ -871,28 +913,37 @@
       background: rgba(29, 185, 84, 0.2);
     }
 
-    /* Classic Winamp Seek / Balance Slider Bar (orange -> green track + gold thumb!) */
+    /* Classic Winamp Seek / Balance Slider Bar (labels cleanly ABOVE track so gold thumb never overlaps!) */
+    body.theme-winamp .tuner-wrap {
+      padding-top: 16px;
+    }
     body.theme-winamp .tuner-scale {
+      overflow: visible;
       border-radius: 2px;
-      height: 28px;
+      height: 16px;
       background: linear-gradient(90deg, #1b8c1f 0%, #c9b516 48%, #d96b14 100%);
       border-top: 2px solid #07090f;
       border-left: 2px solid #07090f;
       border-right: 1px solid #525c7d;
       border-bottom: 1px solid #525c7d;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
     }
-    body.theme-winamp .tuner-ticks { opacity: 0.28; }
+    body.theme-winamp .tuner-ticks { opacity: 0.25; }
     body.theme-winamp .tuner-end {
+      top: -15px;
+      transform: none;
       font-family: 'JetBrains Mono', monospace;
-      color: #ffffff;
-      text-shadow: 1px 1px 2px #000000;
+      font-size: 0.62rem;
+      color: #00ff41;
+      text-shadow: 0 0 6px rgba(0, 255, 65, 0.45);
     }
+    body.theme-winamp .tuner-end.radio { left: 2px; }
+    body.theme-winamp .tuner-end.spotify { right: 2px; }
     body.theme-winamp .tuner-needle {
       width: 24px;
       margin-left: -12px;
-      top: 2px;
-      bottom: 2px;
+      top: -1px;
+      bottom: -1px;
       border-radius: 1px;
       background: linear-gradient(180deg, #fff5be 0%, #cbb665 45%, #73652e 100%);
       border-top: 1px solid #fffbe0;
@@ -1126,6 +1177,257 @@
     }
 
     /* =========================================================================
+       THEME 6: 🚂 TREINSTATION (VICTORIAANS SPOORWEGSTATION + LIVE KLOK + KOLKENDE STOOM)
+       ========================================================================= */
+    .station-steam-canvas,
+    .station-clock-banner { display: none; }
+
+    body.theme-station {
+      --brass: #d9b672;
+      --brass-bright: #fff1cc;
+      --brass-dim: #8a6e3e;
+      --amber: #ffcf66;
+      --amber-glow: rgba(255, 200, 90, 0.55);
+      --ivory: #ebe0c8;
+      --ivory-hi: #fff8e8;
+      --ivory-text: #1c1610;
+      background-color: #0e1622;
+      background-image:
+        radial-gradient(ellipse at 50% 48%, rgba(10, 16, 28, 0.22) 0%, rgba(8, 13, 22, 0.58) 100%),
+        url("station-bg.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Real live billowing & churning volumetric steam canvas behind the cabinet */
+    body.theme-station .station-steam-canvas {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    body.theme-station .top-toolbar,
+    body.theme-station .cabinet {
+      position: relative;
+      z-index: 2;
+    }
+
+    body.theme-station .top-toolbar .theme-chip,
+    body.theme-station .top-toolbar .theme-select {
+      background: rgba(16, 24, 38, 0.8);
+      border: 1px solid rgba(217, 182, 114, 0.55);
+      color: #f5e6c4;
+      backdrop-filter: blur(8px);
+    }
+    body.theme-station .top-toolbar .theme-select option {
+      background: #101826;
+      color: #fff1cc;
+    }
+    body.theme-station .top-toolbar .theme-chip.active {
+      background: linear-gradient(180deg, #e2bf77 0%, #a8833e 100%);
+      color: #1a1207;
+      border-color: #fff0c4;
+      box-shadow: 0 0 14px rgba(255, 207, 102, 0.48);
+    }
+
+    /* Translucent Wrought-Iron & Burnished Brass Station Departure Board Cabinet */
+    body.theme-station .cabinet {
+      max-width: 720px;
+      border-radius: 34px 34px 16px 16px;
+      padding: 12px;
+      border: 3px solid #6b8199;
+      background:
+        linear-gradient(180deg, rgba(36, 52, 74, 0.86) 0%, rgba(18, 27, 42, 0.84) 40%, rgba(13, 19, 30, 0.88) 100%);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.78),
+        inset 0 2px 1px rgba(255, 232, 182, 0.35),
+        inset 0 0 0 2px rgba(217, 182, 114, 0.42);
+    }
+
+    body.theme-station .cabinet-inner {
+      border-radius: 24px 24px 11px 11px;
+      padding: 14px 16px 14px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 212, 128, 0.14) 0%, rgba(12, 19, 30, 0.82) 48%, rgba(10, 15, 24, 0.88) 100%);
+      border: 2px solid rgba(217, 182, 114, 0.55);
+      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Big Illuminated Victorian Station Clock Arch at Top Center */
+    body.theme-station .station-clock-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 4px 10px 6px;
+      margin-bottom: -2px;
+      position: relative;
+      border-bottom: 1px solid rgba(217, 182, 114, 0.32);
+    }
+    body.theme-station .st-arch-wing {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #e6c98e;
+      font-family: 'Montserrat', sans-serif;
+    }
+    body.theme-station .st-iron-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(145, 175, 205, 0.65), rgba(232, 196, 122, 0.9), rgba(145, 175, 205, 0.65), transparent);
+    }
+    body.theme-station .st-wing-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e8cfa0;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+    body.theme-station .station-clock-svg {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 18px rgba(255, 208, 110, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+    }
+
+    body.theme-station .grille {
+      border-radius: 12px;
+      background-color: rgba(18, 28, 43, 0.78);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(150, 180, 210, 0.14) 0px, rgba(150, 180, 210, 0.14) 1px, transparent 1px, transparent 16px),
+        linear-gradient(180deg, rgba(52, 74, 102, 0.35) 0%, rgba(16, 24, 38, 0.75) 100%);
+      border-color: rgba(138, 166, 194, 0.55);
+    }
+    body.theme-station .badge-plaque {
+      background: linear-gradient(180deg, rgba(18, 25, 38, 0.92), rgba(10, 15, 24, 0.96));
+      border-color: #d9b672;
+    }
+    body.theme-station .vu-housing {
+      border-color: #d9b672;
+      background: linear-gradient(180deg, #3c3222, #1f1910);
+    }
+    body.theme-station .vu-face {
+      background: radial-gradient(circle at 50% 50%, #1c2432 0%, #0d131d 100%);
+    }
+    body.theme-station .vu-label {
+      color: #f2d48f;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+    body.theme-hifi .vu-face {
+      background: #04101a;
+      box-shadow: inset 0 0 14px rgba(56, 226, 255, 0.2);
+    }
+    body.theme-hifi .vu-label {
+      color: #6ce5ff;
+      text-shadow: 0 0 6px rgba(108, 229, 255, 0.6);
+    }
+    body.theme-studio .vu-face {
+      background: #090b0f;
+      box-shadow: inset 0 0 12px rgba(245, 185, 66, 0.12);
+    }
+    body.theme-studio .vu-label {
+      color: #f5b942;
+    }
+    body.theme-jukebox .vu-face {
+      background: radial-gradient(ellipse at 50% 100%, #2a0d2e 0%, #11051a 68%, #07020c 100%);
+      box-shadow: inset 0 0 16px rgba(255, 42, 109, 0.35);
+    }
+    body.theme-jukebox .vu-label {
+      color: #ffe588;
+      text-shadow: 0 0 8px rgba(255, 174, 0, 0.8);
+    }
+
+    /* Solari Split-Flap Departure Board styling */
+    body.theme-station .station-bar {
+      background: rgba(11, 17, 27, 0.88);
+      border-color: rgba(217, 182, 114, 0.45);
+    }
+    body.theme-station .station-select-front {
+      background: #0a101a;
+      color: #ffe7a8;
+      border-color: rgba(217, 182, 114, 0.55);
+    }
+    body.theme-station .dial-panel {
+      background: linear-gradient(180deg, rgba(10, 16, 26, 0.92) 0%, rgba(7, 11, 19, 0.95) 100%);
+      border-color: rgba(145, 172, 199, 0.5);
+      box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.85), inset 0 0 32px rgba(255, 200, 95, 0.08);
+    }
+    body.theme-station .clock {
+      color: #ffe194;
+      text-shadow: 0 0 14px rgba(255, 205, 95, 0.55);
+    }
+    body.theme-station .tuner-scale {
+      background: linear-gradient(180deg, #0b111c 0%, #152133 50%, #090e17 100%);
+      border-color: rgba(217, 182, 114, 0.45);
+    }
+    body.theme-station .np-card {
+      position: relative;
+      background: linear-gradient(180deg, #121a28 0%, #0e1521 49%, #090e17 50%, #0d1420 100%);
+      border-color: rgba(132, 158, 186, 0.35);
+    }
+    body.theme-station .np-card.active-radio {
+      border-color: #f0c25e;
+      background: linear-gradient(180deg, rgba(58, 44, 18, 0.72) 0%, rgba(34, 26, 12, 0.84) 49%, rgba(22, 17, 8, 0.88) 50%, rgba(30, 23, 10, 0.84) 100%);
+      box-shadow: 0 0 16px rgba(255, 196, 78, 0.2);
+    }
+    body.theme-station .np-card.active-spotify {
+      border-color: #46d97c;
+      background: linear-gradient(180deg, rgba(16, 48, 30, 0.74) 0%, rgba(11, 32, 20, 0.86) 49%, rgba(8, 22, 14, 0.9) 50%, rgba(11, 30, 19, 0.86) 100%);
+    }
+
+    body.theme-station .knob {
+      background: radial-gradient(circle at 32% 28%, #e3c27d 0%, #997637 56%, #4a3615 100%);
+      border-color: #f7dfa3;
+    }
+    body.theme-station .knob-cap {
+      background: radial-gradient(circle at 35% 30%, #44536b, #1d2636);
+      border-color: #e8c987;
+    }
+    body.theme-station .btn {
+      background: linear-gradient(180deg, #f5e9cf 0%, #d4be8e 56%, #a68d58 100%);
+      border-color: #f7e4b5;
+      color: #1c150c;
+      box-shadow: 0 4px 0 #3f3119, 0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+    body.theme-station .btn.btn-power {
+      background: linear-gradient(180deg, #4ade78 0%, #1d9e46 55%, #126b2e 100%);
+      color: #f6fff8;
+      border-color: #9bf5b7;
+      box-shadow: 0 4px 0 #0c451e, 0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+    body.theme-station .btn.btn-power.is-on {
+      background: linear-gradient(180deg, #ff786b 0%, #cf382b 55%, #942117 100%);
+      color: #fff6ea;
+      border-color: #f5a69d;
+      box-shadow: 0 4px 0 #57120c, 0 0 16px rgba(207, 56, 43, 0.45);
+    }
+    body.theme-station .mini-btn {
+      background: rgba(18, 28, 44, 0.85);
+      border-color: rgba(217, 182, 114, 0.5);
+      color: #f5e6c4;
+    }
+    body.theme-station .drawer,
+    body.theme-station .box {
+      background: rgba(11, 17, 28, 0.9);
+      border-color: rgba(145, 172, 199, 0.4);
+    }
+    body.theme-station.mini-mode .station-clock-banner {
+      display: none !important;
+    }
+
+    /* =========================================================================
        COMPACT MINI-SPELER MODUS
        ========================================================================= */
     body.mini-mode .grille,
@@ -1248,16 +1550,19 @@
     .vu-housing {
       width: 220px;
       max-width: 46%;
-      height: 84px;
       border-radius: 9px;
       background: linear-gradient(180deg, #2a1d11 0%, #1a110a 100%);
       border: 2px solid var(--brass);
-      padding: 5px;
+      padding: 5px 5px 4px;
       box-shadow: 0 5px 15px rgba(0,0,0,0.6), inset 0 2px 6px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
     }
     .vu-face {
       width: 100%;
-      height: 100%;
+      height: 70px;
       border-radius: 5px;
       background: radial-gradient(ellipse at 50% 105%, #ffe6a8 0%, #d4a652 58%, #8f6526 100%);
       position: relative;
@@ -1266,14 +1571,13 @@
     }
     .vu-face canvas { width: 100%; height: 100%; display: block; }
     .vu-label {
-      position: absolute;
-      bottom: 4px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.58rem;
+      position: static;
+      transform: none;
+      font-size: 0.56rem;
       font-weight: 800;
-      color: #2f1d0d;
-      letter-spacing: 0.1em;
+      color: var(--brass-bright);
+      letter-spacing: 0.12em;
+      line-height: 1.15;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -1810,7 +2114,8 @@
       body.theme-jukebox .grille { border-radius: 50% 50% 16px 16px / 70px 70px 16px 16px; padding: 34px 18px 14px; height: auto; align-items: center; }
       body.theme-jukebox .station-bar, body.theme-jukebox .quick-strip { border-radius: 22px; }
       .grille { height: auto; flex-direction: column; padding: 12px; }
-      .vu-housing { width: 100%; max-width: 100%; height: 74px; }
+      .vu-housing { width: 100%; max-width: 100%; }
+      .vu-face { height: 66px; }
       .now-playing-grid { grid-template-columns: 1fr; }
       .deck { grid-template-columns: 1fr; justify-items: center; }
       .knob-group { flex-direction: row; width: auto; gap: 10px; }
@@ -1819,20 +2124,27 @@
 </head>
 <body>
 
-  <!-- Theme Switcher, Mini-Player & Fullscreen Toggles -->
+  <!-- Theme Dropdown, Mini-Player & Fullscreen Toggles -->
   <nav class="top-toolbar" aria-label="Thema en weergave">
     <div class="theme-switcher" id="themeSwitcher">
-      <button type="button" class="theme-chip active" data-theme="walnut">🪵 Walnoot</button>
-      <button type="button" class="theme-chip" data-theme="jukebox">🎷 Jukebox</button>
-      <button type="button" class="theme-chip" data-theme="hifi">🎛️ Zilver Hi-Fi</button>
-      <button type="button" class="theme-chip" data-theme="studio">🖤 Studio</button>
-      <button type="button" class="theme-chip" data-theme="winamp">⚡ Winamp</button>
+      <label class="theme-select-label" for="selTheme">🎨 Stijl:</label>
+      <select class="theme-select" id="selTheme" aria-label="Kies stijl">
+        <option value="walnut">🪵 Walnoot (1968)</option>
+        <option value="jukebox">🎷 Jukebox (1955)</option>
+        <option value="hifi">🎛️ Zilver Hi-Fi (1979)</option>
+        <option value="studio">🖤 Studio</option>
+        <option value="winamp">⚡ Winamp (1999)</option>
+        <option value="station">🚂 Treinstation</option>
+      </select>
     </div>
     <div class="view-controls">
       <button type="button" class="theme-chip" id="btnMiniMode" title="Klap de radio in tot een compacte mini-speler">📐 Mini-speler</button>
       <button type="button" class="theme-chip" id="btnFullscreen" title="Schakel volledig scherm in of uit (sneltoets: F)">⛶ Volledig scherm</button>
     </div>
   </nav>
+
+  <!-- Live Churning Volumetric Steam Canvas (visible only in Station theme) -->
+  <canvas class="station-steam-canvas" id="stationSteamCanvas" aria-hidden="true"></canvas>
 
   <main class="cabinet" id="cabinet" aria-label="Martin's Radio Mixer">
     <!-- Classic 1999 Winamp 2.x Title Bar (visible only in Winamp theme) -->
@@ -1852,6 +2164,69 @@
     <div class="jukebox-bulbs" id="jukeboxBulbs" aria-hidden="true"></div>
 
     <div class="cabinet-inner">
+
+      <!-- Live Victorian Illuminated Station Clock (visible only in Station theme) -->
+      <div class="station-clock-banner" aria-hidden="true">
+        <div class="st-arch-wing">
+          <span class="st-iron-line"></span>
+          <span class="st-wing-label">SPOOR 2 · CENTRAAL</span>
+          <span class="st-iron-line"></span>
+        </div>
+        <svg class="station-clock-svg" id="stationClockSvg" viewBox="0 0 140 140" role="img" aria-label="Stationsklok">
+          <defs>
+            <radialGradient id="stDialGlow" cx="50%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="#fffdf4" />
+              <stop offset="68%" stop-color="#f7e7be" />
+              <stop offset="100%" stop-color="#cfa963" />
+            </radialGradient>
+            <linearGradient id="stBrassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0b8" />
+              <stop offset="38%" stop-color="#c99f4f" />
+              <stop offset="72%" stop-color="#6e5020" />
+              <stop offset="100%" stop-color="#f0d284" />
+            </linearGradient>
+          </defs>
+          <!-- Outer wrought-iron & burnished brass bezel -->
+          <circle cx="70" cy="70" r="66" fill="#232d3d" stroke="url(#stBrassRim)" stroke-width="5" />
+          <circle cx="70" cy="70" r="59" fill="url(#stDialGlow)" stroke="#5e431a" stroke-width="2" />
+          <circle cx="70" cy="70" r="53" fill="none" stroke="rgba(60,40,15,0.35)" stroke-width="1" />
+          <!-- Roman Numerals -->
+          <g font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="10.5" fill="#23190e" text-anchor="middle" dominant-baseline="central">
+            <text x="70" y="23">XII</text>
+            <text x="93" y="29">I</text>
+            <text x="110" y="47">II</text>
+            <text x="117" y="70">III</text>
+            <text x="110" y="93">IV</text>
+            <text x="93" y="110">V</text>
+            <text x="70" y="117">VI</text>
+            <text x="47" y="110">VII</text>
+            <text x="30" y="93">VIII</text>
+            <text x="23" y="70">IX</text>
+            <text x="30" y="47">X</text>
+            <text x="47" y="29">XI</text>
+          </g>
+          <!-- Subtle inner ornamental railway ring -->
+          <circle cx="70" cy="70" r="35" fill="none" stroke="rgba(75,52,20,0.22)" stroke-width="0.9" />
+          <!-- Live Clock Hands (rotated dynamically in updateClockAndMeters) -->
+          <g id="stHourHand" transform="rotate(0 70 70)">
+            <line x1="70" y1="76" x2="70" y2="41" stroke="#18120c" stroke-width="4.2" stroke-linecap="round" />
+            <circle cx="70" cy="48" r="3.4" fill="#18120c" />
+          </g>
+          <g id="stMinHand" transform="rotate(0 70 70)">
+            <line x1="70" y1="78" x2="70" y2="27" stroke="#18120c" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+          <g id="stSecHand" transform="rotate(0 70 70)">
+            <line x1="70" y1="84" x2="70" y2="25" stroke="#c92a22" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="70" cy="31" r="2.7" fill="#c92a22" />
+          </g>
+          <circle cx="70" cy="70" r="4.2" fill="url(#stBrassRim)" stroke="#1b140c" stroke-width="1.2" />
+        </svg>
+        <div class="st-arch-wing">
+          <span class="st-iron-line"></span>
+          <span class="st-wing-label">VERTREK · STOOMEXPRES</span>
+          <span class="st-iron-line"></span>
+        </div>
+      </div>
 
       <!-- Speaker Grille + Brand Plaque + Analog VU Meter -->
       <section class="grille">
@@ -1909,8 +2284,8 @@
           <div class="vu-face">
             <div class="wa-clutter" aria-hidden="true"><span>O</span><span>A</span><span>I</span><span>D</span><span>V</span></div>
             <canvas id="vuCanvas" width="220" height="80"></canvas>
-            <span class="vu-label" id="vuLabel">VU · RADIO 2</span>
           </div>
+          <span class="vu-label" id="vuLabel">VU · RADIO 2</span>
         </div>
       </section>
 
@@ -2287,7 +2662,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 5.0 — ⚡ Winamp 2.x Classic Edition · 🎵 Spotify Buffer-brug · ⏪ 6s Vooruitluisteren</span>
+        <span>Firmware 5.1 — 🚂 Treinstation + Live Klok &amp; Stoom · ⚡ Winamp 2.x · ⏪ 6s Vooruitluisteren</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -2529,7 +2904,7 @@
       const merged = { ...DEFAULT_SETTINGS, ...saved };
 
       if (!STATIONS.some((st) => st.id === merged.stationId)) merged.stationId = "npo-radio2";
-      if (!["walnut", "jukebox", "hifi", "studio", "winamp"].includes(merged.theme)) merged.theme = "walnut";
+      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station"].includes(merged.theme)) merged.theme = "walnut";
       if (!["smart", "jingle", "timer"].includes(merged.detectMode)) merged.detectMode = "smart";
       if (!merged.jinglesByStation || typeof merged.jinglesByStation !== "object") merged.jinglesByStation = {};
 
@@ -2644,6 +3019,11 @@
       silentFrameRun: 0,
       silenceGapTimes: [],
       vuLevel: 0,
+      vuLevelL: 0,
+      vuLevelR: 0,
+      vuPeakL: 0,
+      vuPeakR: 0,
+      scopeSamples: new Float32Array(64),
       winampBars: new Float32Array(16),
       winampPeaks: new Float32Array(16),
 
@@ -2822,17 +3202,17 @@
     }
 
     function applyTheme(theme) {
-      if (!["walnut", "jukebox", "hifi", "studio", "winamp"].includes(theme)) theme = "walnut";
+      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station"].includes(theme)) theme = "walnut";
       state.settings.theme = theme;
       saveSettings();
 
-      document.body.classList.remove("theme-walnut", "theme-jukebox", "theme-hifi", "theme-studio", "theme-winamp");
+      document.body.classList.remove("theme-walnut", "theme-jukebox", "theme-hifi", "theme-studio", "theme-winamp", "theme-station");
       document.body.classList.add("theme-" + theme);
 
-      document.querySelectorAll("#themeSwitcher .theme-chip").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.theme === theme);
-      });
+      if ($("selTheme")) $("selTheme").value = theme;
       if (theme === "jukebox") scheduleJukeboxBulbsReflow();
+      if (theme === "station") startStationSteamLoop();
+      else stopStationSteamLoop();
       drawVuMeter();
     }
 
@@ -3182,6 +3562,11 @@
     function sampleAudioFrame() {
       if (!state.poweredOn || state.usingPlainAudio || !state.webAudioOk || !state.analyserNode || !state.jingleBands) {
         state.vuLevel *= 0.85;
+        state.vuLevelL *= 0.85;
+        state.vuLevelR *= 0.85;
+        state.vuPeakL = Math.max(0, state.vuPeakL - 0.02);
+        state.vuPeakR = Math.max(0, state.vuPeakR - 0.02);
+        state.scopeSamples.fill(0);
         for (let b = 0; b < 16; b++) {
           state.winampBars[b] *= 0.82;
           state.winampPeaks[b] = Math.max(0, state.winampPeaks[b] - 0.025);
@@ -3198,23 +3583,41 @@
       }
       const rms = Math.sqrt(sumSq / timeDomainBuf.length);
 
-      // 2. Delayed RMS + 16-band spectrum (after delay) for analog VU needle & Winamp LED spectrum analyzer
+      // 2. Delayed RMS + waveform + 16-band spectrum (after delay) for all 6 unique theme VU meters!
       const vuSrc = state.vuAnalyserNode || state.analyserNode;
       vuSrc.getByteTimeDomainData(vuTimeDomainBuf);
-      let vuSumSq = 0;
+      let vuSumSq = 0, vuSumEven = 0, vuSumOdd = 0;
       for (let i = 0; i < vuTimeDomainBuf.length; i++) {
         const v = (vuTimeDomainBuf[i] - 128) / 128;
         vuSumSq += v * v;
+        if ((i & 1) === 0) vuSumEven += v * v; else vuSumOdd += v * v;
       }
       const vuRms = Math.sqrt(vuSumSq / vuTimeDomainBuf.length);
-      state.vuLevel = state.vuLevel * 0.62 + Math.min(1, vuRms * 3.1) * 0.38;
+      const showRadioMeters = state.activeSource === "radio";
+      const targetVu = showRadioMeters ? Math.min(1, vuRms * 3.1) : 0;
+      state.vuLevel = state.vuLevel * 0.62 + targetVu * 0.38;
 
-      if (state.settings.theme === "winamp") {
+      // Subtle dual-channel level + peak-hold for 1979 Hi-Fi VFD & Studio PPM
+      const tL = showRadioMeters ? Math.min(1, Math.sqrt(vuSumEven / (vuTimeDomainBuf.length / 2)) * 3.15) : 0;
+      const tR = showRadioMeters ? Math.min(1, Math.sqrt(vuSumOdd / (vuTimeDomainBuf.length / 2)) * 3.05 + Math.sin(performance.now() * 0.011) * 0.04 * targetVu) : 0;
+      state.vuLevelL = state.vuLevelL * 0.52 + Math.max(0, Math.min(1, tL)) * 0.48;
+      state.vuLevelR = state.vuLevelR * 0.52 + Math.max(0, Math.min(1, tR)) * 0.48;
+      state.vuPeakL = state.vuLevelL >= state.vuPeakL ? state.vuLevelL : Math.max(state.vuLevelL, state.vuPeakL - 0.016);
+      state.vuPeakR = state.vuLevelR >= state.vuPeakR ? state.vuLevelR : Math.max(state.vuLevelR, state.vuPeakR - 0.016);
+
+      // 64-point live oscilloscope slice for Studio theme
+      if (state.settings.theme === "studio") {
+        const stride = Math.floor(vuTimeDomainBuf.length / 64);
+        for (let i = 0; i < 64; i++) {
+          state.scopeSamples[i] = showRadioMeters ? ((vuTimeDomainBuf[i * stride] - 128) / 128) : 0;
+        }
+      }
+
+      if (state.settings.theme === "winamp" || state.settings.theme === "jukebox") {
         vuSrc.getFloatFrequencyData(vuFreqFloatBuf);
-        const showRadioSpec = state.activeSource === "radio";
         for (let b = 0; b < 16; b++) {
           let target = 0;
-          if (showRadioSpec) {
+          if (showRadioMeters) {
             const [i0, i1] = state.jingleBands[b];
             let acc = 0;
             for (let k = i0; k < i1; k++) acc += isFinite(vuFreqFloatBuf[k]) ? Math.max(-96, vuFreqFloatBuf[k]) : -96;
@@ -4898,7 +5301,160 @@
     function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
     /* =========================================================================
-       ANALOG VU METER & UI RENDERING
+       CHURNING VOLUMETRIC STEAM PARTICLE ENGINE (THEME 6: 🚂 STATION ONLY)
+       ========================================================================= */
+    const steamCanvas = $("stationSteamCanvas");
+    const steamCtx = steamCanvas ? steamCanvas.getContext("2d") : null;
+    let steamRafId = null;
+    let steamParticles = [];
+    let steamLastTs = 0;
+
+    function resizeSteamCanvas() {
+      if (!steamCanvas) return;
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      const w = Math.max(320, Math.floor(window.innerWidth * dpr * 0.65));
+      const h = Math.max(240, Math.floor(window.innerHeight * dpr * 0.65));
+      if (steamCanvas.width !== w || steamCanvas.height !== h) {
+        steamCanvas.width = w;
+        steamCanvas.height = h;
+      }
+    }
+
+    function spawnSteamPuff(prewarmAge = 0) {
+      if (!steamCanvas) return null;
+      const w = steamCanvas.width, h = steamCanvas.height;
+      // 2 chimney-only locomotive steam nozzles (Left & Right GWR Castle Class copper-capped chimneys!)
+      const r = Math.random();
+      let sx, sy, vx, vy, r0, rGrow, maxAge, warm;
+      if (r < 0.50) {
+        // Left GWR Castle Class copper-capped chimney — energetic billowing upward plume!
+        sx = w * (0.240 + (Math.random() - 0.5) * 0.016);
+        sy = h * (0.415 + (Math.random() - 0.5) * 0.014);
+        vx = (Math.random() * 14 + 4) * (w / 1000);
+        vy = -(Math.random() * 30 + 34) * (h / 600);
+        r0 = (16 + Math.random() * 14) * (w / 1000);
+        rGrow = (38 + Math.random() * 24) * (w / 1000);
+        maxAge = 5.0 + Math.random() * 3.4;
+        warm = 0.65;
+      } else {
+        // Right GWR express copper-capped chimney — lush curling plume into vaulted glass arches!
+        sx = w * (0.840 + (Math.random() - 0.5) * 0.018);
+        sy = h * (0.470 + (Math.random() - 0.5) * 0.014);
+        vx = -(Math.random() * 14 + 4) * (w / 1000);
+        vy = -(Math.random() * 32 + 34) * (h / 600);
+        r0 = (17 + Math.random() * 14) * (w / 1000);
+        rGrow = (40 + Math.random() * 24) * (w / 1000);
+        maxAge = 5.2 + Math.random() * 3.6;
+        warm = 0.6;
+      }
+      const p = {
+        x: sx, y: sy, vx, vy,
+        r0, rGrow,
+        age: prewarmAge * maxAge,
+        maxAge,
+        phase: Math.random() * Math.PI * 2,
+        swirlFreq: 1.1 + Math.random() * 1.4,
+        swirlAmp: (10 + Math.random() * 16) * (w / 1000),
+        rot: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 0.55,
+        peakAlpha: 0.16 + Math.random() * 0.14,
+        warm
+      };
+      if (prewarmAge > 0) {
+        p.x += p.vx * p.age * 0.7;
+        p.y += p.vy * p.age * 0.75;
+      }
+      return p;
+    }
+
+    function tickStationSteam(ts) {
+      if (state.settings.theme !== "station" || !steamCtx || !steamCanvas) {
+        steamRafId = null;
+        return;
+      }
+      const dt = steamLastTs ? Math.min(0.06, (ts - steamLastTs) / 1000) : 0.033;
+      steamLastTs = ts;
+      resizeSteamCanvas();
+      const w = steamCanvas.width, h = steamCanvas.height;
+      steamCtx.clearRect(0, 0, w, h);
+
+      // Maintain ~68 active swirling volumetric puffs
+      while (steamParticles.length < 68) {
+        const p = spawnSteamPuff(0);
+        if (p) steamParticles.push(p); else break;
+      }
+
+      for (let i = steamParticles.length - 1; i >= 0; i--) {
+        const p = steamParticles[i];
+        p.age += dt;
+        if (p.age >= p.maxAge) {
+          steamParticles.splice(i, 1);
+          continue;
+        }
+        const life = p.age / p.maxAge;
+        // Turbulent curling & churning upward drift
+        const curl = Math.sin(p.age * p.swirlFreq + p.phase) * p.swirlAmp;
+        p.x += (p.vx * (1 - life * 0.35) + curl) * dt;
+        p.y += (p.vy * (1 - life * 0.45)) * dt;
+        p.rot += p.rotSpd * dt;
+
+        const rad = p.r0 + p.rGrow * Math.pow(life, 0.78);
+        const fadeIn = Math.min(1, life / 0.18);
+        const fadeOut = Math.pow(Math.max(0, 1 - life), 1.35);
+        const alpha = p.peakAlpha * fadeIn * fadeOut;
+        if (alpha <= 0.004) continue;
+
+        // Render two slightly offset rotating soft lobes so each puff looks genuinely billowy & churning!
+        const ox = Math.cos(p.rot) * rad * 0.24;
+        const oy = Math.sin(p.rot) * rad * 0.18;
+        const g1 = steamCtx.createRadialGradient(p.x - ox, p.y - oy, rad * 0.06, p.x, p.y, rad);
+        const rCol = Math.round(238 + p.warm * 17);
+        const gCol = Math.round(236 + p.warm * 10);
+        const bCol = Math.round(238 - p.warm * 18);
+        g1.addColorStop(0, `rgba(${rCol},${gCol},${bCol},${(alpha * 1.15).toFixed(3)})`);
+        g1.addColorStop(0.45, `rgba(224,232,244,${(alpha * 0.58).toFixed(3)})`);
+        g1.addColorStop(1, "rgba(210,224,240,0)");
+        steamCtx.fillStyle = g1;
+        steamCtx.beginPath();
+        steamCtx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        steamCtx.fill();
+
+        const r2 = rad * 0.72;
+        const g2 = steamCtx.createRadialGradient(p.x + ox * 1.2, p.y + oy * 1.2, r2 * 0.05, p.x + ox, p.y + oy, r2);
+        g2.addColorStop(0, `rgba(255,250,238,${(alpha * 0.85).toFixed(3)})`);
+        g2.addColorStop(0.55, `rgba(215,226,240,${(alpha * 0.35).toFixed(3)})`);
+        g2.addColorStop(1, "rgba(210,224,240,0)");
+        steamCtx.fillStyle = g2;
+        steamCtx.beginPath();
+        steamCtx.arc(p.x + ox, p.y + oy, r2, 0, Math.PI * 2);
+        steamCtx.fill();
+      }
+
+      steamRafId = requestAnimationFrame(tickStationSteam);
+    }
+
+    function startStationSteamLoop() {
+      if (!steamCanvas || !steamCtx) return;
+      resizeSteamCanvas();
+      if (!steamParticles.length) {
+        for (let i = 0; i < 64; i++) {
+          const p = spawnSteamPuff(Math.random());
+          if (p) steamParticles.push(p);
+        }
+      }
+      if (!steamRafId) {
+        steamLastTs = 0;
+        steamRafId = requestAnimationFrame(tickStationSteam);
+      }
+    }
+
+    function stopStationSteamLoop() {
+      if (steamRafId) { cancelAnimationFrame(steamRafId); steamRafId = null; }
+      if (steamCtx && steamCanvas) steamCtx.clearRect(0, 0, steamCanvas.width, steamCanvas.height);
+    }
+
+    /* =========================================================================
+       6 UNIQUE THEME-MATCHED LIVE VU METERS & UI RENDERING
        ========================================================================= */
     const vuCanvas = $("vuCanvas");
     const vuCtx = vuCanvas.getContext("2d");
@@ -4906,21 +5462,19 @@
     function drawVuMeter() {
       const w = vuCanvas.width, h = vuCanvas.height;
       vuCtx.clearRect(0, 0, w, h);
+      vuCtx.textAlign = "left";
+      const theme = state.settings.theme || "walnut";
+      const lvl = state.poweredOn ? Math.max(0, Math.min(1, state.vuLevel)) : 0;
 
-      // Classic 1999 Winamp 16-band Green -> Yellow -> Red LED Spectrum Analyzer with white peak-hold caps!
-      if (document.body.classList.contains("theme-winamp")) {
+      // 1) ⚡ WINAMP (1999): 16-Band Green -> Yellow -> Red LED Spectrum Analyzer + white peak caps
+      if (theme === "winamp") {
         vuCtx.fillStyle = "#000000";
         vuCtx.fillRect(0, 0, w, h);
-
-        // Subtle Winamp oscilloscope grid dots
         vuCtx.fillStyle = "#0d1f12";
         for (let gy = 6; gy < h; gy += 8) {
           for (let gx = 4; gx < w; gx += 10) vuCtx.fillRect(gx, gy, 1, 1);
         }
-
-        const bands = 16;
-        const padX = 4, padY = 4;
-        const gap = 2;
+        const bands = 16, padX = 4, padY = 4, gap = 2;
         const barW = Math.floor((w - padX * 2 - gap * (bands - 1)) / bands);
         const totalW = bands * barW + (bands - 1) * gap;
         const startX = Math.floor((w - totalW) / 2);
@@ -4933,7 +5487,6 @@
           const val = state.poweredOn ? state.winampBars[b] : 0;
           const peak = state.poweredOn ? state.winampPeaks[b] : 0;
           const litSegs = Math.round(val * totalSegs);
-
           for (let s = 0; s < litSegs; s++) {
             const frac = s / Math.max(1, totalSegs - 1);
             if (frac < 0.45) vuCtx.fillStyle = "#1be032";
@@ -4941,20 +5494,209 @@
             else if (frac < 0.80) vuCtx.fillStyle = "#f2c616";
             else if (frac < 0.90) vuCtx.fillStyle = "#f56a14";
             else vuCtx.fillStyle = "#ff2020";
-            const y = h - padY - (s + 1) * segStep + segGap;
-            vuCtx.fillRect(x, y, barW, segH);
+            vuCtx.fillRect(x, h - padY - (s + 1) * segStep + segGap, barW, segH);
           }
-
           if (peak > 0.03) {
             const pSeg = Math.min(totalSegs - 1, Math.round(peak * (totalSegs - 1)));
-            const py = h - padY - (pSeg + 1) * segStep + segGap;
             vuCtx.fillStyle = "#d8e4f5";
-            vuCtx.fillRect(x, py, barW, segH);
+            vuCtx.fillRect(x, h - padY - (pSeg + 1) * segStep + segGap, barW, segH);
           }
         }
         return;
       }
 
+      // 2) 🎷 JUKEBOX (1955 Wurlitzer): Glowing Neon Art Deco Rainbow Fan Arcs!
+      if (theme === "jukebox") {
+        const cx = w / 2, cy = h - 4;
+        const wedges = 12;
+        const span = Math.PI * 0.88;
+        const a0 = -Math.PI / 2 - span / 2;
+        const colors = ["#ff2a6d","#ff477e","#ff7733","#ffae00","#ffe45e","#a6ff4d","#00f59b","#00e6d2","#00c8ff","#4d8bff","#b266ff","#ff38b8"];
+        for (let i = 0; i < wedges; i++) {
+          const wa0 = a0 + (i / wedges) * span + 0.025;
+          const wa1 = a0 + ((i + 1) / wedges) * span - 0.025;
+          const bandVal = state.poweredOn ? Math.max(lvl * 0.65, state.winampBars[Math.min(15, Math.floor(i * 1.25))] || 0) : 0;
+          const outerR = 24 + bandVal * (h - 32);
+          // Dim background Art Deco tube outline
+          vuCtx.beginPath();
+          vuCtx.arc(cx, cy, h - 10, wa0, wa1);
+          vuCtx.arc(cx, cy, 18, wa1, wa0, true);
+          vuCtx.closePath();
+          vuCtx.fillStyle = "rgba(255, 220, 180, 0.06)";
+          vuCtx.fill();
+          // Glowing active neon light wedge
+          if (bandVal > 0.03) {
+            vuCtx.save();
+            vuCtx.shadowColor = colors[i];
+            vuCtx.shadowBlur = 10;
+            vuCtx.beginPath();
+            vuCtx.arc(cx, cy, outerR, wa0, wa1);
+            vuCtx.arc(cx, cy, 18, wa1, wa0, true);
+            vuCtx.closePath();
+            vuCtx.fillStyle = colors[i];
+            vuCtx.fill();
+            vuCtx.restore();
+          }
+        }
+        // Chrome Art Deco center jewel hub
+        const hub = vuCtx.createRadialGradient(cx - 3, cy - 5, 2, cx, cy, 17);
+        hub.addColorStop(0, "#ffffff");
+        hub.addColorStop(0.45, "#ffe088");
+        hub.addColorStop(1, "#7a4a12");
+        vuCtx.fillStyle = hub;
+        vuCtx.beginPath(); vuCtx.arc(cx, cy, 16, Math.PI, 0); vuCtx.fill();
+        return;
+      }
+
+      // 3) 🎛️ ZILVER HI-FI (1979 Pioneer/Marantz): Twin-Row Blue-Cyan VFD Fluorescent Bar Meter!
+      if (theme === "hifi") {
+        vuCtx.fillStyle = "#04101a";
+        vuCtx.fillRect(0, 0, w, h);
+        const segs = 22, leftPad = 20, rightPad = 8, gap = 2;
+        const segW = Math.floor((w - leftPad - rightPad - gap * (segs - 1)) / segs);
+        const lVal = state.poweredOn ? state.vuLevelL : 0;
+        const rVal = state.poweredOn ? state.vuLevelR : 0;
+        const pL = state.poweredOn ? state.vuPeakL : 0;
+        const pR = state.poweredOn ? state.vuPeakR : 0;
+
+        const drawVfdRow = (label, y, val, peak) => {
+          vuCtx.font = "bold 9px 'JetBrains Mono', monospace";
+          vuCtx.fillStyle = "#6ce5ff";
+          vuCtx.fillText(label, 6, y + 11);
+          const lit = Math.round(val * segs);
+          const pIdx = Math.min(segs - 1, Math.round(peak * (segs - 1)));
+          for (let i = 0; i < segs; i++) {
+            const x = leftPad + i * (segW + gap);
+            const isRed = i >= 16;
+            const isLit = i < lit;
+            const isPeak = peak > 0.04 && i === pIdx;
+            if (isLit || isPeak) {
+              vuCtx.save();
+              vuCtx.shadowColor = isRed ? "#ff4232" : "#38e2ff";
+              vuCtx.shadowBlur = isPeak ? 8 : 5;
+              vuCtx.fillStyle = isRed ? "#ff5242" : (i >= 13 ? "#9ef5ff" : "#38e2ff");
+              vuCtx.fillRect(x, y, segW, 13);
+              vuCtx.restore();
+            } else {
+              vuCtx.fillStyle = isRed ? "rgba(255,66,50,0.14)" : "rgba(56,226,255,0.12)";
+              vuCtx.fillRect(x, y, segW, 13);
+            }
+          }
+        };
+        drawVfdRow("L", 12, lVal, pL);
+        drawVfdRow("R", 46, rVal, pR);
+
+        // Classic VFD dB scale markings between L and R rows
+        vuCtx.font = "bold 7.5px 'JetBrains Mono', monospace";
+        vuCtx.fillStyle = "rgba(158, 224, 255, 0.72)";
+        const marks = [["-20", 0], ["-10", 5], ["-5", 10], ["0", 15], ["+3", 19]];
+        for (const [txt, idx] of marks) {
+          vuCtx.fillStyle = idx >= 16 ? "#ff6b5c" : "rgba(158, 224, 255, 0.75)";
+          vuCtx.fillText(txt, leftPad + idx * (segW + gap), 38);
+        }
+        return;
+      }
+
+      // 4) 🖤 STUDIO (Modern Mastering Console): Live Golden Waveform Oscilloscope + Precision dBFS Bar!
+      if (theme === "studio") {
+        vuCtx.fillStyle = "#090b0f";
+        vuCtx.fillRect(0, 0, w, h);
+        // Subtle studio reticle grid
+        vuCtx.strokeStyle = "rgba(255,255,255,0.06)";
+        vuCtx.lineWidth = 1;
+        vuCtx.beginPath();
+        vuCtx.moveTo(0, 29); vuCtx.lineTo(w, 29);
+        for (let gx = 28; gx < w; gx += 28) { vuCtx.moveTo(gx, 4); vuCtx.lineTo(gx, 54); }
+        vuCtx.stroke();
+
+        // Live waveform oscilloscope trace
+        vuCtx.save();
+        vuCtx.strokeStyle = "#f5b942";
+        vuCtx.shadowColor = "rgba(245, 185, 66, 0.65)";
+        vuCtx.shadowBlur = 7;
+        vuCtx.lineWidth = 1.8;
+        vuCtx.beginPath();
+        const pts = state.scopeSamples.length;
+        for (let i = 0; i < pts; i++) {
+          const x = 6 + (i / (pts - 1)) * (w - 12);
+          const y = 29 - state.scopeSamples[i] * 24;
+          if (i === 0) vuCtx.moveTo(x, y); else vuCtx.lineTo(x, y);
+        }
+        vuCtx.stroke();
+        vuCtx.restore();
+
+        // Precision dBFS mastering bar underneath
+        const bx = 8, by = 58, bw = w - 16, bh = 8;
+        vuCtx.fillStyle = "#161922";
+        vuCtx.fillRect(bx, by, bw, bh);
+        const grad = vuCtx.createLinearGradient(bx, 0, bx + bw, 0);
+        grad.addColorStop(0, "#2ee68a");
+        grad.addColorStop(0.7, "#f5b942");
+        grad.addColorStop(1, "#ff4d4d");
+        vuCtx.fillStyle = grad;
+        vuCtx.fillRect(bx, by, bw * lvl, bh);
+        const pk = state.poweredOn ? Math.max(state.vuPeakL, state.vuPeakR) : 0;
+        if (pk > 0.03) {
+          vuCtx.fillStyle = "#ffffff";
+          vuCtx.fillRect(bx + Math.min(bw - 2, Math.round(bw * pk)), by - 1, 2, bh + 2);
+        }
+        return;
+      }
+
+      // 5) 🚂 STATION (Victoriaanse Stoomexpres): Antique Locomotive Brass Steam Pressure Manometer (0-12 BAR)!
+      if (theme === "station") {
+        const cx = w / 2, cy = h / 2 + 2, r = Math.min(w, h) / 2 - 4;
+        // Circular antique cream-enamel pressure gauge dial
+        const dialG = vuCtx.createRadialGradient(cx, cy - 4, 2, cx, cy, r);
+        dialG.addColorStop(0, "#fffdf2");
+        dialG.addColorStop(0.72, "#f0ddb0");
+        dialG.addColorStop(1, "#b89352");
+        vuCtx.fillStyle = dialG;
+        vuCtx.beginPath(); vuCtx.arc(cx, cy, r, 0, Math.PI * 2); vuCtx.fill();
+        vuCtx.lineWidth = 2.6;
+        vuCtx.strokeStyle = "#d9b672";
+        vuCtx.stroke();
+
+        const startA = Math.PI * 0.78, endA = Math.PI * 2.22, redA = startA + (endA - startA) * 0.75;
+        vuCtx.lineWidth = 2.4;
+        vuCtx.strokeStyle = "#261c10";
+        vuCtx.beginPath(); vuCtx.arc(cx, cy, r - 6, startA, redA); vuCtx.stroke();
+        vuCtx.strokeStyle = "#c92a22";
+        vuCtx.beginPath(); vuCtx.arc(cx, cy, r - 6, redA, endA); vuCtx.stroke();
+
+        for (let i = 0; i <= 12; i++) {
+          const a = startA + (i / 12) * (endA - startA);
+          const major = i % 2 === 0;
+          vuCtx.lineWidth = major ? 1.5 : 0.8;
+          vuCtx.strokeStyle = i >= 9 ? "#c92a22" : "#261c10";
+          vuCtx.beginPath();
+          vuCtx.moveTo(cx + Math.cos(a) * (r - (major ? 12 : 9)), cy + Math.sin(a) * (r - (major ? 12 : 9)));
+          vuCtx.lineTo(cx + Math.cos(a) * (r - 5), cy + Math.sin(a) * (r - 5));
+          vuCtx.stroke();
+        }
+
+        vuCtx.font = "bold 7.5px Georgia, serif";
+        vuCtx.fillStyle = "#3a2a16";
+        vuCtx.textAlign = "center";
+        vuCtx.fillText("BAR", cx, cy + 16);
+
+        // Ornate blued-steel pressure pointer needle with counterweight
+        const pAng = startA + lvl * (endA - startA);
+        vuCtx.lineWidth = 2;
+        vuCtx.strokeStyle = "#182230";
+        vuCtx.beginPath();
+        vuCtx.moveTo(cx - Math.cos(pAng) * 8, cy - Math.sin(pAng) * 8);
+        vuCtx.lineTo(cx + Math.cos(pAng) * (r - 8), cy + Math.sin(pAng) * (r - 8));
+        vuCtx.stroke();
+
+        // Brass rivet pivot cap
+        vuCtx.fillStyle = "#c99f4f";
+        vuCtx.beginPath(); vuCtx.arc(cx, cy, 4, 0, Math.PI * 2); vuCtx.fill();
+        vuCtx.strokeStyle = "#261c10"; vuCtx.lineWidth = 1; vuCtx.stroke();
+        return;
+      }
+
+      // 6) 🪵 WALNOOT (1968 Vintage Radio): Classic Warm Analog Moving-Coil VU Needle!
       const cx = w / 2, cy = h + 22, r = h - 4;
       const startAng = -Math.PI / 2 - 0.8, endAng = -Math.PI / 2 + 0.8, redAng = -Math.PI / 2 + 0.35;
 
@@ -4976,7 +5718,6 @@
         vuCtx.stroke();
       }
 
-      const lvl = state.poweredOn ? Math.max(0, Math.min(1, state.vuLevel)) : 0;
       const needleAng = startAng + lvl * (endAng - startAng);
       vuCtx.lineWidth = 2.2;
       vuCtx.strokeStyle = "#160d07";
@@ -5153,6 +5894,17 @@
       const now = new Date();
       const nowMs = Date.now();
       $("clock").textContent = now.toTimeString().slice(0, 8);
+
+      // Live rotating hands for the Victorian Station Clock (theme-station)
+      if (state.settings.theme === "station") {
+        const sVal = now.getSeconds() + now.getMilliseconds() / 1000;
+        const mVal = now.getMinutes() + sVal / 60;
+        const hVal = (now.getHours() % 12) + mVal / 60;
+        const hEl = $("stHourHand"), mEl = $("stMinHand"), sEl = $("stSecHand");
+        if (hEl) hEl.setAttribute("transform", `rotate(${(hVal * 30).toFixed(2)} 70 70)`);
+        if (mEl) mEl.setAttribute("transform", `rotate(${(mVal * 6).toFixed(2)} 70 70)`);
+        if (sEl) sEl.setAttribute("transform", `rotate(${(sVal * 6).toFixed(2)} 70 70)`);
+      }
 
       const st = getCurrentStation();
       const etaSec = state.poweredOn && state.activeSource === "spotify" ? getPendingNextMusicEtaSec() : 0;
@@ -5341,10 +6093,8 @@
     }
 
     function wireEvents() {
-      // Theme chips, Mini-player & Fullscreen
-      document.querySelectorAll("#themeSwitcher .theme-chip").forEach((btn) => {
-        btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
-      });
+      // Theme dropdown, Mini-player & Fullscreen
+      $("selTheme").addEventListener("change", (e) => applyTheme(e.target.value));
       $("btnMiniMode").addEventListener("click", () => {
         if (!state.settings.miniMode && state.isFullscreen) toggleFullscreen();
         applyMiniMode(!state.settings.miniMode);
@@ -5671,7 +6421,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v5.0 gereed (standaard: ${getCurrentStation().name} · ⚡ Winamp 2.x Classic + 🎵 Spotify Buffer-brug + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
+      addLog(`Martin's Radio Mixer v5.1 gereed (standaard: ${getCurrentStation().name} · 🚂 Treinstation + ⚡ Winamp 2.x + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
     }
 
     boot();
