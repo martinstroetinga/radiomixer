@@ -32,6 +32,41 @@
       --orange: #ff9c3c;
       --blue: #4ea1ff;
       --heart: #ff4d79;
+
+      /* Semantic Theme Surface Variables (default = Walnut 1968; overridden 100% by every other theme so ZERO brown leaks!) */
+      --toolbar-bg: rgba(25, 16, 10, 0.78);
+      --toolbar-border: rgba(200, 168, 107, 0.42);
+      --toolbar-text: rgba(245, 219, 156, 0.88);
+      --surface-bar: linear-gradient(180deg, #22150d 0%, #180f09 100%);
+      --surface-bar-border: rgba(200, 168, 107, 0.35);
+      --surface-input: #140c08;
+      --surface-input-border: rgba(200, 168, 107, 0.45);
+      --surface-tuner-wrap: #100a07;
+      --surface-tuner-scale: linear-gradient(180deg, #2d1f15 0%, #1f140d 100%);
+      --surface-tuner-end: rgba(16, 10, 7, 0.72);
+      --surface-card: rgba(255, 215, 140, 0.04);
+      --surface-card-border: rgba(200, 168, 107, 0.22);
+      --surface-art: linear-gradient(135deg, #4b2d18, #22140b);
+      --surface-pill: rgba(255, 215, 130, 0.07);
+      --surface-pill-border: rgba(200, 168, 107, 0.25);
+      --surface-strip: rgba(18, 11, 7, 0.55);
+      --surface-strip-border: rgba(200, 168, 107, 0.25);
+      --surface-mini-btn: rgba(200, 168, 107, 0.14);
+      --surface-mini-btn-hover: rgba(200, 168, 107, 0.26);
+      --surface-mini-btn-border: rgba(200, 168, 107, 0.45);
+      --surface-drawer: rgba(18, 11, 7, 0.82);
+      --surface-box: rgba(255, 220, 150, 0.04);
+      --surface-log: #0d0805;
+      --surface-log-text: #dfd0ac;
+      --surface-plaque: linear-gradient(180deg, #2a1b12, #170e09);
+      --surface-vu-housing: linear-gradient(180deg, #2a1d11 0%, #1a110a 100%);
+      --surface-toast: #1f140d;
+      --surface-modal: linear-gradient(180deg, #2a1910 0%, #190f09 100%);
+      --dot-off: #4b2b20;
+      --btn-grad: linear-gradient(180deg, var(--ivory-hi) 0%, var(--ivory) 55%, #c7b281 100%);
+      --btn-border: #967747;
+      --btn-shadow-lip: #5b4322;
+      --text-sub: rgba(245, 219, 156, 0.72);
     }
 
     * { box-sizing: border-box; }
@@ -78,9 +113,9 @@
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 168, 107, 0.35);
-      background: rgba(25, 16, 10, 0.72);
-      color: rgba(245, 219, 156, 0.8);
+      border: 1px solid var(--toolbar-border);
+      background: var(--toolbar-bg);
+      color: var(--toolbar-text);
       cursor: pointer;
       transition: all 0.16s ease;
     }
@@ -90,16 +125,16 @@
     }
     .theme-chip.active {
       background: linear-gradient(180deg, var(--amber), #cf8e29);
-      color: #211206;
+      color: #161006;
       border-color: #fff0c4;
-      box-shadow: 0 0 12px rgba(255, 200, 92, 0.45);
+      box-shadow: 0 0 12px var(--amber-glow);
       font-weight: 800;
     }
     .theme-select-label {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.05em;
-      color: rgba(245, 219, 156, 0.85);
+      color: var(--toolbar-text);
       white-space: nowrap;
     }
     .theme-select {
@@ -109,8 +144,8 @@
       letter-spacing: 0.03em;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 168, 107, 0.48);
-      background: rgba(25, 16, 10, 0.82);
+      border: 1px solid var(--toolbar-border);
+      background: var(--toolbar-bg);
       color: var(--brass-bright);
       cursor: pointer;
       outline: none;
@@ -119,11 +154,11 @@
     .theme-select:hover,
     .theme-select:focus {
       border-color: var(--amber);
-      box-shadow: 0 0 10px rgba(255, 200, 92, 0.25);
+      box-shadow: 0 0 10px var(--amber-glow);
     }
     .theme-select option {
-      background: #1b130d;
-      color: #fff3d6;
+      background: var(--surface-input);
+      color: var(--brass-bright);
     }
 
     /* =========================================================================
@@ -185,56 +220,91 @@
     }
 
     /* =========================================================================
-       THEME 2: 🎷 RETRO JUKEBOX (1955 WURLITZER 1015 — VLOEIENDE KOEPELBOOG!)
+       THEME 2: 🎷 RETRO JUKEBOX (1955 WURLITZER 1015 — CHROOM & NEON, ZERO BRUIN!)
        ========================================================================= */
     body.theme-jukebox {
-      --brass: #ffd87a;
-      --brass-bright: #fff4d2;
-      --brass-dim: #b57c38;
-      --amber: #ffe270;
-      --amber-glow: rgba(255, 198, 72, 0.68);
+      --brass: #7ceeff;
+      --brass-bright: #ffffff;
+      --brass-dim: #7b6699;
+      --amber: #ffe855;
+      --amber-glow: rgba(255, 232, 85, 0.72);
+      --ivory: #fff6fa;
+      --ivory-hi: #ffffff;
+      --ivory-text: #1b0624;
+      --toolbar-bg: rgba(24, 7, 38, 0.85);
+      --toolbar-border: rgba(232, 244, 255, 0.55);
+      --toolbar-text: #eef6ff;
+      --surface-bar: linear-gradient(180deg, #2d0d42 0%, #180628 100%);
+      --surface-bar-border: rgba(232, 244, 255, 0.62);
+      --surface-input: #140522;
+      --surface-input-border: rgba(0, 229, 255, 0.55);
+      --surface-tuner-wrap: linear-gradient(180deg, #160524 0%, #0b0214 100%);
+      --surface-tuner-scale: linear-gradient(90deg, #3a0b4a 0%, #1a0736 50%, #0a2d3d 100%);
+      --surface-tuner-end: rgba(14, 4, 26, 0.88);
+      --surface-card: linear-gradient(180deg, #fff9fc 0%, #f5e6f2 100%);
+      --surface-card-border: #e6f2ff;
+      --surface-art: radial-gradient(circle at 35% 35%, #3a1752 0%, #150621 70%, #08020d 100%);
+      --surface-pill: rgba(22, 6, 36, 0.85);
+      --surface-pill-border: rgba(0, 229, 255, 0.45);
+      --surface-strip: linear-gradient(180deg, rgba(44, 12, 64, 0.82), rgba(20, 5, 34, 0.88));
+      --surface-strip-border: rgba(230, 242, 255, 0.52);
+      --surface-mini-btn: rgba(255, 42, 120, 0.2);
+      --surface-mini-btn-hover: rgba(255, 42, 120, 0.38);
+      --surface-mini-btn-border: rgba(235, 245, 255, 0.58);
+      --surface-drawer: rgba(18, 5, 30, 0.92);
+      --surface-box: rgba(255, 255, 255, 0.04);
+      --surface-log: #0b0314;
+      --surface-log-text: #e2d6f8;
+      --surface-plaque: linear-gradient(180deg, rgba(42, 10, 56, 0.94), rgba(16, 4, 26, 0.97));
+      --surface-vu-housing: linear-gradient(180deg, #2d0b42 0%, #140422 100%);
+      --surface-toast: #1b062c;
+      --surface-modal: linear-gradient(180deg, #2d0c42 0%, #140522 100%);
+      --dot-off: #3d2154;
+      --btn-grad: linear-gradient(180deg, #ffffff 0%, #d8ecff 48%, #9cb8d8 100%);
+      --btn-border: #ffffff;
+      --btn-shadow-lip: #3c4f6b;
+      --text-sub: rgba(226, 236, 255, 0.78);
       background:
-        radial-gradient(ellipse at 50% 8%, #521836 0%, #200b21 48%, #09040c 100%);
+        radial-gradient(ellipse at 50% 4%, #5e114f 0%, #1e0836 45%, #080212 100%);
     }
 
     body.theme-jukebox .cabinet {
-      /* True unbroken elliptical Wurlitzer cathedral dome across the entire top (scales cleanly to fullscreen too!) */
-      border-radius: 50% 50% 38px 38px / 190px 190px 38px 38px;
+      max-width: 830px;
+      border-radius: 50% 50% 38px 38px / 195px 195px 38px 38px;
       padding: 32px 30px 26px;
-      border: 4px solid #eef4fb;
+      border: 4px solid #f2f8ff;
       background:
-        radial-gradient(ellipse at 50% 6%, rgba(255, 205, 95, 0.28) 0%, transparent 44%),
-        linear-gradient(180deg, #56162c 0%, #300d1e 40%, #1d0916 100%);
+        radial-gradient(ellipse at 50% 4%, rgba(255, 42, 120, 0.34) 0%, transparent 45%),
+        linear-gradient(180deg, #3c0c4a 0%, #200630 42%, #11031e 100%);
       box-shadow:
-        0 0 0 3px #7a8a9e,
-        0 0 0 6px rgba(235, 245, 255, 0.16),
-        0 0 42px rgba(255, 72, 132, 0.45),
-        0 0 90px rgba(0, 217, 255, 0.24),
-        0 30px 75px rgba(0, 0, 0, 0.86),
-        inset 0 0 32px rgba(255, 200, 90, 0.34);
+        0 0 0 3px #8aa2be,
+        0 0 0 6px rgba(235, 245, 255, 0.22),
+        0 0 46px rgba(255, 42, 120, 0.48),
+        0 0 96px rgba(0, 229, 255, 0.28),
+        0 30px 75px rgba(0, 0, 0, 0.88),
+        inset 0 0 34px rgba(0, 229, 255, 0.22);
     }
 
     body.theme-jukebox .cabinet::before {
-      /* Flowing concentric Wurlitzer liquid-neon tube hugging the dome arch */
       content: "";
       position: absolute;
       inset: 6px;
-      border-radius: 50% 50% 32px 32px / 184px 184px 32px 32px;
+      border-radius: 50% 50% 32px 32px / 189px 189px 32px 32px;
       padding: 8px;
       background: conic-gradient(
         from var(--jb-angle, 0deg),
-        #ff2a6d,
+        #ff2a78,
         #ff9e1b,
         #ffe84d,
         #00f5a0,
-        #00d9ff,
+        #00e5ff,
         #c84bff,
-        #ff2a6d
+        #ff2a78
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      filter: drop-shadow(0 0 12px rgba(255, 185, 70, 0.9));
+      filter: drop-shadow(0 0 12px rgba(255, 64, 150, 0.9));
       animation: jukeboxTubeFlow 8s linear infinite;
       pointer-events: none;
       z-index: 1;
@@ -245,37 +315,26 @@
       initial-value: 0deg;
       inherits: false;
     }
-
     @keyframes jukeboxTubeFlow {
       from { --jb-angle: 0deg; }
       to   { --jb-angle: 360deg; }
     }
-
-    body.theme-jukebox .jukebox-bulbs {
-      display: block;
-    }
-
+    body.theme-jukebox .jukebox-bulbs { display: block; }
     .jb-bulb {
       position: absolute;
-      width: 11px;
-      height: 11px;
+      width: 11px; height: 11px;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
       animation: jbChase 2.4s ease-in-out infinite;
     }
-
-    body.is-playing.theme-jukebox .jb-bulb {
-      animation-duration: 1.25s;
-    }
-
+    body.is-playing.theme-jukebox .jb-bulb { animation-duration: 1.25s; }
     @keyframes jbChase {
       0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.84); }
       45%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.22); }
     }
 
-    /* Art Deco chrome arch filigree & rising bubbles inside the dome grille */
     .jb-arch-svg {
       display: none;
       position: absolute;
@@ -285,9 +344,7 @@
       pointer-events: none;
       z-index: 0;
     }
-    body.theme-jukebox .jb-arch-svg {
-      display: block;
-    }
+    body.theme-jukebox .jb-arch-svg { display: block; }
     .jb-bubble {
       animation: jbBubbleRise 4.2s ease-in-out infinite;
       transform-box: fill-box;
@@ -301,292 +358,550 @@
     }
 
     body.theme-jukebox .cabinet-inner {
-      border-radius: 50% 50% 26px 26px / 158px 158px 26px 26px;
+      border-radius: 50% 50% 26px 26px / 162px 162px 26px 26px;
       padding: 24px 20px 18px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 195, 95, 0.2) 0%, transparent 42%),
-        linear-gradient(180deg, #521c18 0%, #2d101c 50%, #1c0a14 100%);
-      border: 3px solid #dde8f5;
+        radial-gradient(ellipse at 50% 0%, rgba(0, 229, 255, 0.16) 0%, transparent 44%),
+        linear-gradient(180deg, #320b46 0%, #1d0730 52%, #11041f 100%);
+      border: 3px solid #eaf3ff;
       box-shadow:
-        0 0 0 2px #5e6d80,
-        inset 0 0 34px rgba(0, 0, 0, 0.72),
-        inset 0 3px 16px rgba(255, 220, 140, 0.28);
+        0 0 0 2px #6b809c,
+        inset 0 0 34px rgba(0, 0, 0, 0.76),
+        inset 0 3px 18px rgba(255, 42, 120, 0.25);
     }
 
     body.theme-jukebox .grille {
-      border-radius: 50% 50% 28px 28px / 134px 134px 28px 28px;
+      border-radius: 50% 50% 28px 28px / 138px 138px 28px 28px;
       height: 162px;
       padding: 46px 56px 14px;
       align-items: flex-end;
-      border: 2.5px solid #e6effa;
-      background-color: #36121c;
+      border: 2.5px solid #eef6ff;
+      background-color: #240736;
       background-image:
-        radial-gradient(ellipse at 50% 105%, rgba(255, 206, 86, 0.65) 0%, rgba(255, 64, 129, 0.36) 52%, rgba(26, 8, 22, 0.9) 100%);
+        radial-gradient(ellipse at 50% 105%, rgba(255, 42, 120, 0.62) 0%, rgba(128, 32, 200, 0.4) 52%, rgba(15, 4, 28, 0.92) 100%);
       box-shadow:
-        inset 0 8px 28px rgba(0, 0, 0, 0.65),
-        inset 0 -3px 14px rgba(255, 215, 120, 0.22),
-        0 0 22px rgba(255, 185, 70, 0.32);
+        inset 0 8px 28px rgba(0, 0, 0, 0.68),
+        inset 0 -3px 14px rgba(0, 229, 255, 0.28),
+        0 0 26px rgba(255, 42, 120, 0.34);
     }
-
     body.theme-jukebox .badge-plaque {
-      position: relative;
-      z-index: 2;
+      position: relative; z-index: 2;
       border-radius: 26px 26px 16px 16px;
       padding: 8px 16px;
-      background: linear-gradient(180deg, rgba(46, 14, 30, 0.94), rgba(20, 6, 14, 0.96));
-      border: 2px solid #e6effa;
-      box-shadow: 0 0 16px rgba(255, 95, 155, 0.45), 0 4px 12px rgba(0,0,0,0.65);
+      border: 2px solid #eef6ff;
+      box-shadow: 0 0 18px rgba(255, 42, 120, 0.55), 0 4px 12px rgba(0,0,0,0.65);
     }
-
+    body.theme-jukebox .badge-plaque .brand { color: #ffe855; text-shadow: 0 0 10px rgba(255, 232, 85, 0.65); }
+    body.theme-jukebox .badge-plaque .sub { color: #7ceeff; }
     body.theme-jukebox .vu-housing {
-      position: relative;
-      z-index: 2;
+      position: relative; z-index: 2;
       border-radius: 34px 34px 14px 14px;
-      border: 2px solid #e6effa;
-      background: linear-gradient(180deg, #3c1426 0%, #1d0914 100%);
-      box-shadow: 0 0 16px rgba(255, 190, 75, 0.32), 0 5px 14px rgba(0,0,0,0.65);
+      border: 2px solid #eef6ff;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.38), 0 5px 14px rgba(0,0,0,0.65);
     }
     body.theme-jukebox .vu-face {
       border-radius: 28px 28px 10px 10px;
+      background: radial-gradient(ellipse at 50% 100%, #2a0d3c 0%, #110420 68%, #070210 100%);
+      box-shadow: inset 0 0 16px rgba(255, 42, 120, 0.42);
     }
+    body.theme-jukebox .vu-label { color: #7ceeff; text-shadow: 0 0 8px rgba(0, 229, 255, 0.85); }
 
     body.theme-jukebox .station-bar {
       border-radius: 999px;
       padding: 8px 16px;
-      border: 2px solid rgba(226, 236, 248, 0.55);
-      background: linear-gradient(180deg, #331022 0%, #1e0a15 100%);
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.65), 0 0 14px rgba(255, 180, 70, 0.14);
+      border: 2px solid rgba(235, 245, 255, 0.72);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.65), 0 0 16px rgba(0, 229, 255, 0.22);
     }
-    body.theme-jukebox .station-select-front {
-      border-radius: 999px;
-      padding: 7px 14px;
-      border-color: rgba(255, 214, 120, 0.55);
-      background: #170812;
-    }
+    body.theme-jukebox .station-select-front { border-radius: 999px; padding: 7px 14px; color: #ffe855; }
 
     body.theme-jukebox .dial-panel {
       border-radius: 34px 34px 26px 26px;
       padding: 16px 20px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(0, 217, 255, 0.1) 0%, transparent 55%),
-        linear-gradient(180deg, #1f0c1c 0%, #120712 100%);
-      border: 2.5px solid #d9e4f2;
-      box-shadow:
-        inset 0 4px 24px rgba(0, 0, 0, 0.9),
-        0 0 20px rgba(0, 217, 255, 0.18);
+        radial-gradient(ellipse at 50% 0%, rgba(0, 229, 255, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #1b062b 0%, #0f031a 100%);
+      border: 2.5px solid #e6f2ff;
+      box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 229, 255, 0.22);
     }
+    body.theme-jukebox .clock { color: #00f0ff; text-shadow: 0 0 18px rgba(0, 240, 255, 0.75); }
+    body.theme-jukebox .source-tag { border-radius: 999px; padding: 5px 14px; border-color: rgba(255, 42, 120, 0.65); background: rgba(255, 42, 120, 0.18); color: #ffd4e8; }
+    body.theme-jukebox .source-tag.is-radio { border-color: #00e5ff; background: rgba(0, 229, 255, 0.18); color: #b8f9ff; }
+    body.theme-jukebox .source-tag.is-spotify { border-color: #00f59b; background: rgba(0, 245, 155, 0.2); color: #b8ffdf; }
+    body.theme-jukebox .tuner-wrap { border-radius: 999px; padding: 8px 16px; border-color: rgba(235, 245, 255, 0.68); }
+    body.theme-jukebox .tuner-scale { border-radius: 999px; padding: 0 14px; border-color: rgba(0, 229, 255, 0.52); }
+    body.theme-jukebox .tuner-end { border-radius: 999px; padding: 2px 10px; }
 
-    body.theme-jukebox .source-tag {
-      border-radius: 999px;
-      padding: 5px 14px;
-    }
-    body.theme-jukebox .tuner-wrap {
-      border-radius: 999px;
-      padding: 8px 16px;
-      border-color: rgba(224, 236, 248, 0.55);
-      background: linear-gradient(180deg, #160914 0%, #0d050c 100%);
-    }
-    body.theme-jukebox .tuner-scale {
-      border-radius: 999px;
-      padding: 0 14px;
-      background: linear-gradient(180deg, #381428 0%, #210b19 100%);
-      border-color: rgba(255, 214, 120, 0.5);
-    }
-    body.theme-jukebox .tuner-end {
-      border-radius: 999px;
-      padding: 2px 10px;
-    }
-
+    /* Authentic 1955 Wurlitzer Illuminated Cream-White & Magenta 45-RPM Title Holder Strips! */
     body.theme-jukebox .np-card {
-      border-radius: 24px;
-      padding: 9px 14px;
-      border-color: rgba(226, 236, 248, 0.28);
-      background: linear-gradient(135deg, rgba(255, 200, 120, 0.06), rgba(255, 70, 130, 0.05));
+      border-radius: 26px;
+      padding: 10px 14px;
+      border: 2.5px solid #e6f2ff;
+      background: linear-gradient(180deg, #fffafd 0%, #f5e6f5 100%);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5), inset 0 1px 0 #ffffff;
     }
+    body.theme-jukebox .np-card.active-radio {
+      border-color: #ff2a78;
+      background: linear-gradient(180deg, #fff4f8 0%, #ffd8ea 100%);
+      box-shadow: 0 0 20px rgba(255, 42, 120, 0.55), 0 4px 14px rgba(0,0,0,0.5);
+    }
+    body.theme-jukebox .np-card.active-spotify {
+      border-color: #00e5ff;
+      background: linear-gradient(180deg, #f2ffff 0%, #d4f8ff 100%);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.52), 0 4px 14px rgba(0,0,0,0.5);
+    }
+    body.theme-jukebox .np-kicker { color: #b80f58; font-weight: 800; }
+    body.theme-jukebox .np-card.active-spotify .np-kicker { color: #006d80; }
+    body.theme-jukebox .np-title { color: #190524; font-weight: 800; }
+    body.theme-jukebox .np-sub { color: #543266; font-weight: 600; }
     body.theme-jukebox .np-art {
       border-radius: 50%;
-      border: 2px solid rgba(255, 215, 130, 0.58);
-      box-shadow: 0 0 10px rgba(255, 180, 70, 0.25);
+      border: 2.5px solid #ff2a78;
+      box-shadow: 0 0 12px rgba(255, 42, 120, 0.38);
     }
     body.theme-jukebox .sp-ctrl-btn {
-      border-radius: 50%;
-      width: 34px;
-      min-width: 34px;
-      height: 34px;
-      padding: 0;
+      border-radius: 50%; width: 34px; min-width: 34px; height: 34px; padding: 0;
+      background: #230938; color: #7ceeff; border-color: #8845b8;
     }
+    body.theme-jukebox .sp-ctrl-btn:hover { background: #ff2a78; color: #fff; border-color: #fff; }
 
+    /* Mirror-Chrome & Neon Ruby Jukebox Knobs */
     body.theme-jukebox .knob {
-      border: 2.5px solid #e6effa;
-      background: radial-gradient(circle at 32% 28%, #c98653 0%, #7d2838 55%, #3a0f1d 100%);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.65), 0 0 12px rgba(255, 190, 75, 0.28);
+      border: 3px solid #f0f7ff;
+      background: radial-gradient(circle at 30% 26%, #ffffff 0%, #c8d8ec 32%, #ff2a78 65%, #4d082b 100%);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.7), 0 0 16px rgba(255, 42, 120, 0.42);
     }
     body.theme-jukebox .knob-cap {
-      background: radial-gradient(circle at 35% 30%, #8c3448, #381020);
-      border-color: rgba(255, 235, 195, 0.6);
+      background: radial-gradient(circle at 35% 30%, #ff4791, #380726);
+      border-color: rgba(255, 255, 255, 0.78);
     }
+    body.theme-jukebox .knob-pointer { background: #ffffff; box-shadow: 0 0 8px #00e5ff; }
+    body.theme-jukebox .knob-label { color: #7ceeff; }
+    body.theme-jukebox .knob-val { color: #ffe855; }
 
+    /* Chrome & Candy-Neon 1950s Diner Push Buttons */
     body.theme-jukebox .btn {
       border-radius: 999px;
       padding: 11px 18px;
-      background: linear-gradient(180deg, #fff8e2 0%, #f5d588 55%, #cf9534 100%);
-      border-color: #e4eef8;
-      box-shadow: 0 4px 0 #694111, 0 6px 14px rgba(0,0,0,0.55);
+      background: linear-gradient(180deg, #ffffff 0%, #d4ebff 52%, #92b8de 100%);
+      border: 2.5px solid #ffffff;
+      color: #150624;
+      box-shadow: 0 4px 0 #384e70, 0 6px 16px rgba(0,0,0,0.58), 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+    body.theme-jukebox .btn.active-mode {
+      background: linear-gradient(180deg, #fff5a8 0%, #ffd43b 55%, #ff9900 100%);
+      border-color: #ffffff;
+      outline: none;
+      box-shadow: 0 4px 0 #7a3e00, 0 0 20px rgba(255, 212, 59, 0.7);
     }
     body.theme-jukebox .btn.btn-power {
-      background: linear-gradient(180deg, #52ffba 0%, #00c878 55%, #008f54 100%);
-      border-color: #c2ffe4;
-      color: #062516;
+      background: linear-gradient(180deg, #6bffcb 0%, #00d984 55%, #009158 100%);
+      border-color: #d6ffef;
+      color: #032617;
+      box-shadow: 0 4px 0 #004d2e, 0 0 16px rgba(0, 217, 132, 0.45);
     }
     body.theme-jukebox .btn.btn-power.is-on {
-      background: linear-gradient(180deg, #ff6699 0%, #d81b60 55%, #9c1143 100%);
-      border-color: #ffd6e5;
-      color: #fff6ea;
-      box-shadow: 0 4px 0 #5b0927, 0 0 16px rgba(216, 27, 96, 0.5);
+      background: linear-gradient(180deg, #ff6ea8 0%, #e6196b 55%, #9e0a46 100%);
+      border-color: #ffd9e8;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #590427, 0 0 20px rgba(255, 42, 120, 0.65);
     }
-    body.theme-jukebox .btn.btn-ad {
-      background: linear-gradient(180deg, #ffe08a 0%, #f09e24 58%, #be6b0e 100%);
-      border-color: #fff0c2;
-    }
-
-    body.theme-jukebox .quick-strip {
-      border-radius: 999px;
-      padding: 8px 14px;
-      border-color: rgba(224, 236, 248, 0.34);
-      background: linear-gradient(180deg, rgba(46, 15, 32, 0.72), rgba(22, 8, 18, 0.78));
-    }
-    body.theme-jukebox .mini-btn {
-      border-radius: 999px;
-      padding: 6px 12px;
-    }
-    body.theme-jukebox .drawer {
-      border-radius: 26px;
-      border-color: rgba(224, 236, 248, 0.42);
-      background: rgba(22, 8, 18, 0.84);
-    }
-    body.theme-jukebox .box {
-      border-radius: 18px;
-      border-color: rgba(255, 215, 130, 0.25);
-    }
+    body.theme-jukebox .quick-strip { border-radius: 999px; padding: 8px 14px; }
+    body.theme-jukebox .mini-btn { border-radius: 999px; padding: 6px 12px; }
+    body.theme-jukebox .drawer { border-radius: 26px; }
+    body.theme-jukebox .box { border-radius: 18px; }
 
     /* =========================================================================
-       THEME 3: 🎛️ ZILVEREN HI-FI RECEIVER (1979 MARANTZ / PIONEER STIJL)
+       THEME 3: 🎛️ ZILVEREN HI-FI RECEIVER (1979 PIONEER / MARANTZ SILVER-FACE — ZERO BRUIN!)
+       Echte licht-geborstelde aluminium frontplaat + donker saffier-glas displayvenster!
        ========================================================================= */
     body.theme-hifi {
-      --brass: #9ec8f0;
-      --brass-bright: #eef6ff;
-      --brass-dim: #5d7b99;
-      --amber: #6ce5ff;
-      --amber-glow: rgba(78, 215, 255, 0.55);
-      --ivory: #dfe7ef;
-      --ivory-hi: #f6f9fc;
+      --brass: #52d8ff;
+      --brass-bright: #eff8ff;
+      --brass-dim: #5d7a96;
+      --amber: #5ce6ff;
+      --amber-glow: rgba(78, 224, 255, 0.65);
+      --ivory: #dfe6ee;
+      --ivory-hi: #f7fafd;
       --ivory-text: #162230;
+      --toolbar-bg: rgba(16, 26, 38, 0.86);
+      --toolbar-border: rgba(154, 184, 214, 0.55);
+      --toolbar-text: #dbe9f8;
+      --surface-bar: linear-gradient(180deg, #cfd8e3 0%, #b7c3d1 100%);
+      --surface-bar-border: #7b8ca0;
+      --surface-input: #0a1624;
+      --surface-input-border: #4a78a8;
+      --surface-tuner-wrap: #040d18;
+      --surface-tuner-scale: linear-gradient(180deg, #07192d 0%, #04101e 100%);
+      --surface-tuner-end: rgba(4, 14, 26, 0.88);
+      --surface-card: rgba(18, 42, 68, 0.55);
+      --surface-card-border: rgba(88, 178, 232, 0.34);
+      --surface-art: linear-gradient(135deg, #122a44, #071321);
+      --surface-pill: rgba(6, 20, 36, 0.85);
+      --surface-pill-border: rgba(82, 216, 255, 0.38);
+      --surface-strip: linear-gradient(180deg, #cfd8e3 0%, #b6c3d1 100%);
+      --surface-strip-border: #7f90a4;
+      --surface-mini-btn: linear-gradient(180deg, #eff4f9 0%, #c8d3df 100%);
+      --surface-mini-btn-hover: linear-gradient(180deg, #ffffff 0%, #dce5f0 100%);
+      --surface-mini-btn-border: #6d7f94;
+      --surface-drawer: #0c1724;
+      --surface-box: rgba(82, 216, 255, 0.05);
+      --surface-log: #050d16;
+      --surface-log-text: #b8ddf5;
+      --surface-plaque: transparent;
+      --surface-vu-housing: linear-gradient(180deg, #081524 0%, #040c16 100%);
+      --surface-toast: #0b1929;
+      --surface-modal: linear-gradient(180deg, #152436 0%, #0b1522 100%);
+      --dot-off: #22354a;
+      --btn-grad: linear-gradient(180deg, #f6f9fc 0%, #d3dde8 52%, #aab7c6 100%);
+      --btn-border: #68798e;
+      --btn-shadow-lip: #556475;
+      --text-sub: rgba(186, 222, 248, 0.78);
       background:
-        radial-gradient(circle at 50% 0%, #1e2c3c 0%, #0e141c 62%, #070a0f 100%);
+        radial-gradient(circle at 50% 0%, #243548 0%, #101822 62%, #070b10 100%);
     }
 
     body.theme-hifi .cabinet {
-      border-radius: 14px;
-      border: 3px solid #9aa8b8;
+      max-width: 860px;
+      border-radius: 10px;
+      padding: 10px;
+      border: 3px solid #7f8fa2;
       background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px),
-        linear-gradient(180deg, #cfd7e0 0%, #a8b4c2 50%, #8693a3 100%);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75), inset 0 2px 2px rgba(255,255,255,0.75);
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 3px),
+        linear-gradient(180deg, #e2e8ef 0%, #c1ccd8 45%, #9ca9b8 100%);
+      box-shadow:
+        0 26px 68px rgba(0,0,0,0.8),
+        inset 0 2px 2px rgba(255,255,255,0.9),
+        inset 0 -3px 6px rgba(45,60,78,0.45);
     }
 
+    /* Authentic Light Brushed-Silver Faceplate inside the Aluminum Bezel! */
     body.theme-hifi .cabinet-inner {
+      border-radius: 6px;
+      padding: 16px 18px 14px;
+      gap: 12px;
       background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 4px),
-        linear-gradient(180deg, #273240 0%, #1a222d 100%);
-      border: 2px solid #b8c4d2;
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0px, rgba(255,255,255,0.18) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(35,52,72,0.04) 0px, rgba(35,52,72,0.04) 2px, transparent 2px, transparent 9px),
+        linear-gradient(180deg, #e5ebf2 0%, #cdd6e0 48%, #b8c4d2 100%);
+      border: 1.5px solid #8c9bae;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), inset 0 -1px 0 rgba(40,55,75,0.28);
+      color: #162333;
     }
 
+    /* Top Panoramic Smoked-Glass Display Header (Brand Engraved on Silver Left + Glowing Cyan VFD Right!) */
     body.theme-hifi .grille {
-      background-color: #202a36;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(190,210,235,0.22) 0px, rgba(190,210,235,0.22) 2px, transparent 2px, transparent 5px),
-        repeating-linear-gradient(90deg, rgba(10,16,24,0.45) 0px, rgba(10,16,24,0.45) 2px, transparent 2px, transparent 7px);
-      border-color: #8ba0b8;
+      height: 102px;
+      border-radius: 6px;
+      padding: 10px 16px;
+      background: linear-gradient(180deg, #071321 0%, #040b14 100%);
+      background-image: linear-gradient(180deg, #071321 0%, #040b14 100%);
+      border: 2.5px solid #75879c;
+      box-shadow: inset 0 4px 18px rgba(0,0,0,0.92), 0 1px 0 rgba(255,255,255,0.85);
     }
-
+    body.theme-hifi .badge-plaque {
+      border: none;
+      box-shadow: none;
+      padding: 4px 6px;
+    }
+    body.theme-hifi .badge-plaque .brand {
+      color: #eef7ff;
+      letter-spacing: 0.2em;
+      font-size: 0.96rem;
+      text-shadow: 0 0 12px rgba(82, 216, 255, 0.45);
+    }
+    body.theme-hifi .badge-plaque .sub {
+      color: #52d8ff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+    }
+    body.theme-hifi .vu-housing {
+      width: 260px;
+      max-width: 52%;
+      border: 1.5px solid #2a567a;
+      border-radius: 4px;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.9);
+    }
     body.theme-hifi .vu-face {
-      background: radial-gradient(ellipse at 50% 105%, #a8f0ff 0%, #3d9ad4 58%, #164873 100%);
+      background: #04101a;
+      box-shadow: inset 0 0 14px rgba(56, 226, 255, 0.22);
     }
+    body.theme-hifi .vu-label { color: #6ce5ff; text-shadow: 0 0 6px rgba(108, 229, 255, 0.6); }
 
+    /* Engraved Silkscreen Silver Station Selector Bar */
+    body.theme-hifi .station-bar {
+      border-radius: 4px;
+      padding: 7px 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 1px 2px rgba(25,40,60,0.2);
+    }
+    body.theme-hifi .station-bar-label { color: #1a293a; letter-spacing: 0.16em; }
+    body.theme-hifi .station-select-front { color: #6ce5ff; font-family: 'JetBrains Mono', monospace; }
+
+    /* Smoked Sapphire Glass Main Display Window */
     body.theme-hifi .dial-panel {
-      background: linear-gradient(180deg, #0b1624 0%, #070f1a 100%);
-      border-color: #7ea3c9;
-      box-shadow: inset 0 4px 20px rgba(0,0,0,0.9), inset 0 0 36px rgba(78, 200, 255, 0.14);
+      border-radius: 6px;
+      background: linear-gradient(180deg, #071525 0%, #040d18 100%);
+      border: 2.5px solid #6e8096;
+      box-shadow:
+        inset 0 5px 22px rgba(0,0,0,0.92),
+        inset 0 0 42px rgba(72, 210, 255, 0.14),
+        0 1px 0 rgba(255,255,255,0.88);
     }
+    body.theme-hifi .clock { color: #5ee9ff; text-shadow: 0 0 18px rgba(78, 224, 255, 0.72); }
+    body.theme-hifi .source-tag { background: rgba(82, 216, 255, 0.14); border-color: rgba(82, 216, 255, 0.55); color: #a8f0ff; }
+    body.theme-hifi .source-tag.is-radio { background: rgba(82, 216, 255, 0.22); border-color: #5ee9ff; color: #e8fcff; }
+    body.theme-hifi .tuner-end.radio { color: #5ee9ff; }
+    body.theme-hifi .tuner-needle {
+      background: linear-gradient(180deg, #ff7052, #e02818);
+      box-shadow: 0 0 12px rgba(255, 80, 48, 0.95);
+    }
+    body.theme-hifi .np-card.active-radio { border-color: #52d8ff; background: rgba(82, 216, 255, 0.14); }
+    body.theme-hifi .np-card.active-spotify { border-color: #2ee880; background: rgba(29, 185, 84, 0.18); }
 
+    /* Lower Bright Brushed-Aluminum Control Panel: Dark Engraved Labels + Heavy Machined Silver Knobs! */
+    body.theme-hifi .deck {
+      padding: 10px 8px 6px;
+      border-top: 1px solid rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(50,68,90,0.22);
+    }
     body.theme-hifi .knob {
-      background: radial-gradient(circle at 32% 28%, #eef3f8 0%, #aeb9c6 55%, #657280 100%);
-      border-color: #e4ecf5;
+      width: 68px; height: 68px;
+      background:
+        conic-gradient(from 0deg, #e8eef5, #a9b6c4, #f2f6fa, #8e9cad, #dfe7f0, #9aa8b8, #e8eef5);
+      border: 2.5px solid #5c6d80;
+      box-shadow: 0 7px 16px rgba(15, 28, 44, 0.45), inset 0 1px 2px rgba(255,255,255,0.95);
     }
     body.theme-hifi .knob-cap {
-      background: radial-gradient(circle at 35% 30%, #dce4ec, #8592a2);
+      inset: 9px;
+      background: radial-gradient(circle at 35% 30%, #f0f5fa 0%, #bcc8d6 55%, #8998aa 100%);
+      border-color: #6a7c90;
     }
-    body.theme-hifi .knob-pointer {
-      background: #102030;
-      box-shadow: none;
+    body.theme-hifi .knob-pointer { background: #142230; box-shadow: none; width: 3.5px; }
+    body.theme-hifi .knob-label { color: #1a293a; font-weight: 800; letter-spacing: 0.14em; }
+    body.theme-hifi .knob-val { color: #0a5880; font-weight: 800; }
+
+    /* Machined Aluminum Rectangular Push-Switches with Crisp Jewel LED Indicator */
+    body.theme-hifi .btn {
+      position: relative;
+      border-radius: 3px;
+      padding: 11px 15px;
+      background: linear-gradient(180deg, #f8fbfe 0%, #d4dee9 48%, #aebbc9 100%);
+      border: 1.5px solid #637488;
+      color: #13202e;
+      box-shadow: 0 3px 0 #5b6c80, 0 5px 10px rgba(15,28,44,0.28), inset 0 1px 0 #ffffff;
     }
+    body.theme-hifi .btn.active-mode {
+      outline: none;
+      border-color: #0e7bb8;
+      background: linear-gradient(180deg, #e2f6ff 0%, #b5e5fa 55%, #7ec9eb 100%);
+      box-shadow: 0 3px 0 #266080, 0 0 12px rgba(72, 210, 255, 0.55);
+    }
+    body.theme-hifi .btn.btn-power {
+      background: linear-gradient(180deg, #4ce682 0%, #1ba84e 55%, #127837 100%);
+      color: #ffffff; border-color: #10632e; box-shadow: 0 3px 0 #0a421e, 0 5px 10px rgba(15,28,44,0.28);
+    }
+    body.theme-hifi .btn.btn-power.is-on {
+      background: linear-gradient(180deg, #ff7466 0%, #d63627 55%, #9e2115 100%);
+      color: #ffffff; border-color: #7d180e; box-shadow: 0 3px 0 #59100a, 0 0 14px rgba(214, 54, 39, 0.45);
+    }
+    body.theme-hifi .quick-strip { box-shadow: inset 0 1px 0 rgba(255,255,255,0.85); }
+    body.theme-hifi .mini-btn { color: #162536; }
+    body.theme-hifi .mini-btn.spotify-cta { background: linear-gradient(180deg, #d8fbe4 0%, #9ce8b6 100%); border-color: #1d8f46; color: #0b3d1d; }
+    body.theme-hifi .mini-btn.sonos-cta { background: linear-gradient(180deg, #e3f4ff 0%, #b5ddf8 100%); border-color: #2c74a6; color: #0c3554; }
+    body.theme-hifi .drawer .mini-btn { background: rgba(82, 216, 255, 0.14); color: #e2f5ff; border-color: rgba(82, 216, 255, 0.45); }
+    body.theme-hifi .drawer .mini-btn.spotify-cta { background: rgba(29, 185, 84, 0.24); color: #a4f7c1; border-color: #2ee880; }
+    body.theme-hifi .footer { color: #2b3e54; font-weight: 600; }
 
     /* =========================================================================
-       THEME 4: 🖤 MATZWART STUDIO (MODERN DARK)
+       THEME 4: 🖤 MATZWART PRO STUDIO (ARCHITECTURAL DAW CONSOLE — ZERO BRUIN!)
+       Strakke vlakke pro-audio mastering console: 1-regel masterbalk + kanaalstrips!
        ========================================================================= */
     body.theme-studio {
-      --brass: #a1a8b3;
-      --brass-bright: #f2f4f8;
-      --brass-dim: #555c68;
-      --amber: #f5b942;
-      --amber-glow: rgba(245, 185, 66, 0.35);
-      --ivory: #2a2f38;
-      --ivory-hi: #39404d;
-      --ivory-text: #f3f5f8;
-      background: radial-gradient(circle at 50% 0%, #1b1e24 0%, #0d0f13 65%, #07080a 100%);
+      --brass: #94a0b4;
+      --brass-bright: #f4f7fc;
+      --brass-dim: #556072;
+      --amber: #ff7b29;
+      --amber-glow: rgba(255, 123, 41, 0.35);
+      --ivory: #222732;
+      --ivory-hi: #2d3342;
+      --ivory-text: #f3f6fb;
+      --toolbar-bg: rgba(14, 17, 23, 0.92);
+      --toolbar-border: #2c3342;
+      --toolbar-text: #c2cbd9;
+      --surface-bar: #12151c;
+      --surface-bar-border: #262c38;
+      --surface-input: #0a0c10;
+      --surface-input-border: #2e3645;
+      --surface-tuner-wrap: #0b0d12;
+      --surface-tuner-scale: #141821;
+      --surface-tuner-end: #0c0f15;
+      --surface-card: #12151c;
+      --surface-card-border: #252b36;
+      --surface-art: #181c26;
+      --surface-pill: #101319;
+      --surface-pill-border: #272d3a;
+      --surface-strip: #11141a;
+      --surface-strip-border: #242a36;
+      --surface-mini-btn: #1b202b;
+      --surface-mini-btn-hover: #262d3d;
+      --surface-mini-btn-border: #343d4f;
+      --surface-drawer: #0e1016;
+      --surface-box: #141821;
+      --surface-log: #090b0f;
+      --surface-log-text: #c5cedd;
+      --surface-plaque: transparent;
+      --surface-vu-housing: #0a0c10;
+      --surface-toast: #141821;
+      --surface-modal: #141821;
+      --dot-off: #2c3240;
+      --btn-grad: #1c212b;
+      --btn-border: #323a4a;
+      --btn-shadow-lip: #090b0f;
+      --text-sub: #8893a6;
+      background: #090b0f;
     }
 
     body.theme-studio .cabinet {
-      border-radius: 16px;
-      border: 2px solid #343944;
-      background: linear-gradient(180deg, #1d2026 0%, #13151a 100%);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+      max-width: 860px;
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid #2a303d;
+      background: #13161d;
+      box-shadow: 0 28px 72px rgba(0,0,0,0.92);
     }
     body.theme-studio .cabinet-inner {
-      background: linear-gradient(180deg, #16181d 0%, #101216 100%);
-      border-color: #2b303a;
-    }
-    body.theme-studio .grille {
-      background-color: #181b21;
-      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
-      background-size: 6px 6px;
-      border-color: #2f3540;
-    }
-    body.theme-studio .vu-face {
-      background: radial-gradient(ellipse at 50% 105%, #f5d896 0%, #a17935 65%, #4d3816 100%);
-    }
-    body.theme-studio .dial-panel {
-      background: #0c0e12;
-      border-color: #2f3540;
-    }
-    body.theme-studio .station-bar {
-      background: #111318;
-      border-color: #2c313b;
-    }
-    body.theme-studio .btn {
-      border-color: #495160;
-      box-shadow: 0 4px 0 #090a0d, 0 6px 12px rgba(0,0,0,0.5);
-    }
-    body.theme-studio .knob {
-      background: radial-gradient(circle at 32% 28%, #474e5c 0%, #262a33 60%, #14161b 100%);
-      border-color: #5c6575;
-    }
-    body.theme-studio .knob-cap {
-      background: radial-gradient(circle at 35% 30%, #323742, #181b21);
+      border-radius: 8px;
+      padding: 16px 18px;
+      gap: 12px;
+      background: #0f1218;
+      border: 1px solid #222733;
+      box-shadow: none;
     }
 
+    /* Architectural Pro-Audio Top Master Header Bar */
+    body.theme-studio .grille {
+      height: 86px;
+      border-radius: 6px;
+      padding: 8px 14px;
+      background: #0a0c10;
+      background-image: none;
+      border: 1px solid #242a36;
+      box-shadow: none;
+    }
+    body.theme-studio .badge-plaque {
+      border: none;
+      box-shadow: none;
+      padding: 2px 4px;
+      border-left: 3px solid #ff7b29;
+      border-radius: 0;
+      padding-left: 12px;
+    }
+    body.theme-studio .badge-plaque .brand { font-size: 0.88rem; letter-spacing: 0.22em; color: #f4f7fc; text-shadow: none; }
+    body.theme-studio .badge-plaque .sub { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: #7e8a9e; }
+    body.theme-studio .vu-housing {
+      width: 280px;
+      max-width: 54%;
+      border: 1px solid #262d3b;
+      border-radius: 4px;
+      box-shadow: none;
+    }
+    body.theme-studio .vu-face {
+      height: 62px;
+      background: #07090d;
+      box-shadow: none;
+    }
+    body.theme-studio .vu-label { color: #ff7b29; font-family: 'JetBrains Mono', monospace; }
+
+    body.theme-studio .station-bar { border-radius: 6px; box-shadow: none; padding: 7px 12px; }
+    body.theme-studio .dial-panel {
+      background: #0b0d12;
+      border: 1px solid #232936;
+      border-radius: 8px;
+      box-shadow: none;
+      padding: 14px 16px;
+    }
+    body.theme-studio .clock-row {
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: #11141c;
+      border: 1px solid #222836;
+      border-radius: 6px;
+    }
+    body.theme-studio .clock { color: #f5f8fc; font-weight: 600; text-shadow: none; font-size: clamp(1.9rem, 5vw, 2.7rem); }
+    body.theme-studio .source-tag { border-radius: 4px; background: #181d28; border-color: #323b4e; color: #c4cedf; }
+    body.theme-studio .source-tag.is-radio { background: rgba(255, 123, 41, 0.16); border-color: #ff7b29; color: #ff9d5c; }
+    body.theme-studio .source-tag.is-spotify { background: rgba(0, 229, 153, 0.16); border-color: #00e599; color: #6effc8; }
+
+    /* Precision Flat Crossfade Rail */
+    body.theme-studio .tuner-wrap { border-radius: 5px; border-color: #242a38; padding: 8px 12px; }
+    body.theme-studio .tuner-scale { height: 28px; border-radius: 3px; border-color: #283040; }
+    body.theme-studio .tuner-end.radio { color: #ff7b29; }
+    body.theme-studio .tuner-end.spotify { color: #00e599; }
+    body.theme-studio .tuner-needle {
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+    }
+    body.theme-studio .tuner-needle::before { border-top-color: #ff7b29; }
+
+    /* DAW Channel Strips with Crisp Neon Left Accents */
+    body.theme-studio .np-card {
+      border-radius: 6px;
+      border-left: 3px solid #2d3545;
+      padding: 10px 12px;
+    }
+    body.theme-studio .np-card.active-radio {
+      border-color: #2c3342;
+      border-left: 3px solid #ff7b29;
+      background: linear-gradient(90deg, rgba(255, 123, 41, 0.12) 0%, #12151c 45%);
+    }
+    body.theme-studio .np-card.active-spotify {
+      border-color: #2c3342;
+      border-left: 3px solid #00e599;
+      background: linear-gradient(90deg, rgba(0, 229, 153, 0.12) 0%, #12151c 45%);
+    }
+    body.theme-studio .np-art { border-radius: 4px; }
+
+    /* Flat Anodized Studio Transport Pads + Laser-Ring Encoders */
+    body.theme-studio .btn {
+      border-radius: 5px;
+      border: 1px solid #353e50;
+      background: #1a1f29;
+      color: #eef2f8;
+      box-shadow: none;
+      padding: 11px 16px;
+    }
+    body.theme-studio .btn:hover { background: #232a38; border-color: #55627a; }
+    body.theme-studio .btn:active { transform: translateY(1px); box-shadow: none; }
+    body.theme-studio .btn.active-mode {
+      outline: none;
+      border-color: #ff7b29;
+      background: rgba(255, 123, 41, 0.16);
+      color: #ffb17d;
+      box-shadow: inset 0 -2px 0 #ff7b29;
+    }
+    body.theme-studio .btn.btn-power {
+      background: rgba(0, 229, 153, 0.16);
+      border-color: #00e599;
+      color: #6effc8;
+      box-shadow: none;
+    }
+    body.theme-studio .btn.btn-power.is-on {
+      background: rgba(255, 77, 77, 0.18);
+      border-color: #ff4d4d;
+      color: #ff9c9c;
+      box-shadow: 0 0 14px rgba(255, 77, 77, 0.25);
+    }
+    body.theme-studio .knob {
+      background: radial-gradient(circle at 35% 30%, #2c3240 0%, #171a22 65%, #0d0f14 100%);
+      border: 2px solid #485266;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+    }
+    body.theme-studio .knob-cap { background: #161922; border-color: #2f3747; }
+    body.theme-studio .knob-pointer { background: #ff7b29; box-shadow: 0 0 6px rgba(255, 123, 41, 0.8); }
+    body.theme-studio .knob-val { color: #f4f7fc; }
+
     /* =========================================================================
-       THEME 5: ⚡ WINAMP CLASSIC (1999 2.x SKIN — 1-OP-1 GESTAPELDE VENSTERS)
+       THEME 5: ⚡ WINAMP CLASSIC (1999 2.x SKIN — 100% PUUR STAALBLAUW & NEON GROEN!)
        ========================================================================= */
     .winamp-titlebar,
     .winamp-subbar,
@@ -603,6 +918,36 @@
       --ivory: #a8b3c9;
       --ivory-hi: #dce3f2;
       --ivory-text: #101420;
+      --toolbar-bg: #1e2336;
+      --toolbar-border: #59627e;
+      --toolbar-text: #d6e0f5;
+      --surface-bar: #181c2b;
+      --surface-bar-border: #4e5878;
+      --surface-input: #000000;
+      --surface-input-border: #4e5878;
+      --surface-tuner-wrap: #141826;
+      --surface-tuner-scale: linear-gradient(90deg, #1b8c1f 0%, #c9b516 48%, #d96b14 100%);
+      --surface-tuner-end: transparent;
+      --surface-card: #000000;
+      --surface-card-border: #1e2740;
+      --surface-art: #090d17;
+      --surface-pill: #000000;
+      --surface-pill-border: #384260;
+      --surface-strip: #181c2b;
+      --surface-strip-border: #4c5675;
+      --surface-mini-btn: linear-gradient(180deg, #b8c2d6 0%, #7d89a3 55%, #5b6680 100%);
+      --surface-mini-btn-hover: linear-gradient(180deg, #cfd7e8 0%, #929eb8 55%, #6c7894 100%);
+      --surface-mini-btn-border: #4c5675;
+      --surface-drawer: #10131e;
+      --surface-box: #151926;
+      --surface-log: #000000;
+      --surface-log-text: #00e83a;
+      --surface-plaque: #000000;
+      --surface-vu-housing: #141824;
+      --surface-toast: #141826;
+      --surface-modal: linear-gradient(180deg, #252a3d 0%, #141826 100%);
+      --dot-off: #273047;
+      --text-sub: #7d8ea8;
       background:
         radial-gradient(circle at 50% 0%, #1c2238 0%, #0d101b 65%, #060810 100%);
     }
@@ -1177,23 +1522,58 @@
     }
 
     /* =========================================================================
-       THEME 6: 🚂 TREINSTATION (VICTORIAANS SPOORWEGSTATION + LIVE KLOK + KOLKENDE STOOM)
+       THEME 6: 🚂 TREINSTATION — CENTRALE KLOK HUB (VICTORIAANS GIETIJZER & NACHTBLAUW, ZERO BRUIN!)
+       Grote verlichte stationsklok centraal in het midden, met Spoor 1 (Radio), Spoor 2 (Spotify),
+       Stoomdruk-manometer en Spoorwissel-meter symmetrisch eromheen!
        ========================================================================= */
     .station-steam-canvas,
     .station-clock-banner { display: none; }
 
     body.theme-station {
       --brass: #d9b672;
-      --brass-bright: #fff1cc;
-      --brass-dim: #8a6e3e;
+      --brass-bright: #fff4d6;
+      --brass-dim: #738ca6;
       --amber: #ffcf66;
       --amber-glow: rgba(255, 200, 90, 0.55);
-      --ivory: #ebe0c8;
-      --ivory-hi: #fff8e8;
-      --ivory-text: #1c1610;
-      background-color: #0e1622;
+      --ivory: #ebe3d0;
+      --ivory-hi: #fffaf0;
+      --ivory-text: #101a28;
+      --toolbar-bg: rgba(12, 22, 36, 0.86);
+      --toolbar-border: rgba(217, 182, 114, 0.55);
+      --toolbar-text: #f5e9ce;
+      --surface-bar: rgba(10, 18, 30, 0.9);
+      --surface-bar-border: rgba(140, 170, 202, 0.45);
+      --surface-input: #08101c;
+      --surface-input-border: rgba(217, 182, 114, 0.52);
+      --surface-tuner-wrap: rgba(9, 16, 28, 0.9);
+      --surface-tuner-scale: linear-gradient(180deg, #0b1422 0%, #15253c 50%, #08101c 100%);
+      --surface-tuner-end: rgba(8, 15, 26, 0.9);
+      --surface-card: linear-gradient(180deg, #131f31 0%, #0e1828 49%, #09101c 50%, #0d1626 100%);
+      --surface-card-border: rgba(140, 170, 202, 0.42);
+      --surface-art: linear-gradient(135deg, #1b2c44, #0b1320);
+      --surface-pill: rgba(9, 17, 29, 0.88);
+      --surface-pill-border: rgba(140, 170, 202, 0.4);
+      --surface-strip: rgba(10, 18, 30, 0.88);
+      --surface-strip-border: rgba(140, 170, 202, 0.4);
+      --surface-mini-btn: rgba(20, 34, 54, 0.88);
+      --surface-mini-btn-hover: rgba(34, 56, 86, 0.94);
+      --surface-mini-btn-border: rgba(217, 182, 114, 0.5);
+      --surface-drawer: rgba(9, 16, 27, 0.94);
+      --surface-box: rgba(18, 30, 48, 0.72);
+      --surface-log: #070e18;
+      --surface-log-text: #d6e4f5;
+      --surface-plaque: linear-gradient(180deg, rgba(16, 26, 42, 0.92), rgba(9, 16, 28, 0.95));
+      --surface-vu-housing: linear-gradient(180deg, rgba(18, 30, 48, 0.92), rgba(10, 18, 30, 0.96));
+      --surface-toast: #0e1a2b;
+      --surface-modal: linear-gradient(180deg, #162438 0%, #0b1320 100%);
+      --dot-off: #273952;
+      --btn-grad: linear-gradient(180deg, #f8f1e0 0%, #d8c8a2 55%, #b29d70 100%);
+      --btn-border: #d9b672;
+      --btn-shadow-lip: #26354a;
+      --text-sub: rgba(214, 228, 245, 0.76);
+      background-color: #0b1320;
       background-image:
-        radial-gradient(ellipse at 50% 48%, rgba(10, 16, 28, 0.22) 0%, rgba(8, 13, 22, 0.58) 100%),
+        radial-gradient(ellipse at 50% 48%, rgba(8, 16, 28, 0.24) 0%, rgba(6, 12, 22, 0.62) 100%),
         url("station-bg.jpg");
       background-position: center center;
       background-size: cover;
@@ -1201,7 +1581,6 @@
       background-attachment: fixed;
     }
 
-    /* Real live billowing & churning volumetric steam canvas behind the cabinet */
     body.theme-station .station-steam-canvas {
       display: block;
       position: fixed;
@@ -1211,255 +1590,815 @@
       pointer-events: none;
       z-index: 1;
     }
-
     body.theme-station .top-toolbar,
-    body.theme-station .cabinet {
-      position: relative;
-      z-index: 2;
-    }
-
+    body.theme-station .cabinet { position: relative; z-index: 2; }
+    body.theme-station .top-toolbar { max-width: 900px; }
     body.theme-station .top-toolbar .theme-chip,
-    body.theme-station .top-toolbar .theme-select {
-      background: rgba(16, 24, 38, 0.8);
-      border: 1px solid rgba(217, 182, 114, 0.55);
-      color: #f5e6c4;
-      backdrop-filter: blur(8px);
-    }
-    body.theme-station .top-toolbar .theme-select option {
-      background: #101826;
-      color: #fff1cc;
-    }
-    body.theme-station .top-toolbar .theme-chip.active {
-      background: linear-gradient(180deg, #e2bf77 0%, #a8833e 100%);
-      color: #1a1207;
-      border-color: #fff0c4;
-      box-shadow: 0 0 14px rgba(255, 207, 102, 0.48);
-    }
+    body.theme-station .top-toolbar .theme-select { backdrop-filter: blur(8px); }
 
-    /* Translucent Wrought-Iron & Burnished Brass Station Departure Board Cabinet */
     body.theme-station .cabinet {
-      max-width: 720px;
-      border-radius: 34px 34px 16px 16px;
-      padding: 12px;
-      border: 3px solid #6b8199;
-      background:
-        linear-gradient(180deg, rgba(36, 52, 74, 0.86) 0%, rgba(18, 27, 42, 0.84) 40%, rgba(13, 19, 30, 0.88) 100%);
+      max-width: 900px;
+      border-radius: 28px 28px 16px 16px;
+      padding: 10px;
+      border: 3px solid #6b84a1;
+      background: linear-gradient(180deg, rgba(26, 42, 64, 0.84) 0%, rgba(12, 21, 35, 0.84) 45%, rgba(9, 15, 26, 0.88) 100%);
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
       box-shadow:
         0 28px 75px rgba(0, 0, 0, 0.78),
-        inset 0 2px 1px rgba(255, 232, 182, 0.35),
+        inset 0 2px 1px rgba(255, 236, 190, 0.3),
         inset 0 0 0 2px rgba(217, 182, 114, 0.42);
     }
 
-    body.theme-station .cabinet-inner {
-      border-radius: 24px 24px 11px 11px;
-      padding: 14px 16px 14px;
+    /* RADIAL CENTRAL-CLOCK HUB GRID: Big Victorian Clock dead-center surrounded by live station instruments! */
+    body.theme-station:not(.mini-mode) .cabinet-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px minmax(0, 1fr);
+      gap: 11px 14px;
+      align-items: stretch;
+      border-radius: 20px 20px 10px 10px;
+      padding: 14px 16px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 212, 128, 0.14) 0%, rgba(12, 19, 30, 0.82) 48%, rgba(10, 15, 24, 0.88) 100%);
-      border: 2px solid rgba(217, 182, 114, 0.55);
+        radial-gradient(circle at 50% 34%, rgba(255, 215, 130, 0.14) 0%, rgba(10, 18, 30, 0.78) 44%, rgba(8, 14, 24, 0.88) 100%);
+      border: 2px solid rgba(217, 182, 114, 0.52);
       box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.65);
     }
-
-    /* Big Illuminated Victorian Station Clock Arch at Top Center */
-    body.theme-station .station-clock-banner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 4px 10px 6px;
-      margin-bottom: -2px;
-      position: relative;
-      border-bottom: 1px solid rgba(217, 182, 114, 0.32);
+    body.theme-station:not(.mini-mode) .grille,
+    body.theme-station:not(.mini-mode) .dial-panel,
+    body.theme-station:not(.mini-mode) .now-playing-grid {
+      display: contents;
     }
-    body.theme-station .st-arch-wing {
-      flex: 1;
+
+    /* Row 1: Top Station Selector & Live Status Bar */
+    body.theme-station:not(.mini-mode) .station-bar {
+      grid-column: 1 / 2;
+      grid-row: 1;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    body.theme-station:not(.mini-mode) .dial-top {
+      grid-column: 2 / 4;
+      grid-row: 1;
+      margin: 0;
+      padding: 6px 12px;
+      background: rgba(10, 18, 30, 0.88);
+      border: 1.5px solid rgba(140, 170, 202, 0.42);
+      border-radius: 8px;
+      align-items: center;
+    }
+
+    /* DEAD-CENTER HERO: Giant 206x206 Illuminated Victorian Station Clock! */
+    body.theme-station .station-clock-banner {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      color: #e6c98e;
-      font-family: 'Montserrat', sans-serif;
+      justify-content: center;
+      padding: 6px 4px 2px;
+      margin: 0;
+      border: none;
     }
-    body.theme-station .st-iron-line {
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(145, 175, 205, 0.65), rgba(232, 196, 122, 0.9), rgba(145, 175, 205, 0.65), transparent);
+    body.theme-station:not(.mini-mode) .station-clock-banner {
+      grid-column: 2;
+      grid-row: 2 / 4;
+      align-self: center;
     }
-    body.theme-station .st-wing-label {
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #e8cfa0;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-      white-space: nowrap;
-    }
+    body.theme-station .st-arch-wing { display: none; }
     body.theme-station .station-clock-svg {
-      width: 146px;
-      height: 146px;
+      width: 204px;
+      height: 204px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 22px rgba(255, 208, 110, 0.6)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.78));
+      filter: drop-shadow(0 0 28px rgba(255, 212, 118, 0.65)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.85));
     }
 
-    body.theme-station .grille {
-      border-radius: 12px;
-      background-color: rgba(18, 28, 43, 0.78);
-      background-image:
-        repeating-linear-gradient(90deg, rgba(150, 180, 210, 0.14) 0px, rgba(150, 180, 210, 0.14) 1px, transparent 1px, transparent 16px),
-        linear-gradient(180deg, rgba(52, 74, 102, 0.35) 0%, rgba(16, 24, 38, 0.75) 100%);
-      border-color: rgba(138, 166, 194, 0.55);
-    }
-    body.theme-station .badge-plaque {
-      background: linear-gradient(180deg, rgba(18, 25, 38, 0.92), rgba(10, 15, 24, 0.96));
-      border-color: #d9b672;
-    }
-    body.theme-station .vu-housing {
-      border-color: #d9b672;
-      background: linear-gradient(180deg, #3c3222, #1f1910);
-    }
-    body.theme-station .vu-face {
-      background: radial-gradient(circle at 50% 50%, #1c2432 0%, #0d131d 100%);
-    }
-    body.theme-station .vu-label {
-      color: #f2d48f;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    }
-    body.theme-hifi .vu-face {
-      background: #04101a;
-      box-shadow: inset 0 0 14px rgba(56, 226, 255, 0.2);
-    }
-    body.theme-hifi .vu-label {
-      color: #6ce5ff;
-      text-shadow: 0 0 6px rgba(108, 229, 255, 0.6);
-    }
-    body.theme-studio .vu-face {
-      background: #090b0f;
-      box-shadow: inset 0 0 12px rgba(245, 185, 66, 0.12);
-    }
-    body.theme-studio .vu-label {
-      color: #f5b942;
-    }
-    body.theme-jukebox .vu-face {
-      background: radial-gradient(ellipse at 50% 100%, #2a0d2e 0%, #11051a 68%, #07020c 100%);
-      box-shadow: inset 0 0 16px rgba(255, 42, 109, 0.35);
-    }
-    body.theme-jukebox .vu-label {
-      color: #ffe588;
-      text-shadow: 0 0 8px rgba(255, 174, 0, 0.8);
-    }
-
-    /* Solari Split-Flap Departure Board styling */
-    body.theme-station .station-bar {
-      background: rgba(11, 17, 27, 0.88);
-      border-color: rgba(217, 182, 114, 0.45);
-    }
-    body.theme-station .station-select-front {
-      background: #0a101a;
-      color: #ffe7a8;
-      border-color: rgba(217, 182, 114, 0.55);
-    }
-    body.theme-station .dial-panel {
-      background: linear-gradient(180deg, rgba(10, 16, 26, 0.92) 0%, rgba(7, 11, 19, 0.95) 100%);
-      border-color: rgba(145, 172, 199, 0.5);
-      box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.85), inset 0 0 32px rgba(255, 200, 95, 0.08);
+    /* Center Below Clock (Row 4 Col 2): Digital Split-Flap Time + Active Source Plate */
+    body.theme-station:not(.mini-mode) .clock-row {
+      grid-column: 2;
+      grid-row: 4;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #101b2c 0%, #09111d 100%);
+      border: 1.5px solid rgba(217, 182, 114, 0.55);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
     }
     body.theme-station .clock {
-      color: #ffe194;
-      text-shadow: 0 0 14px rgba(255, 205, 95, 0.55);
+      font-size: 1.65rem;
+      color: #ffe394;
+      text-shadow: 0 0 14px rgba(255, 205, 95, 0.6);
     }
-    body.theme-station .tuner-scale {
-      background: linear-gradient(180deg, #0b111c 0%, #152133 50%, #090e17 100%);
-      border-color: rgba(217, 182, 114, 0.45);
+
+    /* LEFT WING (Col 1): Spoor 1 Radio Card + Antique Brass Steam Manometer */
+    body.theme-station:not(.mini-mode) #cardRadio {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: stretch;
     }
-    body.theme-station .np-card {
-      position: relative;
-      background: linear-gradient(180deg, #121a28 0%, #0e1521 49%, #090e17 50%, #0d1420 100%);
-      border-color: rgba(132, 158, 186, 0.35);
+    body.theme-station:not(.mini-mode) .vu-housing {
+      grid-column: 1;
+      grid-row: 3 / 5;
+      width: 100%;
+      max-width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(217, 182, 114, 0.55);
+      justify-content: center;
     }
+    body.theme-station .vu-face {
+      height: 110px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 50% 50%, #1b283b 0%, #0c1422 100%);
+    }
+    body.theme-station .vu-label { color: #f5d896; margin-top: 2px; }
+
+    /* RIGHT WING (Col 3): Spoor 2 Spotify Card + Station Plaque + Track Switch Gauge */
+    body.theme-station:not(.mini-mode) #cardSpotify {
+      grid-column: 3;
+      grid-row: 2;
+      align-self: stretch;
+    }
+    body.theme-station:not(.mini-mode) .badge-plaque {
+      grid-column: 3;
+      grid-row: 3;
+      justify-content: center;
+      text-align: center;
+      border: 1.5px solid rgba(217, 182, 114, 0.55);
+      border-radius: 10px;
+    }
+    body.theme-station:not(.mini-mode) .tuner-wrap {
+      grid-column: 3;
+      grid-row: 4;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid rgba(140, 170, 202, 0.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    body.theme-station:not(.mini-mode) .tuner-scale { width: 100%; }
+
+    /* Full-width lower rows */
+    body.theme-station:not(.mini-mode) .status-bar {
+      grid-column: 1 / -1;
+      grid-row: 5;
+      margin-top: 0;
+      padding: 7px 12px;
+      background: rgba(9, 16, 28, 0.88);
+      border: 1px solid rgba(140, 170, 202, 0.36);
+      border-radius: 8px;
+    }
+    body.theme-station:not(.mini-mode) .deck {
+      grid-column: 1 / -1;
+      grid-row: 6;
+      background: rgba(11, 19, 32, 0.82);
+      border: 1.5px solid rgba(217, 182, 114, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    body.theme-station:not(.mini-mode) .quick-strip { grid-column: 1 / -1; grid-row: 7; }
+    body.theme-station:not(.mini-mode) .drawer      { grid-column: 1 / -1; grid-row: 8; }
+    body.theme-station:not(.mini-mode) .footer      { grid-column: 1 / -1; grid-row: 9; }
+
     body.theme-station .np-card.active-radio {
       border-color: #f0c25e;
-      background: linear-gradient(180deg, rgba(58, 44, 18, 0.72) 0%, rgba(34, 26, 12, 0.84) 49%, rgba(22, 17, 8, 0.88) 50%, rgba(30, 23, 10, 0.84) 100%);
-      box-shadow: 0 0 16px rgba(255, 196, 78, 0.2);
+      background: linear-gradient(180deg, rgba(28, 46, 72, 0.92) 0%, rgba(16, 28, 46, 0.94) 49%, rgba(10, 18, 32, 0.96) 50%, rgba(16, 26, 44, 0.94) 100%);
+      box-shadow: 0 0 18px rgba(255, 200, 88, 0.25);
     }
     body.theme-station .np-card.active-spotify {
       border-color: #46d97c;
-      background: linear-gradient(180deg, rgba(16, 48, 30, 0.74) 0%, rgba(11, 32, 20, 0.86) 49%, rgba(8, 22, 14, 0.9) 50%, rgba(11, 30, 19, 0.86) 100%);
+      background: linear-gradient(180deg, rgba(16, 52, 36, 0.88) 0%, rgba(10, 34, 24, 0.92) 49%, rgba(7, 22, 16, 0.95) 50%, rgba(10, 30, 22, 0.92) 100%);
     }
-
     body.theme-station .knob {
       background: radial-gradient(circle at 32% 28%, #e3c27d 0%, #997637 56%, #4a3615 100%);
       border-color: #f7dfa3;
     }
-    body.theme-station .knob-cap {
-      background: radial-gradient(circle at 35% 30%, #44536b, #1d2636);
-      border-color: #e8c987;
-    }
-    body.theme-station .btn {
-      background: linear-gradient(180deg, #f5e9cf 0%, #d4be8e 56%, #a68d58 100%);
-      border-color: #f7e4b5;
-      color: #1c150c;
-      box-shadow: 0 4px 0 #3f3119, 0 6px 14px rgba(0, 0, 0, 0.55);
-    }
-    body.theme-station .btn.btn-power {
-      background: linear-gradient(180deg, #4ade78 0%, #1d9e46 55%, #126b2e 100%);
-      color: #f6fff8;
-      border-color: #9bf5b7;
-      box-shadow: 0 4px 0 #0c451e, 0 6px 14px rgba(0, 0, 0, 0.55);
-    }
-    body.theme-station .btn.btn-power.is-on {
-      background: linear-gradient(180deg, #ff786b 0%, #cf382b 55%, #942117 100%);
-      color: #fff6ea;
-      border-color: #f5a69d;
-      box-shadow: 0 4px 0 #57120c, 0 0 16px rgba(207, 56, 43, 0.45);
-    }
-    body.theme-station .mini-btn {
-      background: rgba(18, 28, 44, 0.85);
-      border-color: rgba(217, 182, 114, 0.5);
-      color: #f5e6c4;
-    }
-    body.theme-station .drawer,
-    body.theme-station .box {
-      background: rgba(11, 17, 28, 0.9);
-      border-color: rgba(145, 172, 199, 0.4);
-    }
-    body.theme-station.mini-mode .station-clock-banner {
-      display: none !important;
-    }
+    body.theme-station .knob-cap { background: radial-gradient(circle at 35% 30%, #3d526e, #182538); border-color: #e8c987; }
+    body.theme-station.mini-mode .station-clock-banner { display: none !important; }
+    body.theme-station.mini-mode .cabinet-inner { display: flex; }
 
     /* =========================================================================
-       THEME 7: 🌑 ALLEEN KLOK (SUPER MINIMALISTISCH — PUUR ZWART + GROTE KLOK)
+       THEME 7: 🎧 DJ BOOTH — DUAL TURNTABLES (ALPHATHETA / PIONEER CLUB CONTROLLER)
+       Twee echt draaiende vinyl-draaitafels (Deck 1 = Radio, Deck 2 = Spotify),
+       bewegende verchroomde S-toonarmen + oplichtende naalden & live club-crossfader!
+       ========================================================================= */
+    .dj-stage { display: none; }
+
+    body.theme-dj {
+      --brass: #a8b2c2;
+      --brass-bright: #f4f7fb;
+      --brass-dim: #5d6675;
+      --amber: #ff8c1a;
+      --amber-glow: rgba(255, 140, 26, 0.52);
+      --ivory: #23262e;
+      --ivory-hi: #2f333e;
+      --ivory-text: #f2f5fa;
+      --toolbar-bg: rgba(18, 20, 25, 0.94);
+      --toolbar-border: #323744;
+      --toolbar-text: #cfd6e3;
+      --surface-bar: #16181d;
+      --surface-bar-border: #2c313c;
+      --surface-input: #0e1014;
+      --surface-input-border: #363c4a;
+      --surface-tuner-wrap: #101217;
+      --surface-tuner-scale: #181b22;
+      --surface-tuner-end: #0d0f13;
+      --surface-card: #13151a;
+      --surface-card-border: #2a2f3a;
+      --surface-art: #1a1d24;
+      --surface-pill: #121419;
+      --surface-pill-border: #2c313d;
+      --surface-strip: #14161b;
+      --surface-strip-border: #292e3a;
+      --surface-mini-btn: #1e2129;
+      --surface-mini-btn-hover: #292e39;
+      --surface-mini-btn-border: #3b4252;
+      --surface-drawer: #111318;
+      --surface-box: #161920;
+      --surface-log: #0b0d11;
+      --surface-log-text: #cfd6e3;
+      --surface-plaque: transparent;
+      --surface-vu-housing: #0d0f13;
+      --surface-toast: #181b22;
+      --surface-modal: linear-gradient(180deg, #1d2028 0%, #12141a 100%);
+      --dot-off: #2c313c;
+      --btn-grad: linear-gradient(180deg, #272b34 0%, #1a1d24 100%);
+      --btn-border: #3c4352;
+      --btn-shadow-lip: #0a0c10;
+      --text-sub: #8f98a8;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 140, 26, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 0%, rgba(29, 185, 84, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 40%, #1a1d24 0%, #0b0d11 65%, #050608 100%);
+    }
+
+    body.theme-dj .top-toolbar { max-width: 940px; }
+    body.theme-dj .cabinet {
+      max-width: 940px;
+      border-radius: 16px;
+      padding: 8px;
+      border: 2px solid #2f3440;
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 4px),
+        linear-gradient(180deg, #23262d 0%, #17191e 50%, #111317 100%);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.92),
+        inset 0 1px 0 rgba(255,255,255,0.14),
+        inset 0 -2px 6px rgba(0,0,0,0.8);
+    }
+    body.theme-dj .cabinet-inner {
+      border-radius: 11px;
+      padding: 14px 16px;
+      gap: 11px;
+      background:
+        radial-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(180deg, #1d2026 0%, #15171c 100%);
+      background-size: 5px 5px, 100% 100%;
+      border: 1px solid #2c313d;
+      box-shadow: inset 0 2px 18px rgba(0,0,0,0.75);
+    }
+
+    /* Compact Club Controller Header Strip */
+    body.theme-dj .grille {
+      height: 76px;
+      border-radius: 8px;
+      padding: 6px 14px;
+      background: #101216;
+      background-image: none;
+      border: 1px solid #2a2f3b;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.85);
+    }
+    body.theme-dj .badge-plaque { border: none; box-shadow: none; padding: 0; }
+    body.theme-dj .badge-plaque .brand {
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      color: #f4f7fb;
+      text-shadow: none;
+    }
+    body.theme-dj .badge-plaque .sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #ff8c1a;
+    }
+    body.theme-dj .vu-housing {
+      width: 280px;
+      max-width: 54%;
+      border: 1px solid #2d3340;
+      border-radius: 5px;
+      padding: 4px 6px 3px;
+      box-shadow: none;
+    }
+    body.theme-dj .vu-face { height: 50px; background: #090b0e; border-radius: 3px; box-shadow: none; }
+    body.theme-dj .vu-label { font-family: 'JetBrains Mono', monospace; color: #ff8c1a; font-size: 0.54rem; }
+
+    /* DJ BOOTH 3-COLUMN CONTROLLER STAGE (DECK 1 RADIO | CENTER MIXER | DECK 2 SPOTIFY) */
+    body.theme-dj:not(.mini-mode) .dj-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 216px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .dj-deck {
+      background: linear-gradient(180deg, #1b1e24 0%, #13151a 100%);
+      border: 1.5px solid #2c313d;
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 22px rgba(0,0,0,0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dj-deck.dj-deck-radio.is-live {
+      border-color: rgba(255, 140, 26, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255,175,80,0.16), 0 0 26px rgba(255, 140, 26, 0.2);
+    }
+    .dj-deck.dj-deck-spotify.is-live {
+      border-color: rgba(30, 227, 102, 0.72);
+      box-shadow: inset 0 1px 0 rgba(80,255,145,0.16), 0 0 26px rgba(30, 227, 102, 0.2);
+    }
+    .dj-deck-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #8f98a8;
+    }
+    .dj-deck-num {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #5b6372;
+      line-height: 1;
+    }
+    .dj-deck-radio.is-live .dj-deck-num,
+    .dj-deck-radio.is-live .dj-deck-tag { color: #ff8c1a; text-shadow: 0 0 10px rgba(255,140,26,0.65); }
+    .dj-deck-spotify.is-live .dj-deck-num,
+    .dj-deck-spotify.is-live .dj-deck-tag { color: #1ee366; text-shadow: 0 0 10px rgba(30,227,102,0.65); }
+
+    /* Spinning Vinyl Platter + LED Jog Ring + Articulated S-Tonearm! */
+    .dj-turntable-wrap {
+      position: relative;
+      width: 214px;
+      height: 214px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .dj-platter-well {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      padding: 6px;
+      background: radial-gradient(circle, #090b0e 60%, #242830 100%);
+      border: 2.5px solid #353b48;
+      box-shadow:
+        0 10px 24px rgba(0,0,0,0.8),
+        inset 0 0 14px rgba(0,0,0,0.95);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dj-deck-radio.is-live .dj-platter-well {
+      border-color: #ff8c1a;
+      box-shadow: 0 0 22px rgba(255, 140, 26, 0.55), 0 10px 24px rgba(0,0,0,0.8), inset 0 0 12px rgba(255,140,26,0.3);
+    }
+    .dj-deck-spotify.is-live .dj-platter-well {
+      border-color: #1ee366;
+      box-shadow: 0 0 22px rgba(30, 227, 102, 0.55), 0 10px 24px rgba(0,0,0,0.8), inset 0 0 12px rgba(30,227,102,0.3);
+    }
+
+    .dj-vinyl {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-radial-gradient(circle at 50% 50%, #101216 0px, #101216 2px, #1b1e25 2.5px, #0d0f13 4px),
+        conic-gradient(from 25deg, rgba(255,255,255,0.12) 0deg, transparent 42deg, transparent 155deg, rgba(255,255,255,0.1) 195deg, transparent 235deg, transparent 360deg);
+      border: 2px dashed rgba(190, 205, 225, 0.22);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.9);
+      animation: djVinylSpin 2.6s linear infinite;
+      animation-play-state: paused;
+    }
+    .dj-deck.is-spinning .dj-vinyl { animation-play-state: running; }
+    @keyframes djVinylSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .dj-vinyl-label {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      border: 2.5px solid #2b303a;
+      box-shadow: 0 0 0 2px #0a0c10, inset 0 0 8px rgba(0,0,0,0.55);
+    }
+    .dj-vinyl-label.radio-lbl { background: radial-gradient(circle at 35% 30%, #ff9d33, #cc4e00 68%, #5e2000 100%); }
+    .dj-vinyl-label.spotify-lbl { background: radial-gradient(circle at 35% 30%, #2ef07a, #128c3e 68%, #07401c 100%); }
+    .dj-vinyl-label img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .dj-vinyl-label span { position: relative; z-index: 1; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+    .dj-spindle {
+      position: absolute;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #8c96a8 65%, #303642 100%);
+      border: 1.5px solid #12141a;
+      z-index: 3;
+    }
+
+    /* Articulated Brushed-Chrome S-Tonearm & Glowing Stylus Needle! */
+    .dj-tonearm-svg {
+      position: absolute;
+      top: -6px;
+      width: 104px;
+      height: 196px;
+      pointer-events: none;
+      z-index: 6;
+      overflow: visible;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.75));
+    }
+    .dj-tonearm-svg.arm-left  { right: -10px; }
+    .dj-tonearm-svg.arm-right { left: -10px; }
+    .dj-arm-pivot {
+      transition: transform 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .dj-stylus-glow {
+      opacity: 0.22;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .dj-deck.is-live .dj-stylus-glow {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    /* Pioneer DDJ-FLX2 Club CUE / PLAY + 2x4 Performance Pads */
+    .dj-pad-section {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .dj-cue-play {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+    }
+    .dj-round-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid #ff8c1a;
+      background: radial-gradient(circle at 35% 30%, #2b2f38, #14161c);
+      color: #f4f7fb;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(255, 140, 26, 0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: transform 0.08s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .dj-round-btn:hover { filter: brightness(1.18); }
+    .dj-round-btn:active { transform: scale(0.94); }
+    .dj-round-btn.play-ring {
+      border-color: #1ee366;
+      font-size: 0.72rem;
+      box-shadow: 0 0 10px rgba(30, 227, 102, 0.32);
+    }
+    .dj-deck.is-live .dj-round-btn.play-ring {
+      background: radial-gradient(circle at 35% 30%, #25a852, #0d4a22);
+      box-shadow: 0 0 16px rgba(30, 227, 102, 0.75);
+    }
+    .dj-pads-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .dj-pad {
+      height: 22px;
+      border-radius: 4px;
+      background: #171a20;
+      border: 1.5px solid rgba(255, 140, 26, 0.65);
+      box-shadow: inset 0 0 6px rgba(255, 140, 26, 0.12), 0 0 6px rgba(255, 140, 26, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.44rem;
+      font-weight: 700;
+      color: rgba(255, 195, 130, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.04em;
+    }
+    .dj-deck.is-live .dj-pad {
+      border-color: #ff8c1a;
+      box-shadow: inset 0 0 8px rgba(255, 140, 26, 0.25), 0 0 9px rgba(255, 140, 26, 0.28);
+    }
+    .dj-deck-spotify.is-live .dj-pad {
+      border-color: #1ee366;
+      color: rgba(160, 255, 195, 0.85);
+      box-shadow: inset 0 0 8px rgba(30, 227, 102, 0.24), 0 0 9px rgba(30, 227, 102, 0.26);
+    }
+
+    /* Center Mixer Section (DDJ-FLX2 EQ Knobs + Twin Live Channel Faders + Smart Fader + Live Crossfader!) */
+    .dj-mixer-center {
+      background: linear-gradient(180deg, #171a20 0%, #101217 100%);
+      border: 1.5px solid #2b303c;
+      border-radius: 12px;
+      padding: 10px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: inset 0 2px 14px rgba(0,0,0,0.7);
+    }
+    .dj-mixer-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #d6dde8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dj-eq-matrix {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px 4px;
+      align-items: center;
+      justify-items: center;
+    }
+    .dj-mini-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #3f4552 0%, #1d2028 65%, #0c0e12 100%);
+      border: 1.5px solid #525a6a;
+      position: relative;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.75);
+    }
+    .dj-mini-knob::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 50%;
+      width: 2px; height: 8px;
+      margin-left: -1px;
+      background: #ffffff;
+      border-radius: 1px;
+    }
+    .dj-eq-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #7d8798;
+      text-align: center;
+    }
+    .dj-cue-led-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dj-ch-led {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.54rem;
+      font-weight: 800;
+      border: 1.5px solid #484f5e;
+      color: #7d8798;
+      background: #12141a;
+    }
+    .dj-ch-led.lit-orange { border-color: #ff8c1a; color: #ffba66; box-shadow: 0 0 8px rgba(255,140,26,0.45); }
+    .dj-ch-led.lit-green  { border-color: #1ee366; color: #8affb3; box-shadow: 0 0 8px rgba(30,227,102,0.45); }
+
+    /* Live Vertical Twin Channel Faders + Smart Fader Center Button */
+    .dj-faders-area {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      justify-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+    }
+    .dj-vfader-track {
+      position: relative;
+      width: 28px;
+      height: 84px;
+      border-radius: 4px;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 8px, rgba(160,175,200,0.22) 8px 9px),
+        linear-gradient(90deg, transparent 43%, #060709 43%, #060709 57%, transparent 57%);
+    }
+    .dj-vfader-cap {
+      position: absolute;
+      left: 50%;
+      bottom: 42%;
+      transform: translate(-50%, 50%);
+      width: 24px;
+      height: 13px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #3c4250 0%, #171a21 48%, #2e333f 52%, #12141a 100%);
+      border: 1px solid #667085;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.85);
+      transition: bottom 0.14s linear;
+    }
+    .dj-vfader-cap::after {
+      content: "";
+      position: absolute;
+      left: 3px; right: 3px; top: 50%;
+      height: 1.5px; margin-top: -0.75px;
+      background: #ffffff;
+    }
+    .dj-smart-fader-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ff8c1a;
+      background: radial-gradient(circle at 35% 30%, #2d2620, #141210);
+      color: #ffba66;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.44rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 140, 26, 0.35);
+    }
+    .dj-smart-fader-btn.is-auto {
+      background: radial-gradient(circle at 35% 30%, #ff8c1a, #9e4500);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 140, 26, 0.8);
+    }
+
+    /* Live Horizontal Club Crossfader */
+    .dj-xfader-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px 6px 2px;
+      background: #0d0f13;
+      border: 1px solid #262c38;
+      border-radius: 6px;
+    }
+    .dj-xfader-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .dj-xfader-track {
+      position: relative;
+      height: 22px;
+      border-radius: 3px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 12px, rgba(160,175,200,0.22) 12px 13px),
+        linear-gradient(180deg, transparent 42%, #050608 42%, #050608 58%, transparent 58%);
+    }
+    .dj-xfader-glow {
+      position: absolute;
+      top: 50%; left: 6%; right: 6%;
+      height: 2px; margin-top: -1px;
+      background: linear-gradient(90deg, #ff8c1a, #ffffff, #1ee366);
+      opacity: 0.55;
+      border-radius: 2px;
+    }
+    .dj-xfader-thumb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 22px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #3c4250 0%, #171a21 48%, #2e333f 52%, #12141a 100%);
+      border: 1px solid #79849b;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.9);
+      transition: left 0.12s linear;
+    }
+    .dj-xfader-thumb::after {
+      content: "";
+      position: absolute;
+      top: 3px; bottom: 3px; left: 50%;
+      width: 2px; margin-left: -1px;
+      background: #ff8c1a;
+      box-shadow: 0 0 6px #ff8c1a;
+    }
+
+    /* DJ Booth OLED Info Panel & Controls */
+    body.theme-dj .dial-panel {
+      background: #0e1015;
+      border: 1.5px solid #282e3a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: inset 0 2px 14px rgba(0,0,0,0.85);
+    }
+    body.theme-dj:not(.mini-mode) .tuner-wrap { display: none; }
+    body.theme-dj .clock-row {
+      justify-content: space-between;
+      margin: 2px 0 8px;
+      padding: 5px 10px;
+      background: #14171e;
+      border: 1px solid #262c38;
+      border-radius: 6px;
+    }
+    body.theme-dj .clock { font-size: 1.65rem; color: #f4f7fb; text-shadow: 0 0 12px rgba(255, 140, 26, 0.35); }
+    body.theme-dj .source-tag.is-radio { background: rgba(255, 140, 26, 0.2); border-color: #ff8c1a; color: #ffc17a; }
+    body.theme-dj .source-tag.is-spotify { background: rgba(30, 227, 102, 0.18); border-color: #1ee366; color: #9affbe; }
+    body.theme-dj .np-card.active-radio { border-color: #ff8c1a; background: rgba(255, 140, 26, 0.1); }
+    body.theme-dj .np-card.active-spotify { border-color: #1ee366; background: rgba(30, 227, 102, 0.1); }
+    body.theme-dj .btn {
+      border-radius: 6px;
+      border: 1.5px solid #3c4352;
+      color: #f2f5fa;
+      box-shadow: 0 3px 0 #090b0f, 0 5px 12px rgba(0,0,0,0.55);
+    }
+    body.theme-dj .btn.active-mode {
+      outline: none;
+      border-color: #ff8c1a;
+      color: #ffd099;
+      box-shadow: 0 3px 0 #5c2a00, 0 0 14px rgba(255, 140, 26, 0.45);
+    }
+    body.theme-dj .knob {
+      background: radial-gradient(circle at 32% 28%, #3c4250 0%, #1d2028 60%, #0d0f13 100%);
+      border: 2px solid #555e70;
+    }
+    body.theme-dj .knob-cap { background: #161920; border-color: #363d4d; }
+    body.theme-dj .knob-pointer { background: #ff8c1a; box-shadow: 0 0 6px #ff8c1a; }
+
+    /* =========================================================================
+       STANDALONE DISPLAY MODE: 🕒 ALLEEN KLOK (PUUR ZWART + GROTE KLOK, LOS KNOPJE BOVENAAN!)
        ========================================================================= */
     .zen-exit-btn { display: none; }
 
-    body.theme-zen {
+    body.zen-mode {
       background: #000000 !important;
+      background-image: none !important;
       padding: 0 !important;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
     }
-    body.theme-zen .top-toolbar,
-    body.theme-zen .jukebox-bulbs,
-    body.theme-zen .winamp-titlebar,
-    body.theme-zen .winamp-subbar,
-    body.theme-zen .station-clock-banner,
-    body.theme-zen .station-steam-canvas,
-    body.theme-zen .grille,
-    body.theme-zen .station-bar,
-    body.theme-zen .dial-top,
-    body.theme-zen .tuner-wrap,
-    body.theme-zen .now-playing-grid,
-    body.theme-zen .status-bar,
-    body.theme-zen .deck,
-    body.theme-zen .quick-strip,
-    body.theme-zen .drawer,
-    body.theme-zen .footer {
+    body.zen-mode .top-toolbar,
+    body.zen-mode .jukebox-bulbs,
+    body.zen-mode .winamp-titlebar,
+    body.zen-mode .winamp-subbar,
+    body.zen-mode .station-clock-banner,
+    body.zen-mode .station-steam-canvas,
+    body.zen-mode .dj-stage,
+    body.zen-mode .grille,
+    body.zen-mode .station-bar,
+    body.zen-mode .dial-top,
+    body.zen-mode .tuner-wrap,
+    body.zen-mode .now-playing-grid,
+    body.zen-mode .status-bar,
+    body.zen-mode .deck,
+    body.zen-mode .quick-strip,
+    body.zen-mode .drawer,
+    body.zen-mode .footer {
       display: none !important;
     }
-    body.theme-zen .cabinet,
-    body.theme-zen .cabinet-inner,
-    body.theme-zen .dial-panel {
+    body.zen-mode .cabinet,
+    body.zen-mode .cabinet-inner,
+    body.zen-mode .dial-panel {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
@@ -1470,10 +2409,10 @@
       width: 100% !important;
       border-radius: 0 !important;
     }
-    body.theme-zen .cabinet::before {
+    body.zen-mode .cabinet::before {
       display: none !important;
     }
-    body.theme-zen .clock-row {
+    body.zen-mode .clock-row {
       display: flex !important;
       flex-direction: column;
       align-items: center;
@@ -1483,18 +2422,19 @@
       padding: 24px !important;
       background: transparent !important;
       border: none !important;
+      box-shadow: none !important;
       min-height: 100vh;
     }
-    body.theme-zen .clock {
+    body.zen-mode .clock {
       font-family: 'JetBrains Mono', monospace;
       font-size: clamp(4.2rem, 16vw, 11.5rem) !important;
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1;
-      color: #f0f0f0;
-      text-shadow: 0 0 28px rgba(255, 255, 255, 0.09);
+      color: #f0f0f0 !important;
+      text-shadow: 0 0 28px rgba(255, 255, 255, 0.09) !important;
     }
-    body.theme-zen .source-tag {
+    body.zen-mode .source-tag {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
@@ -1504,15 +2444,15 @@
       font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.28) !important;
     }
-    body.theme-zen .source-tag.is-radio {
-      color: rgba(180, 220, 195, 0.42);
+    body.zen-mode .source-tag.is-radio {
+      color: rgba(180, 220, 195, 0.45) !important;
     }
-    body.theme-zen .source-tag.is-spotify {
-      color: rgba(95, 215, 140, 0.48);
+    body.zen-mode .source-tag.is-spotify {
+      color: rgba(95, 215, 140, 0.5) !important;
     }
-    body.theme-zen .zen-exit-btn {
+    body.zen-mode .zen-exit-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1525,16 +2465,16 @@
       border-radius: 50%;
       border: 1px solid transparent;
       background: transparent;
-      color: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.24);
       font-size: 1rem;
       line-height: 1;
       cursor: pointer;
       transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    body.theme-zen .zen-exit-btn:hover {
-      color: rgba(255, 255, 255, 0.85);
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.06);
+    body.zen-mode .zen-exit-btn:hover {
+      color: rgba(255, 255, 255, 0.88);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     /* =========================================================================
@@ -1634,11 +2574,11 @@
     }
 
     .badge-plaque {
-      background: linear-gradient(180deg, #2a1b12, #170e09);
+      background: var(--surface-plaque);
       border: 2px solid var(--brass);
       border-radius: 8px;
       padding: 8px 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,235,190,0.25);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.16);
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -1661,7 +2601,7 @@
       width: 220px;
       max-width: 46%;
       border-radius: 9px;
-      background: linear-gradient(180deg, #2a1d11 0%, #1a110a 100%);
+      background: var(--surface-vu-housing);
       border: 2px solid var(--brass);
       padding: 5px 5px 4px;
       box-shadow: 0 5px 15px rgba(0,0,0,0.6), inset 0 2px 6px rgba(0,0,0,0.8);
@@ -1699,9 +2639,9 @@
       gap: 10px;
       padding: 8px 12px;
       border-radius: 10px;
-      background: linear-gradient(180deg, #22150d 0%, #180f09 100%);
-      border: 1.5px solid rgba(200, 168, 107, 0.35);
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+      background: var(--surface-bar);
+      border: 1.5px solid var(--surface-bar-border);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.55);
     }
     .station-bar-label {
       font-size: 0.68rem;
@@ -1718,8 +2658,8 @@
       font-weight: 700;
       padding: 7px 10px;
       border-radius: 7px;
-      border: 1px solid rgba(200, 168, 107, 0.5);
-      background: #140c08;
+      border: 1px solid var(--surface-input-border);
+      background: var(--surface-input);
       color: var(--brass-bright);
       outline: none;
       cursor: pointer;
@@ -1756,14 +2696,14 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 215, 130, 0.07);
-      border: 1px solid rgba(200, 168, 107, 0.25);
+      background: var(--surface-pill);
+      border: 1px solid var(--surface-pill-border);
       color: var(--brass);
     }
 
     .dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: #4b2b20;
+      background: var(--dot-off);
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
       flex-shrink: 0;
     }
@@ -1830,7 +2770,7 @@
     }
 
     .tuner-wrap {
-      background: #100a07;
+      background: var(--surface-tuner-wrap);
       border: 1.5px solid var(--brass-dim);
       border-radius: 8px;
       padding: 10px 14px 8px;
@@ -1845,15 +2785,15 @@
       justify-content: space-between;
       padding: 0 8px;
       border-radius: 5px;
-      background: linear-gradient(180deg, #2d1f15 0%, #1f140d 100%);
-      border: 1px solid rgba(200, 168, 107, 0.4);
+      background: var(--surface-tuner-scale);
+      border: 1px solid var(--surface-bar-border);
     }
     .tuner-ticks {
       position: absolute;
       inset: 0;
       background: repeating-linear-gradient(
         90deg, transparent 0px, transparent 14px,
-        rgba(245, 219, 156, 0.25) 14px, rgba(245, 219, 156, 0.25) 15px
+        rgba(245, 245, 245, 0.18) 14px, rgba(245, 245, 245, 0.18) 15px
       );
       pointer-events: none;
     }
@@ -1865,7 +2805,7 @@
       letter-spacing: 0.11em;
       padding: 2px 7px;
       border-radius: 4px;
-      background: rgba(16, 10, 7, 0.72);
+      background: var(--surface-tuner-end);
       text-transform: uppercase;
     }
     .tuner-end.radio { color: var(--amber); }
@@ -1899,8 +2839,8 @@
       margin-top: 10px;
     }
     .np-card {
-      background: rgba(255, 215, 140, 0.04);
-      border: 1px solid rgba(200, 168, 107, 0.2);
+      background: var(--surface-card);
+      border: 1px solid var(--surface-card-border);
       border-radius: 8px;
       padding: 8px 10px;
       display: flex;
@@ -1915,8 +2855,8 @@
 
     .np-art {
       width: 44px; height: 44px; border-radius: 6px; flex-shrink: 0;
-      background: linear-gradient(135deg, #4b2d18, #22140b);
-      border: 1px solid rgba(200, 168, 107, 0.3);
+      background: var(--surface-art);
+      border: 1px solid var(--surface-card-border);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.15rem; overflow: hidden;
     }
@@ -1932,7 +2872,7 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
     }
     .np-sub {
-      font-size: 0.7rem; color: rgba(245, 219, 156, 0.7);
+      font-size: 0.7rem; color: var(--text-sub);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
@@ -2005,7 +2945,7 @@
       font-size: 0.76rem; font-weight: 600; color: var(--brass-bright);
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 6px; padding-top: 8px;
-      border-top: 1px solid rgba(200, 168, 107, 0.18);
+      border-top: 1px solid var(--surface-card-border);
     }
     .status-bar .mono { font-family: 'JetBrains Mono', monospace; color: var(--amber); }
 
@@ -2041,15 +2981,15 @@
     .buttons-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .btn {
       font-family: inherit; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em;
-      padding: 11px 14px; border-radius: 8px; border: 2px solid #967747;
-      background: linear-gradient(180deg, var(--ivory-hi) 0%, var(--ivory) 55%, #c7b281 100%);
+      padding: 11px 14px; border-radius: 8px; border: 2px solid var(--btn-border);
+      background: var(--btn-grad);
       color: var(--ivory-text); cursor: pointer;
-      box-shadow: 0 4px 0 #5b4322, 0 6px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.7);
+      box-shadow: 0 4px 0 var(--btn-shadow-lip), 0 6px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .btn:hover { filter: brightness(1.06); }
-    .btn:active, .btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #5b4322, 0 2px 6px rgba(0,0,0,0.45); }
+    .btn:active, .btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-shadow-lip), 0 2px 6px rgba(0,0,0,0.45); }
     .btn.btn-power {
       background: linear-gradient(180deg, #52e37d 0%, #24ad4f 55%, #197f39 100%);
       color: #fff6ea; border-color: #9bf5b7; box-shadow: 0 4px 0 #104f24, 0 6px 12px rgba(0,0,0,0.45);
@@ -2068,20 +3008,20 @@
     .quick-strip {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 8px; padding: 8px 12px; border-radius: 9px;
-      background: rgba(18, 11, 7, 0.55);
-      border: 1px solid rgba(200, 168, 107, 0.25);
+      background: var(--surface-strip);
+      border: 1px solid var(--surface-strip-border);
     }
     .quick-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; }
 
     .mini-btn {
       font-family: inherit; font-size: 0.72rem; font-weight: 700;
       padding: 6px 10px; border-radius: 6px;
-      border: 1px solid rgba(200, 168, 107, 0.45);
-      background: rgba(200, 168, 107, 0.14);
+      border: 1px solid var(--surface-mini-btn-border);
+      background: var(--surface-mini-btn);
       color: var(--brass-bright); cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
-    .mini-btn:hover { background: rgba(200, 168, 107, 0.26); border-color: var(--brass-bright); }
+    .mini-btn:hover { background: var(--surface-mini-btn-hover); border-color: var(--brass-bright); }
     .mini-btn.spotify-cta { background: rgba(29, 185, 84, 0.22); border-color: rgba(29, 185, 84, 0.7); color: #9df7ba; }
     .mini-btn.spotify-cta:hover { background: rgba(29, 185, 84, 0.34); }
     .mini-btn.news-on { background: rgba(78, 161, 255, 0.2); border-color: rgba(78, 161, 255, 0.65); color: #b8dcff; }
@@ -2092,43 +3032,29 @@
     /* Sonos Connect Modal Overlay */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 950;
-      background: rgba(6, 4, 3, 0.78);
+      background: rgba(6, 6, 10, 0.78);
       backdrop-filter: blur(5px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px;
     }
     .modal-card {
       width: 100%; max-width: 520px;
-      background: linear-gradient(180deg, #2a1910 0%, #190f09 100%);
+      background: var(--surface-modal);
       border: 2px solid var(--brass);
       border-radius: 16px;
       padding: 18px 20px;
-      box-shadow: 0 22px 60px rgba(0,0,0,0.85), 0 0 28px rgba(255, 195, 85, 0.18);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.85), 0 0 28px var(--amber-glow);
       color: var(--brass-bright);
-    }
-    body.theme-jukebox .modal-card {
-      border-radius: 26px;
-      border-color: #e4eef8;
-      background: linear-gradient(180deg, #3b1324 0%, #1c0814 100%);
-      box-shadow: 0 22px 60px rgba(0,0,0,0.9), 0 0 32px rgba(255, 72, 132, 0.3);
-    }
-    body.theme-hifi .modal-card {
-      background: linear-gradient(180deg, #233040 0%, #141c26 100%);
-      border-color: #9ec8f0;
-    }
-    body.theme-studio .modal-card {
-      background: linear-gradient(180deg, #1d2026 0%, #121419 100%);
-      border-color: #464e5c;
     }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 12px; padding-bottom: 10px;
-      border-bottom: 1px solid rgba(200, 168, 107, 0.28);
+      border-bottom: 1px solid var(--surface-card-border);
     }
     .modal-head h3 { margin: 0; font-size: 0.96rem; letter-spacing: 0.06em; color: var(--amber); }
     .modal-section {
-      background: rgba(255, 220, 150, 0.05);
-      border: 1px solid rgba(200, 168, 107, 0.22);
+      background: var(--surface-box);
+      border: 1px solid var(--surface-card-border);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 10px;
@@ -2139,27 +3065,27 @@
 
     /* Collapsible Settings Drawer */
     .drawer {
-      background: rgba(18, 11, 7, 0.78);
-      border: 1.5px solid rgba(200, 168, 107, 0.35);
+      background: var(--surface-drawer);
+      border: 1.5px solid var(--surface-bar-border);
       border-radius: 12px;
       overflow: hidden;
     }
     .drawer-tabs {
-      display: flex; border-bottom: 1px solid rgba(200, 168, 107, 0.25);
+      display: flex; border-bottom: 1px solid var(--surface-card-border);
       background: rgba(0, 0, 0, 0.25); overflow-x: auto;
     }
     .tab-btn {
       flex: 1; min-width: 125px; font-family: inherit; font-size: 0.74rem; font-weight: 700;
       letter-spacing: 0.04em; padding: 10px 12px; background: transparent; border: none;
-      border-bottom: 2.5px solid transparent; color: rgba(245, 219, 156, 0.65); cursor: pointer;
+      border-bottom: 2.5px solid transparent; color: var(--text-sub); cursor: pointer;
     }
-    .tab-btn:hover { color: var(--brass-bright); background: rgba(255, 220, 140, 0.05); }
-    .tab-btn.active { color: var(--amber); border-bottom-color: var(--amber); background: rgba(255, 200, 90, 0.08); }
+    .tab-btn:hover { color: var(--brass-bright); background: rgba(255, 255, 255, 0.04); }
+    .tab-btn.active { color: var(--amber); border-bottom-color: var(--amber); background: rgba(255, 255, 255, 0.06); }
     .tab-panel { display: none; padding: 14px 16px; font-size: 0.8rem; line-height: 1.5; }
     .tab-panel.active { display: block; }
 
     .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .box { background: rgba(255, 220, 150, 0.04); border: 1px solid rgba(200, 168, 107, 0.2); border-radius: 9px; padding: 12px; }
+    .box { background: var(--surface-box); border: 1px solid var(--surface-card-border); border-radius: 9px; padding: 12px; }
     .box h4 { margin: 0 0 8px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
 
     label.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 0.78rem; }
@@ -2167,7 +3093,7 @@
 
     input[type="text"], input[type="number"], select, textarea {
       font-family: inherit; font-size: 0.78rem; padding: 7px 9px; border-radius: 6px;
-      border: 1px solid rgba(200, 168, 107, 0.4); background: #140c08;
+      border: 1px solid var(--surface-input-border); background: var(--surface-input);
       color: var(--brass-bright); outline: none; width: 100%;
     }
     input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { border-color: var(--amber); }
@@ -2175,14 +3101,14 @@
     input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--amber); cursor: pointer; }
     input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
 
-    .meter-bar { height: 10px; border-radius: 999px; background: #0f0906; border: 1px solid rgba(200, 168, 107, 0.28); overflow: hidden; margin: 4px 0 8px; position: relative; }
+    .meter-bar { height: 10px; border-radius: 999px; background: var(--surface-log); border: 1px solid var(--surface-card-border); overflow: hidden; margin: 4px 0 8px; position: relative; }
     .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #52b788, var(--amber), var(--red)); transition: width 0.1s linear; }
     .meter-thresh { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 4px #fff; }
 
     .log-box {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; background: #0d0805;
-      border: 1px solid rgba(200, 168, 107, 0.25); border-radius: 8px; padding: 10px;
-      height: 155px; overflow-y: auto; color: #dfd0ac; user-select: text;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; background: var(--surface-log);
+      border: 1px solid var(--surface-card-border); border-radius: 8px; padding: 10px;
+      height: 155px; overflow-y: auto; color: var(--surface-log-text); user-select: text;
     }
     .log-entry { margin-bottom: 3px; }
     .log-time { color: var(--brass-dim); margin-right: 6px; }
@@ -2191,7 +3117,7 @@
     .log-news { color: #8fc7ff; }
     .log-warn { color: #ff7a6b; }
 
-    .hint { font-size: 0.72rem; color: rgba(245, 219, 156, 0.72); margin: 4px 0 0; }
+    .hint { font-size: 0.72rem; color: var(--text-sub); margin: 4px 0 0; }
     .inline-code {
       font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
       background: rgba(0, 0, 0, 0.45); padding: 2px 6px; border-radius: 4px;
@@ -2201,13 +3127,13 @@
     .footer {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 8px; padding: 2px 6px 0;
-      font-size: 0.7rem; color: rgba(245, 219, 156, 0.65);
+      font-size: 0.7rem; color: var(--text-sub);
     }
 
     .toast {
       position: fixed; bottom: 18px; left: 50%;
       transform: translateX(-50%) translateY(90px);
-      background: #1f140d; color: var(--brass-bright);
+      background: var(--surface-toast); color: var(--brass-bright);
       border: 1.5px solid var(--amber); border-radius: 10px;
       padding: 10px 16px; font-size: 0.8rem; font-weight: 700;
       box-shadow: 0 10px 30px rgba(0,0,0,0.7); z-index: 999; opacity: 0;
@@ -2216,6 +3142,17 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .hidden { display: none !important; }
+
+    @media (max-width: 760px) {
+      body.theme-station:not(.mini-mode) .cabinet-inner { display: flex; flex-direction: column; }
+      body.theme-station:not(.mini-mode) .grille,
+      body.theme-station:not(.mini-mode) .dial-panel,
+      body.theme-station:not(.mini-mode) .now-playing-grid { display: block; }
+      body.theme-station:not(.mini-mode) .now-playing-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      body.theme-station .station-clock-svg { width: 160px; height: 160px; }
+      body.theme-dj:not(.mini-mode) .dj-stage { grid-template-columns: 1fr; }
+      .dj-mixer-center { order: 3; }
+    }
 
     @media (max-width: 640px) {
       body.theme-jukebox .cabinet { border-radius: 50% 50% 24px 24px / 110px 110px 24px 24px; padding: 24px 18px 20px; }
@@ -2234,28 +3171,29 @@
 </head>
 <body>
 
-  <!-- Theme Dropdown, Mini-Player & Fullscreen Toggles -->
+  <!-- Theme Dropdown, Standalone Clock Mode, Mini-Player & Fullscreen Toggles -->
   <nav class="top-toolbar" aria-label="Thema en weergave">
     <div class="theme-switcher" id="themeSwitcher">
       <label class="theme-select-label" for="selTheme">🎨 Stijl:</label>
       <select class="theme-select" id="selTheme" aria-label="Kies stijl">
         <option value="walnut">🪵 Walnoot (1968)</option>
+        <option value="dj">🎧 DJ Booth (Turntables)</option>
+        <option value="station">🚂 Treinstation</option>
         <option value="jukebox">🎷 Jukebox (1955)</option>
         <option value="hifi">🎛️ Zilver Hi-Fi (1979)</option>
-        <option value="studio">🖤 Studio</option>
+        <option value="studio">🖤 Studio Console</option>
         <option value="winamp">⚡ Winamp (1999)</option>
-        <option value="station">🚂 Treinstation</option>
-        <option value="zen">🌑 Alleen klok (Minimaal)</option>
       </select>
     </div>
     <div class="view-controls">
+      <button type="button" class="theme-chip" id="btnZenMode" title="Toon alleen de grote klok op een pikzwart scherm (los van je gekozen stijl)">🕒 Alleen klok</button>
       <button type="button" class="theme-chip" id="btnMiniMode" title="Klap de radio in tot een compacte mini-speler">📐 Mini-speler</button>
       <button type="button" class="theme-chip" id="btnFullscreen" title="Schakel volledig scherm in of uit (sneltoets: F)">⛶ Volledig scherm</button>
     </div>
   </nav>
 
-  <!-- Discreet top-right exit button (visible only in Minimalist Clock Zen theme) -->
-  <button type="button" class="zen-exit-btn" id="btnExitZen" title="Terug naar vorige stijl (Esc)" aria-label="Sluit klok-modus">×</button>
+  <!-- Discreet top-right exit button (visible only in standalone Alleen Klok mode) -->
+  <button type="button" class="zen-exit-btn" id="btnExitZen" title="Terug naar speler (Esc)" aria-label="Sluit klokmodus">×</button>
 
   <!-- Live Churning Volumetric Steam Canvas (visible only in Station theme) -->
   <canvas class="station-steam-canvas" id="stationSteamCanvas" aria-hidden="true"></canvas>
@@ -2403,6 +3341,150 @@
       <section class="station-bar" aria-label="Zenderkiezer">
         <label class="station-bar-label" for="selStationFront">📻 Radiozender:</label>
         <select class="station-select-front" id="selStationFront" aria-label="Kies radiozender"></select>
+      </section>
+
+      <!-- Dual Turntable DJ Booth Controller Stage (visible only in DJ Booth theme) -->
+      <section class="dj-stage" aria-label="DJ Booth Turntables">
+        <!-- DECK 1: RADIO TURNTABLE -->
+        <div class="dj-deck dj-deck-radio" id="djDeckRadio">
+          <div class="dj-deck-head">
+            <span class="dj-deck-tag" id="djDeckRadioTag">DECK 1 · RADIO 2</span>
+            <span class="dj-deck-num">1</span>
+          </div>
+          <div class="dj-turntable-wrap" id="djPlatterRadio" title="Klik om naar Radio te schakelen">
+            <div class="dj-platter-well">
+              <div class="dj-vinyl">
+                <div class="dj-vinyl-label radio-lbl" id="djLabelRadio">
+                  <span>RADIO 2</span>
+                </div>
+                <div class="dj-spindle"></div>
+              </div>
+            </div>
+            <!-- Articulated Brushed-Chrome S-Tonearm & Glowing Orange Stylus (swings onto vinyl when Radio plays!) -->
+            <svg class="dj-tonearm-svg arm-left" viewBox="0 0 104 196" aria-hidden="true">
+              <defs>
+                <linearGradient id="djChromeL" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#697385" />
+                  <stop offset="45%" stop-color="#eef4fc" />
+                  <stop offset="100%" stop-color="#4e5666" />
+                </linearGradient>
+              </defs>
+              <!-- Gimbal Base Mount -->
+              <circle cx="76" cy="30" r="21" fill="#181b22" stroke="#4d5566" stroke-width="2.5" />
+              <circle cx="76" cy="30" r="13" fill="#2c323f" stroke="#808b9e" stroke-width="1.5" />
+              <!-- Articulated Arm Group (rotates smoothly around gimbal pivot 76,30) -->
+              <g class="dj-arm-pivot" id="djArmRadio" style="transform-origin: 76px 30px; transform: rotate(0deg);">
+                <!-- Counterweight behind pivot -->
+                <rect x="69" y="3" width="14" height="14" rx="3" fill="#3b4250" stroke="#9aa6ba" stroke-width="1.2" />
+                <!-- S-Shaped Brushed-Chrome Arm Tube -->
+                <path d="M 76 30 C 76 74, 86 98, 74 128 C 66 146, 56 154, 48 164" fill="none" stroke="url(#djChromeL)" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Angled Club Headshell -->
+                <g transform="translate(46,166) rotate(32)">
+                  <rect x="-7" y="-5" width="14" height="22" rx="3" fill="#1d2028" stroke="#9aa6ba" stroke-width="1.3" />
+                  <rect x="-3" y="13" width="6" height="6" rx="1.5" fill="#ff8c1a" class="dj-stylus-glow" style="color:#ff8c1a;" />
+                </g>
+                <circle cx="76" cy="30" r="5.5" fill="#dce5f2" stroke="#181b22" stroke-width="1.5" />
+              </g>
+            </svg>
+          </div>
+          <div class="dj-pad-section">
+            <div class="dj-cue-play">
+              <button type="button" class="dj-round-btn" id="djBtnCueRadio" title="Cue Radio">CUE</button>
+              <button type="button" class="dj-round-btn play-ring" id="djBtnPlayRadio" title="Speel Radio">▶</button>
+            </div>
+            <div class="dj-pads-grid" aria-hidden="true">
+              <span class="dj-pad">HOT 1</span><span class="dj-pad">HOT 2</span><span class="dj-pad">LOOP</span><span class="dj-pad">SYNC</span>
+              <span class="dj-pad">FX 1</span><span class="dj-pad">FX 2</span><span class="dj-pad">ECHO</span><span class="dj-pad">DROP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER MIXER: DDJ-RMX (EQ + LIVE TWIN CHANNEL FADERS + SMART FADER + LIVE CROSSFADER) -->
+        <div class="dj-mixer-center">
+          <div class="dj-mixer-logo"><span>DDJ-RMX</span><span style="color:#ff8c1a;">●</span></div>
+          <div class="dj-eq-matrix" aria-hidden="true">
+            <span class="dj-mini-knob" style="transform:rotate(-20deg);"></span><span class="dj-eq-lbl">HI</span><span class="dj-mini-knob" style="transform:rotate(15deg);"></span>
+            <span class="dj-mini-knob" style="transform:rotate(8deg);"></span><span class="dj-eq-lbl">MID</span><span class="dj-mini-knob" style="transform:rotate(-10deg);"></span>
+            <span class="dj-mini-knob" style="transform:rotate(-5deg);"></span><span class="dj-eq-lbl">LOW</span><span class="dj-mini-knob" style="transform:rotate(22deg);"></span>
+            <span class="dj-mini-knob" style="transform:rotate(0deg);"></span><span class="dj-eq-lbl">CFX</span><span class="dj-mini-knob" style="transform:rotate(0deg);"></span>
+          </div>
+          <div class="dj-cue-led-row">
+            <span class="dj-ch-led" id="djLedCh1">CH 1</span>
+            <span class="dj-ch-led lit-orange">MASTER</span>
+            <span class="dj-ch-led" id="djLedCh2">CH 2</span>
+          </div>
+          <div class="dj-faders-area">
+            <div class="dj-vfader-track" title="Deck 1 Radio Channel Fader">
+              <div class="dj-vfader-cap" id="djFaderRadio" style="bottom:45%;"></div>
+            </div>
+            <button type="button" class="dj-smart-fader-btn is-auto" id="djBtnSmartFader" title="Schakel Smart Auto-Mix in">SMART<br/>AUTO</button>
+            <div class="dj-vfader-track" title="Deck 2 Spotify Channel Fader">
+              <div class="dj-vfader-cap" id="djFaderSpotify" style="bottom:45%;"></div>
+            </div>
+          </div>
+          <div class="dj-xfader-box" title="Live Crossfader tussen Radio (links) en Spotify (rechts)">
+            <div class="dj-xfader-labels">
+              <span style="color:#ff8c1a;" id="djXfLabelRadio">RADIO</span>
+              <span style="color:#6d778a;">XFADER</span>
+              <span style="color:#1ee366;">SPOTIFY</span>
+            </div>
+            <div class="dj-xfader-track">
+              <div class="dj-xfader-glow"></div>
+              <div class="dj-xfader-thumb" id="djCrossfaderThumb" style="left:50%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DECK 2: SPOTIFY TURNTABLE -->
+        <div class="dj-deck dj-deck-spotify" id="djDeckSpotify">
+          <div class="dj-deck-head">
+            <span class="dj-deck-num">2</span>
+            <span class="dj-deck-tag">DECK 2 · SPOTIFY</span>
+          </div>
+          <div class="dj-turntable-wrap" id="djPlatterSpotify" title="Klik om naar Spotify te schakelen">
+            <div class="dj-platter-well">
+              <div class="dj-vinyl">
+                <div class="dj-vinyl-label spotify-lbl" id="djLabelSpotify">
+                  <span>SPOTIFY</span>
+                </div>
+                <div class="dj-spindle"></div>
+              </div>
+            </div>
+            <!-- Articulated Brushed-Chrome S-Tonearm & Glowing Green Stylus (swings onto vinyl when Spotify plays!) -->
+            <svg class="dj-tonearm-svg arm-right" viewBox="0 0 104 196" aria-hidden="true">
+              <defs>
+                <linearGradient id="djChromeR" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4e5666" />
+                  <stop offset="55%" stop-color="#eef4fc" />
+                  <stop offset="100%" stop-color="#697385" />
+                </linearGradient>
+              </defs>
+              <!-- Gimbal Base Mount (mirrored on top-left so both tonearms sweep across toward the mixer!) -->
+              <circle cx="28" cy="30" r="21" fill="#181b22" stroke="#4d5566" stroke-width="2.5" />
+              <circle cx="28" cy="30" r="13" fill="#2c323f" stroke="#808b9e" stroke-width="1.5" />
+              <!-- Articulated Arm Group (rotates smoothly around gimbal pivot 28,30) -->
+              <g class="dj-arm-pivot" id="djArmSpotify" style="transform-origin: 28px 30px; transform: rotate(0deg);">
+                <rect x="21" y="3" width="14" height="14" rx="3" fill="#3b4250" stroke="#9aa6ba" stroke-width="1.2" />
+                <path d="M 28 30 C 28 74, 18 98, 30 128 C 38 146, 48 154, 56 164" fill="none" stroke="url(#djChromeR)" stroke-width="5.5" stroke-linecap="round" />
+                <g transform="translate(58,166) rotate(-32)">
+                  <rect x="-7" y="-5" width="14" height="22" rx="3" fill="#1d2028" stroke="#9aa6ba" stroke-width="1.3" />
+                  <rect x="-3" y="13" width="6" height="6" rx="1.5" fill="#1ee366" class="dj-stylus-glow" style="color:#1ee366;" />
+                </g>
+                <circle cx="28" cy="30" r="5.5" fill="#dce5f2" stroke="#181b22" stroke-width="1.5" />
+              </g>
+            </svg>
+          </div>
+          <div class="dj-pad-section">
+            <div class="dj-cue-play">
+              <button type="button" class="dj-round-btn" id="djBtnCueSpotify" title="Cue Spotify">CUE</button>
+              <button type="button" class="dj-round-btn play-ring" id="djBtnPlaySpotify" title="Speel Spotify">▶</button>
+            </div>
+            <div class="dj-pads-grid" aria-hidden="true">
+              <span class="dj-pad">HOT 1</span><span class="dj-pad">HOT 2</span><span class="dj-pad">LOOP</span><span class="dj-pad">SYNC</span>
+              <span class="dj-pad">FX 1</span><span class="dj-pad">FX 2</span><span class="dj-pad">ECHO</span><span class="dj-pad">DROP</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Main Backlit Radio Dial -->
@@ -2772,7 +3854,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 5.5 — 🎯 Zuivere Ster-kern &amp; Terugkomst-fix · 🌑 Alleen klok · 🎵 VU bij Radio &amp; Spotify</span>
+        <span>Firmware 6.1 — 🎯 Zuivere Ster Start/Eind (98%) · ⚡ Anti-Drift · 🎧 DJ Booth · 🕒 Klokmodus</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -2829,13 +3911,14 @@
     };
 
     /* =========================================================================
-       INGEBOUWDE LIVE-GEVERIFIEERDE NPO STER PINGEL-KERN (2D-ZNCC v5.5)
-       Zuivere 2,9s Ster-melodie gemiddeld over Start #1, Eind #1 & Start #2
-       (zonder NOS-intro of spot-staart): 83,6%–89,0% op alle Ster-pingels vs <=21,8% muziek/DJ/reclame!
+       INGEBOUWDE LIVE-GEVERIFIEERDE NPO STER START- & EIND-PINGELS (2D-ZNCC v6.1)
+       Zuiver gescheiden zonder NOS/Top2000-staart (dubbel blind geverifieerd over 2 dagen):
+       - Ster START (3,7s / 74f): 90,4%–91,5% (blind 85–88%) vs Eind <=69% (+16..33% voorsprong!)
+       - Ster EIND  (3,0s / 60f): 98,4%–98,9% (blind 96–97%) vs Start <=66% (+32..38% voorsprong!)
+       - Alle overige muziek/DJ's/reclamespots/nieuws: <=25,8%!
        ========================================================================= */
     const NPO_STER_STATIONS = new Set(["npo-radio2", "npo-3fm", "npo-radio1", "npo-radio5"]);
-    const BUILTIN_NPO_STER_CORE = {"frames":[[0.25,0.242,0.2,0.122,0.182,0.264,0.231,0.064,-0.197,-0.059,-0.072,-0.159,-0.046,-0.186,-0.261,-0.575],[0.095,0.203,0.149,0.165,0.345,0.111,0.144,0.044,-0.165,0.048,0.092,0.012,-0.072,-0.351,-0.201,-0.62],[0.118,0.206,0.078,0.216,0.393,0.139,0.194,-0.037,-0.2,0.04,0,0.14,-0.129,-0.315,-0.243,-0.599],[0.053,-0.074,0.16,0.152,0.135,0.164,0.376,-0.009,0,0.092,0.05,0.177,-0.102,-0.303,-0.264,-0.609],[0.019,-0.15,0.297,0.015,0.26,0.087,0.356,0.002,-0.15,0.16,0.029,0.206,-0.05,-0.294,-0.258,-0.53],[0.047,0.116,0.334,0.056,0.107,0.435,0.318,0.059,-0.099,-0.014,-0.088,0.036,-0.146,-0.327,-0.366,-0.468],[-0.107,0.14,0.316,-0.035,0.146,0.469,0.216,0.144,0.046,-0.003,-0.094,0.059,-0.182,-0.314,-0.348,-0.452],[-0.04,0.256,0.312,-0.135,0.094,0.469,0.166,0.036,0.068,-0.02,-0.074,0.04,-0.136,-0.228,-0.377,-0.43],[-0.103,0.33,0.306,0.079,0.131,0.456,0.186,-0.015,-0.008,-0.039,-0.082,0.003,-0.097,-0.309,-0.343,-0.495],[-0.104,0.241,0.119,0.197,0.272,0.521,0.178,0.065,-0.035,-0.068,-0.136,-0.003,-0.149,-0.325,-0.332,-0.44],[-0.212,-0.017,0.013,-0.009,0.404,0.458,0.314,0.13,-0.188,0.052,0.142,-0.021,-0.146,-0.217,-0.377,-0.324],[-0.154,0.01,0.169,0.066,0.357,0.395,0.29,0.108,-0.204,0.093,0.052,-0.036,-0.184,-0.227,-0.404,-0.33],[-0.102,-0.032,0.207,0.118,0.362,0.331,0.358,0.015,-0.171,0.091,0.02,-0.028,-0.249,-0.183,-0.435,-0.302],[-0.056,0.109,0.209,0.157,0.207,0.342,0.44,-0.044,-0.234,0.112,0.014,-0.043,-0.158,-0.292,-0.366,-0.396],[-0.02,0.07,0.07,0.238,0.246,0.323,0.441,0.091,-0.176,0.055,-0.022,-0.052,-0.169,-0.28,-0.431,-0.383],[-0.091,0.089,0.158,0.162,0.212,0.559,0.23,0.131,-0.163,0.005,-0.069,-0.002,-0.222,-0.302,-0.367,-0.331],[-0.012,0.127,0.329,0.183,0.166,0.448,0.25,0.1,-0.051,0.019,-0.111,-0.056,-0.26,-0.376,-0.365,-0.392],[0.136,0.162,0.337,0.131,0.152,0.422,0.233,0.09,-0.11,-0.053,-0.124,-0.031,-0.226,-0.365,-0.363,-0.39],[0.191,0.327,0.227,0.059,0.231,0.447,0.201,0.023,-0.146,-0.067,-0.133,-0.053,-0.256,-0.336,-0.347,-0.368],[0.284,0.332,0.171,0.044,0.163,0.46,0.132,0.065,-0.087,-0.041,-0.128,-0.047,-0.282,-0.367,-0.333,-0.365],[0.149,0.16,0.051,0.087,0.299,0.415,0.14,0.224,0.006,-0.019,-0.121,-0.045,-0.218,-0.263,-0.427,-0.438],[0.049,0.036,0.003,0.147,0.408,0.346,0.222,0.245,-0.039,-0.012,-0.052,-0.073,-0.186,-0.256,-0.301,-0.537],[-0.03,0.014,-0.053,0.136,0.406,0.317,0.315,0.245,-0.088,0.002,-0.022,-0.158,-0.086,-0.245,-0.24,-0.514],[0.052,-0.076,0.01,0.242,0.323,0.304,0.412,0.151,-0.055,-0.094,-0.054,0.018,-0.099,-0.294,-0.308,-0.531],[0.212,0.046,0.105,0.342,0.265,0.226,0.382,0.057,-0.164,-0.132,-0.09,-0.019,-0.108,-0.321,-0.329,-0.471],[-0.006,-0.032,0.174,0.372,0.244,0.272,0.383,0.108,-0.203,-0.062,-0.085,0.012,-0.137,-0.316,-0.302,-0.42],[0.104,0.063,0.129,0.29,0.235,0.334,0.383,0.166,-0.191,-0.002,-0.175,-0.07,-0.202,-0.317,-0.334,-0.413],[0.078,0.113,0.129,0.225,0.256,0.317,0.368,0.181,-0.253,0.076,-0.185,-0.055,-0.192,-0.311,-0.344,-0.403],[0.159,0.197,0.197,0.178,0.317,0.275,0.17,0.271,-0.232,0.021,-0.22,-0.044,-0.158,-0.334,-0.348,-0.448],[0.099,0.18,0.194,0.221,0.325,0.324,0.096,0.263,-0.232,0.002,-0.181,-0.077,-0.115,-0.371,-0.315,-0.413],[-0.008,0.078,0.107,0.25,0.425,0.248,0.249,0.257,-0.049,-0.088,-0.059,-0.154,-0.198,-0.292,-0.358,-0.407],[-0.096,-0.053,0.004,0.327,0.517,0.118,0.169,0.286,0.094,-0.029,-0.07,-0.146,-0.123,-0.215,-0.359,-0.427],[-0.082,-0.141,0.012,0.25,0.461,0.197,0.203,0.312,0.048,-0.047,0.025,-0.103,-0.139,-0.219,-0.396,-0.381],[0.04,-0.097,-0.052,0.201,0.538,0.119,0.257,0.229,0.131,-0.024,0.039,-0.166,-0.105,-0.337,-0.345,-0.428],[0.127,-0.215,-0.048,0.185,0.534,0.1,0.306,0.142,0.128,-0.052,0.016,-0.038,-0.096,-0.373,-0.331,-0.386],[-0.031,-0.152,0.072,0.116,0.38,0.245,0.31,0.227,0.142,-0.074,0.164,-0.069,-0.13,-0.422,-0.356,-0.423],[0.013,0.033,0.058,0.036,0.309,0.3,0.278,0.35,0.014,-0.154,0.161,-0.089,-0.107,-0.497,-0.333,-0.371],[0.041,0.028,-0.006,0.05,0.345,0.261,0.303,0.406,0.01,-0.135,0.135,-0.184,-0.207,-0.444,-0.288,-0.314],[0.139,-0.003,-0.065,0.089,0.356,0.3,0.25,0.35,0.036,-0.019,0.095,-0.225,-0.204,-0.412,-0.326,-0.359],[0.208,-0.071,-0.146,0.019,0.359,0.292,0.331,0.393,-0.012,-0.141,0.082,-0.295,-0.144,-0.389,-0.212,-0.274],[0.208,0.132,0.059,0.087,0.379,0.208,0.231,0.297,-0.032,-0.186,0.012,-0.222,-0.241,-0.373,-0.304,-0.256],[0.175,0.082,0.122,0.22,0.337,0.252,0.369,0.202,-0.134,-0.223,-0.05,-0.212,-0.186,-0.244,-0.352,-0.359],[0.204,0.294,0.171,-0.013,0.276,0.204,0.324,0.241,-0.129,-0.332,-0.077,-0.132,-0.119,-0.225,-0.34,-0.349],[0.15,0.398,0.011,-0.043,0.147,0.166,0.336,0.266,-0.111,-0.309,0.055,0.027,-0.037,-0.361,-0.305,-0.392],[0.283,0.435,0,-0.028,0.131,0.088,0.276,0.279,-0.056,-0.304,0.074,-0.033,-0.055,-0.324,-0.327,-0.438],[0.365,0.464,0.016,-0.003,0.156,-0.003,0.238,0.283,-0.076,-0.236,0.025,-0.152,-0.054,-0.261,-0.31,-0.453],[0.334,0.45,0.036,0.092,0.227,-0.017,0.205,0.254,-0.039,-0.256,0.055,-0.223,-0.085,-0.276,-0.327,-0.429],[0.392,0.435,-0.018,0.06,0.22,0.022,0.19,0.265,-0.036,-0.203,0.061,-0.192,-0.156,-0.277,-0.337,-0.427],[0.393,0.432,0.074,0.117,0.249,-0.002,0.19,0.2,-0.054,-0.222,0.014,-0.194,-0.171,-0.264,-0.335,-0.427],[0.391,0.401,0.098,0.167,0.237,0.034,0.15,0.187,-0.019,-0.202,0.031,-0.223,-0.184,-0.321,-0.349,-0.4],[0.375,0.363,0.138,0.158,0.226,0.073,0.194,0.168,-0.022,-0.176,-0.004,-0.227,-0.144,-0.306,-0.344,-0.471],[0.348,0.286,0.112,0.278,0.241,0.039,0.178,0.153,-0.025,-0.101,0.011,-0.236,-0.11,-0.32,-0.372,-0.482],[0.284,0.196,0.163,0.402,0.252,0.129,0.203,0.156,-0.055,-0.144,-0.08,-0.26,-0.196,-0.256,-0.391,-0.404],[0.292,0.224,0.097,0.344,0.294,0.138,0.185,0.166,0.006,-0.122,-0.125,-0.248,-0.138,-0.282,-0.378,-0.452],[0.286,0.262,0.19,0.384,0.279,0.012,0.176,0.195,-0.1,-0.185,-0.11,-0.181,-0.163,-0.264,-0.36,-0.421],[0.268,0.221,0.26,0.426,0.239,0.065,0.129,0.183,-0.058,-0.194,-0.138,-0.188,-0.17,-0.281,-0.345,-0.418],[0.347,0.331,0.229,0.333,0.194,0.021,0.135,0.185,-0.082,-0.167,-0.124,-0.229,-0.151,-0.24,-0.365,-0.417],[0.335,0.357,0.284,0.267,0.318,0.024,0.122,0.038,-0.094,-0.134,-0.128,-0.19,-0.18,-0.267,-0.389,-0.363]],"bands":16,"source":"NPO Radio 2 Ster (zuivere kern v5.5)","fps":20,"capturedAt":"2026-12-30T11:25:00Z"};
-    const BUILTIN_NPO_STER_JINGLES = { start: BUILTIN_NPO_STER_CORE, end: BUILTIN_NPO_STER_CORE };
+    const BUILTIN_NPO_STER_JINGLES = {"start":{"capturedAt":"2026-12-30T12:15:00Z","frames":[[0.191,0.204,0.194,0.205,0.241,0.241,0.187,0.019,-0.182,-0.029,-0.028,-0.132,-0.046,-0.226,-0.268,-0.569],[0.031,0.161,0.182,0.24,0.375,0.124,0.137,0.025,-0.146,0.08,0.074,-0.057,-0.102,-0.35,-0.197,-0.578],[0.129,0.259,0.079,0.19,0.36,0.123,0.238,0.039,-0.184,-0.003,-0.051,0.114,-0.126,-0.328,-0.237,-0.603],[0.088,0.099,0.215,0.104,0.155,0.09,0.342,0.012,0.029,0.133,-0.018,0.159,-0.12,-0.331,-0.321,-0.637],[0.043,-0.122,0.319,-0.086,0.299,0.137,0.354,-0.014,-0.088,0.172,-0.011,0.172,-0.076,-0.306,-0.309,-0.486],[0.058,0.131,0.31,0.022,0.174,0.445,0.282,0.013,-0.069,0.037,-0.104,0.016,-0.136,-0.322,-0.39,-0.467],[-0.067,0.125,0.264,-0.006,0.235,0.515,0.212,0.084,0.004,0.007,-0.093,0.057,-0.206,-0.354,-0.35,-0.428],[0.059,0.284,0.279,-0.082,0.097,0.501,0.168,0.038,0.019,-0.059,-0.068,0.014,-0.133,-0.266,-0.403,-0.447],[-0.008,0.328,0.248,0.127,0.117,0.496,0.153,-0.025,-0.041,-0.083,-0.096,0.003,-0.079,-0.322,-0.33,-0.486],[-0.086,0.217,0.065,0.213,0.246,0.566,0.166,0.023,-0.038,-0.051,-0.186,0.028,-0.107,-0.275,-0.322,-0.459],[-0.129,0.015,-0.052,-0.003,0.401,0.499,0.248,0.056,-0.114,0.105,0.135,-0.011,-0.164,-0.225,-0.382,-0.377],[-0.118,-0.074,0.226,0.133,0.337,0.385,0.271,0.098,-0.158,0.199,0.009,-0.028,-0.205,-0.251,-0.426,-0.397],[-0.195,-0.136,0.232,0.261,0.36,0.386,0.337,-0.045,-0.155,0.07,0.01,-0.019,-0.261,-0.162,-0.392,-0.293],[-0.053,0.11,0.15,0.201,0.185,0.4,0.434,-0.095,-0.236,0.122,-0.005,-0.031,-0.159,-0.253,-0.346,-0.424],[-0.021,0.037,-0.009,0.245,0.276,0.3,0.471,0.143,-0.168,0.048,-0.026,-0.048,-0.176,-0.293,-0.437,-0.34],[-0.09,0.07,0.047,0.141,0.291,0.614,0.207,0.116,-0.147,0.019,-0.043,-0.015,-0.23,-0.285,-0.354,-0.342],[-0.035,0.083,0.295,0.161,0.174,0.47,0.289,0.094,-0.074,0.036,-0.081,-0.026,-0.274,-0.367,-0.371,-0.372],[0.124,0.084,0.287,0.147,0.21,0.395,0.286,0.111,-0.106,-0.061,-0.076,-0.019,-0.247,-0.382,-0.354,-0.4],[0.212,0.304,0.237,0.101,0.262,0.4,0.197,0.008,-0.187,-0.031,-0.106,-0.053,-0.276,-0.344,-0.355,-0.369],[0.255,0.37,0.214,0.052,0.203,0.412,0.107,0.062,-0.125,-0.027,-0.117,-0.049,-0.274,-0.337,-0.369,-0.377],[0.137,0.168,0.14,0.156,0.305,0.377,0.16,0.19,-0.007,-0.033,-0.149,-0.102,-0.21,-0.262,-0.438,-0.431],[0.025,0.03,-0.084,0.22,0.343,0.351,0.284,0.254,0.007,0.015,-0.073,-0.075,-0.171,-0.271,-0.328,-0.527],[-0.053,-0.016,-0.115,0.155,0.372,0.333,0.371,0.289,-0.058,0.035,-0.082,-0.14,-0.16,-0.217,-0.242,-0.472],[0.043,-0.081,0.055,0.248,0.244,0.322,0.457,0.143,-0.113,-0.041,-0.079,0.014,-0.079,-0.28,-0.307,-0.546],[0.176,-0.041,0.11,0.407,0.223,0.266,0.427,0.031,-0.157,-0.143,-0.139,-0.007,-0.115,-0.292,-0.31,-0.438],[-0.011,-0.06,0.108,0.498,0.215,0.19,0.399,0.111,-0.21,-0.023,-0.074,0.03,-0.151,-0.297,-0.323,-0.403],[0.114,0.069,0.077,0.301,0.217,0.323,0.432,0.161,-0.176,-0.014,-0.164,-0.087,-0.199,-0.304,-0.346,-0.404],[0.087,0.09,0.096,0.172,0.277,0.361,0.367,0.166,-0.251,0.09,-0.183,-0.04,-0.158,-0.31,-0.332,-0.432],[0.165,0.206,0.23,0.156,0.276,0.318,0.172,0.241,-0.245,0.02,-0.22,-0.05,-0.148,-0.317,-0.362,-0.444],[0.152,0.263,0.244,0.138,0.266,0.325,0.122,0.219,-0.27,0.012,-0.164,-0.064,-0.113,-0.333,-0.357,-0.441],[0.008,0.024,0.129,0.196,0.429,0.255,0.242,0.256,0.02,-0.085,-0.046,-0.173,-0.197,-0.249,-0.362,-0.446],[-0.226,-0.171,-0.047,0.347,0.548,0.137,0.212,0.269,0.093,-0.027,-0.017,-0.145,-0.091,-0.195,-0.316,-0.37],[-0.198,-0.207,-0.004,0.261,0.504,0.226,0.246,0.279,0.068,-0.059,0.036,-0.135,-0.09,-0.239,-0.321,-0.367],[0.059,-0.13,-0.061,0.232,0.501,0.151,0.258,0.226,0.131,-0.033,0.034,-0.129,-0.136,-0.339,-0.31,-0.456],[0.127,-0.123,0.043,0.219,0.539,0.079,0.264,0.15,0.127,-0.089,-0.003,-0.093,-0.081,-0.414,-0.325,-0.418],[-0.061,-0.125,0.105,0.108,0.365,0.257,0.286,0.276,0.152,-0.096,0.151,-0.087,-0.156,-0.425,-0.333,-0.416],[-0.011,-0.019,0.075,0.063,0.275,0.298,0.246,0.325,0.08,-0.179,0.214,-0.039,-0.124,-0.447,-0.36,-0.397],[0.013,-0.054,0.024,0.04,0.372,0.217,0.314,0.413,0.008,-0.136,0.176,-0.137,-0.186,-0.449,-0.301,-0.314],[0.213,-0.054,-0.14,0.069,0.396,0.275,0.295,0.336,0.009,-0.078,0.117,-0.2,-0.183,-0.375,-0.342,-0.339],[0.243,-0.138,-0.232,0.037,0.37,0.279,0.314,0.409,-0.007,-0.144,0.087,-0.283,-0.149,-0.35,-0.199,-0.238],[0.211,0.179,0.172,0.161,0.362,0.154,0.193,0.301,-0.058,-0.195,-0.028,-0.227,-0.255,-0.372,-0.322,-0.278],[0.187,0.073,0.19,0.309,0.297,0.27,0.33,0.137,-0.151,-0.268,-0.091,-0.192,-0.172,-0.165,-0.412,-0.342],[0.18,0.228,0.304,-0.025,0.248,0.221,0.344,0.231,-0.161,-0.418,-0.11,-0.093,-0.11,-0.158,-0.34,-0.341],[0.102,0.338,0.08,-0.021,0.145,0.173,0.35,0.276,-0.133,-0.393,0.051,0.115,-0.012,-0.377,-0.292,-0.402],[0.213,0.432,0.049,-0.018,0.093,0.104,0.267,0.289,-0.102,-0.371,0.117,0.029,-0.024,-0.322,-0.307,-0.449],[0.344,0.445,0.028,0.003,0.171,-0.013,0.231,0.294,-0.091,-0.259,0.029,-0.1,-0.043,-0.237,-0.316,-0.484],[0.348,0.428,0.041,0.083,0.197,-0.028,0.201,0.282,0.003,-0.25,0.041,-0.203,-0.085,-0.269,-0.332,-0.455],[0.371,0.411,-0.003,0.078,0.213,0.009,0.212,0.276,-0.02,-0.178,0.061,-0.21,-0.149,-0.3,-0.323,-0.449],[0.391,0.389,0.072,0.135,0.258,0.013,0.183,0.211,-0.02,-0.212,0.019,-0.191,-0.171,-0.28,-0.349,-0.451],[0.377,0.39,0.097,0.162,0.25,0.017,0.126,0.225,0.004,-0.185,0.02,-0.195,-0.172,-0.319,-0.374,-0.423],[0.356,0.344,0.14,0.178,0.263,0.091,0.179,0.158,-0.029,-0.164,0.001,-0.242,-0.133,-0.307,-0.344,-0.491],[0.351,0.215,0.111,0.338,0.289,0.022,0.174,0.146,-0.046,-0.1,0.017,-0.268,-0.107,-0.313,-0.373,-0.455],[0.267,0.15,0.124,0.412,0.297,0.146,0.224,0.159,-0.091,-0.127,-0.07,-0.238,-0.169,-0.272,-0.395,-0.417],[0.248,0.162,0.072,0.417,0.339,0.134,0.163,0.203,-0.043,-0.113,-0.12,-0.215,-0.139,-0.265,-0.391,-0.451],[0.266,0.189,0.178,0.439,0.331,0.007,0.164,0.182,-0.114,-0.177,-0.102,-0.148,-0.158,-0.274,-0.361,-0.422],[0.249,0.203,0.241,0.426,0.253,0.126,0.143,0.138,-0.021,-0.205,-0.146,-0.176,-0.158,-0.278,-0.357,-0.439],[0.267,0.324,0.245,0.337,0.226,0.07,0.14,0.183,-0.059,-0.173,-0.132,-0.237,-0.136,-0.249,-0.374,-0.433],[0.335,0.347,0.282,0.233,0.358,0.04,0.113,0.04,-0.101,-0.149,-0.115,-0.186,-0.162,-0.267,-0.4,-0.367],[0.285,0.372,0.357,0.131,0.365,0.065,0.053,0.089,-0.107,-0.102,-0.094,-0.199,-0.17,-0.331,-0.336,-0.379],[0.27,0.402,0.319,0.169,0.297,0.054,0.124,0.114,-0.063,-0.116,-0.135,-0.192,-0.139,-0.307,-0.393,-0.404],[0.302,0.429,0.236,0.255,0.222,0.177,0.091,0.054,-0.049,-0.154,-0.175,-0.234,-0.121,-0.256,-0.347,-0.431],[0.305,0.396,0.149,0.299,0.278,0.151,0.046,0.125,-0.014,-0.145,-0.233,-0.261,-0.094,-0.274,-0.312,-0.416],[0.179,0.297,0.074,0.196,0.206,0.048,-0.05,0.123,0.382,0.068,-0.08,-0.198,-0.073,-0.313,-0.405,-0.454],[0.262,0.241,-0.056,0.354,0.351,0.061,-0.006,0.04,0.276,-0.031,-0.109,-0.259,-0.057,-0.257,-0.393,-0.416],[0.29,0.109,-0.032,0.395,0.364,0.194,0.066,0.118,0.131,-0.103,-0.159,-0.213,-0.063,-0.301,-0.385,-0.411],[0.278,0.269,0.087,0.358,0.421,0.145,0.038,0.068,0.052,-0.13,-0.161,-0.228,-0.131,-0.291,-0.378,-0.397],[0.311,0.342,0.123,0.306,0.418,0.137,0.006,0.023,-0.018,-0.178,-0.115,-0.236,-0.07,-0.294,-0.361,-0.394],[0.297,0.288,0.118,0.305,0.421,0.113,0.015,0.037,0.037,-0.009,-0.159,-0.263,-0.109,-0.279,-0.393,-0.418],[0.277,0.215,0.18,0.286,0.436,0.154,-0.001,-0.108,0.065,0.05,-0.091,-0.251,-0.083,-0.295,-0.403,-0.433],[0.296,0.197,0.218,0.215,0.407,0.185,-0.094,-0.095,0.056,0.164,-0.042,-0.194,-0.171,-0.308,-0.402,-0.431],[0.279,0.175,0.164,0.087,0.278,0.171,-0.035,-0.115,0.288,0.248,0.063,-0.187,-0.229,-0.321,-0.423,-0.442],[0.216,0.128,0.09,0.104,0.183,0.076,-0.116,-0.023,0.388,0.366,0.152,-0.158,-0.236,-0.351,-0.398,-0.421],[0.202,0.063,-0.068,0.033,0.112,0.042,0.036,0.146,0.402,0.368,0.18,-0.079,-0.25,-0.322,-0.428,-0.435],[0.165,-0.004,-0.061,0.073,0.075,-0.016,-0.013,0.087,0.353,0.483,0.277,-0.032,-0.238,-0.33,-0.41,-0.406]],"source":"NPO Ster Start (zuiver v6.1)","fps":20,"bands":16},"end":{"capturedAt":"2026-12-30T12:15:00Z","frames":[[0.492,0.369,0.156,0.015,0.136,0.229,0.098,0.103,-0.156,-0.198,-0.213,-0.274,0.002,-0.07,-0.158,-0.53],[0.286,0.197,-0.05,0.108,0.328,0.065,0.117,0.137,-0.238,0.038,0.102,0.104,-0.006,-0.32,-0.171,-0.697],[0.102,0.191,-0.122,0.298,0.447,0.204,0.062,-0.103,-0.241,0.081,0.093,0.157,-0.065,-0.295,-0.234,-0.572],[0.012,-0.087,0.002,0.285,0.179,0.301,0.463,-0.034,-0.244,-0.032,0.071,0.184,-0.094,-0.214,-0.24,-0.552],[0.017,-0.233,0.254,0.293,0.225,-0.021,0.349,-0.044,-0.141,0.151,0.039,0.309,-0.139,-0.269,-0.214,-0.573],[0.013,0.129,0.432,0.138,0.033,0.374,0.269,0.134,-0.039,-0.121,-0.155,0.122,-0.184,-0.323,-0.347,-0.473],[-0.161,0.243,0.493,-0.007,-0.017,0.308,0.194,0.184,0.118,-0.071,-0.098,0.091,-0.171,-0.262,-0.35,-0.492],[-0.37,0.11,0.425,-0.166,0.155,0.45,0.199,-0.011,0.083,0.015,0.019,0.146,-0.128,-0.162,-0.326,-0.439],[-0.174,0.301,0.299,0.037,0.126,0.368,0.302,0.04,0.038,0.045,-0.074,-0.016,-0.079,-0.312,-0.348,-0.552],[-0.043,0.282,0.168,0.107,0.264,0.466,0.197,0.115,-0.027,-0.068,-0.026,-0.042,-0.176,-0.407,-0.366,-0.444],[-0.258,-0.057,-0.119,0.042,0.253,0.423,0.473,0.238,-0.22,0.061,0.17,-0.007,-0.068,-0.228,-0.367,-0.334],[-0.049,0.207,-0.131,-0.104,0.369,0.44,0.361,0.21,-0.365,-0.031,0.082,-0.053,-0.133,-0.18,-0.392,-0.23],[0.108,0.193,0.117,-0.102,0.445,0.169,0.226,0.173,-0.172,0.158,-0.008,0.014,-0.214,-0.161,-0.59,-0.357],[-0.021,0.257,0.298,0.048,0.228,0.2,0.44,-0.048,-0.205,0.165,0.055,-0.087,-0.218,-0.33,-0.374,-0.41],[0.04,0.172,0.259,0.235,0.154,0.294,0.381,-0.103,-0.13,0.093,0.074,-0.062,-0.303,-0.224,-0.396,-0.484],[-0.101,0.06,0.403,0.267,0.104,0.382,0.332,0.09,-0.148,0.037,-0.089,-0.026,-0.249,-0.313,-0.382,-0.365],[-0.022,0.2,0.326,0.151,0.171,0.432,0.224,0.115,-0.005,0.011,-0.106,-0.072,-0.257,-0.391,-0.33,-0.45],[0.104,0.235,0.405,0.131,0.112,0.482,0.164,0.01,-0.114,-0.005,-0.212,-0.044,-0.219,-0.316,-0.354,-0.381],[0.172,0.395,0.253,-0.031,0.165,0.489,0.185,-0.01,-0.087,-0.128,-0.159,0.002,-0.235,-0.323,-0.35,-0.339],[0.307,0.335,0.13,0.025,0.207,0.482,0.192,0.036,-0.09,-0.147,-0.132,-0.088,-0.284,-0.386,-0.277,-0.308],[0.157,0.133,-0.152,-0.088,0.332,0.435,0.207,0.243,0.019,0.093,-0.018,0.024,-0.217,-0.313,-0.394,-0.46],[0.144,0.065,0.086,-0.036,0.471,0.358,0.143,0.29,-0.137,-0.089,-0.001,-0.054,-0.157,-0.234,-0.297,-0.552],[0.053,0.162,-0.001,-0.013,0.409,0.435,0.193,0.186,-0.214,-0.061,0.041,-0.119,0.063,-0.363,-0.251,-0.519],[0.096,0.027,-0.062,0.198,0.47,0.257,0.337,0.111,-0.013,-0.177,-0.027,0.016,-0.059,-0.299,-0.339,-0.536],[0.278,0.12,0.01,0.223,0.374,0.159,0.276,0.172,-0.23,-0.101,-0.048,0.025,-0.036,-0.359,-0.366,-0.497],[0.154,0.095,0.229,0.161,0.185,0.449,0.355,0.125,-0.233,-0.163,-0.131,-0.011,-0.143,-0.334,-0.319,-0.419],[0.07,0.076,0.247,0.305,0.233,0.324,0.308,0.213,-0.301,0.034,-0.234,-0.072,-0.203,-0.316,-0.306,-0.378],[0.093,0.189,0.211,0.314,0.176,0.213,0.397,0.213,-0.248,0.002,-0.189,-0.082,-0.247,-0.339,-0.333,-0.37],[0.158,0.21,0.149,0.275,0.313,0.191,0.226,0.296,-0.201,-0.039,-0.257,-0.045,-0.17,-0.335,-0.31,-0.459],[0.014,-0.005,0.141,0.382,0.366,0.346,0.064,0.334,-0.152,-0.025,-0.225,-0.078,-0.143,-0.377,-0.245,-0.397],[-0.105,0.006,0.021,0.228,0.374,0.277,0.345,0.429,-0.128,-0.022,-0.14,-0.166,-0.171,-0.211,-0.377,-0.358],[0.027,0.028,0.23,0.214,0.401,0.176,0.152,0.329,0.097,-0.029,-0.153,-0.176,-0.134,-0.243,-0.435,-0.485],[0.169,0.032,0.12,0.229,0.324,0.124,0.027,0.415,0.103,-0.037,-0.039,-0.065,-0.236,-0.187,-0.575,-0.405],[0.031,-0.134,-0.143,0.099,0.52,0.175,0.306,0.264,0.145,-0.011,0.087,-0.143,-0.073,-0.335,-0.391,-0.397],[0.138,-0.268,-0.117,0.161,0.505,0.065,0.361,0.13,0.128,-0.095,0.129,0.062,-0.124,-0.315,-0.355,-0.406],[0.097,-0.191,0.05,0.116,0.473,0.216,0.318,0.092,0.141,-0.024,0.085,-0.057,-0.077,-0.407,-0.377,-0.457],[-0.014,-0.023,0.123,-0.056,0.316,0.301,0.36,0.361,-0.035,-0.083,0.137,-0.123,-0.09,-0.501,-0.332,-0.339],[0.131,0.172,-0.007,0.008,0.252,0.33,0.265,0.402,-0.009,-0.156,0.147,-0.246,-0.208,-0.403,-0.341,-0.337],[-0.007,0.045,0.075,0.162,0.264,0.333,0.176,0.412,0.067,0.049,0.069,-0.254,-0.261,-0.448,-0.322,-0.36],[0.14,-0.021,0.046,0.041,0.337,0.326,0.334,0.332,-0.03,-0.156,0.126,-0.277,-0.155,-0.477,-0.265,-0.3],[0.195,0.028,-0.149,-0.11,0.42,0.268,0.323,0.406,-0.036,-0.16,0.106,-0.192,-0.186,-0.373,-0.328,-0.214],[0.19,0.09,0.025,0.086,0.374,0.137,0.398,0.39,-0.071,-0.183,0.011,-0.247,-0.211,-0.338,-0.278,-0.373],[0.271,0.47,-0.048,0.043,0.247,0.091,0.303,0.272,-0.049,-0.152,-0.045,-0.233,-0.124,-0.328,-0.333,-0.387],[0.384,0.477,-0.13,-0.065,0.107,0.115,0.343,0.256,-0.077,-0.152,0.005,-0.201,-0.094,-0.277,-0.33,-0.361],[0.374,0.48,-0.028,-0.013,0.114,0.063,0.274,0.24,0.014,-0.187,0.045,-0.168,-0.124,-0.3,-0.385,-0.398],[0.375,0.502,0.045,-0.047,0.081,0.012,0.27,0.278,-0.044,-0.208,0.039,-0.234,-0.066,-0.295,-0.315,-0.392],[0.406,0.465,0.067,0.077,0.233,0.001,0.186,0.19,-0.068,-0.266,0.05,-0.253,-0.1,-0.31,-0.304,-0.376],[0.407,0.477,0.048,0.08,0.238,0.01,0.157,0.2,-0.051,-0.238,0.035,-0.169,-0.167,-0.28,-0.357,-0.389],[0.34,0.515,0.14,0.136,0.222,-0.064,0.175,0.185,-0.128,-0.212,0.011,-0.171,-0.13,-0.279,-0.35,-0.389],[0.415,0.442,0.078,0.18,0.213,0.039,0.19,0.097,-0.07,-0.141,0.055,-0.273,-0.184,-0.339,-0.332,-0.37],[0.431,0.4,0.113,0.12,0.134,0.018,0.244,0.216,-0.01,-0.145,-0.039,-0.189,-0.213,-0.32,-0.341,-0.419],[0.337,0.377,0.12,0.184,0.131,0.052,0.185,0.276,0.002,-0.118,0.005,-0.178,-0.177,-0.34,-0.366,-0.488],[0.359,0.28,0.206,0.345,0.152,0.12,0.172,0.154,0,-0.191,-0.052,-0.262,-0.253,-0.244,-0.375,-0.409],[0.402,0.311,0.161,0.222,0.212,0.135,0.202,0.125,0.041,-0.207,-0.094,-0.269,-0.163,-0.316,-0.345,-0.416],[0.254,0.35,0.22,0.311,0.199,0.098,0.199,0.187,-0.071,-0.16,-0.08,-0.237,-0.175,-0.272,-0.376,-0.447],[0.328,0.232,0.275,0.381,0.245,0.004,0.118,0.229,-0.106,-0.177,-0.107,-0.2,-0.201,-0.284,-0.342,-0.395],[0.405,0.365,0.265,0.358,0.118,-0.029,0.077,0.16,-0.108,-0.088,-0.123,-0.209,-0.203,-0.248,-0.367,-0.372],[0.309,0.374,0.262,0.376,0.257,-0.008,0.14,0.041,-0.108,-0.102,-0.108,-0.184,-0.242,-0.306,-0.343,-0.358],[0.372,0.365,0.343,0.276,0.248,-0.026,0.087,0.07,-0.104,-0.094,-0.089,-0.248,-0.249,-0.273,-0.307,-0.371],[0.338,0.383,0.303,0.275,0.232,0.082,0.098,0.118,-0.149,-0.18,-0.108,-0.189,-0.2,-0.267,-0.376,-0.36]],"source":"NPO Ster Eind (zuiver v6.1)","fps":20,"bands":16}};
 
     /* =========================================================================
        GEVERIFIEERDE NEDERLANDSE RADIOZENDERS (NPO RADIO 2 = STANDAARD)
@@ -3016,7 +4099,8 @@
       const merged = { ...DEFAULT_SETTINGS, ...saved };
 
       if (!STATIONS.some((st) => st.id === merged.stationId)) merged.stationId = "npo-radio2";
-      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station", "zen"].includes(merged.theme)) merged.theme = "walnut";
+      if (merged.theme === "zen") merged.theme = "walnut";
+      if (!["walnut", "dj", "station", "jukebox", "hifi", "studio", "winamp"].includes(merged.theme)) merged.theme = "walnut";
       if (!["smart", "jingle", "timer"].includes(merged.detectMode)) merged.detectMode = "smart";
       if (!merged.jinglesByStation || typeof merged.jinglesByStation !== "object") merged.jinglesByStation = {};
 
@@ -3080,8 +4164,8 @@
       suppressWindowUntilOutOfWindow: false,
       isFading: false,
       isFullscreen: false,
+      zenMode: false,
       wakeLock: null,
-      lastNonZenTheme: "walnut",
       needlePos: 0.5,
 
       // NPO Radio 2 official live API enrichment (cover art, DJ name, Top 2000 pos)
@@ -3126,6 +4210,9 @@
       // Jingle matching (with 60s peak-hold) + Micro-silence spot-gap tracker
       ringFrames: [],
       maxRingFrames: 420,
+      lastRadioAudioTime: -1,
+      lastDriftCheckAt: 0,
+      keepAliveOsc: null,
       jingleBands: null,
       lastStartMatchTime: 0,
       lastEndMatchTime: 0,
@@ -3323,22 +4410,90 @@
     }
 
     function applyTheme(theme) {
-      if (!["walnut", "jukebox", "hifi", "studio", "winamp", "station", "zen"].includes(theme)) theme = "walnut";
-      if (theme !== "zen") state.lastNonZenTheme = theme;
+      if (!["walnut", "dj", "station", "jukebox", "hifi", "studio", "winamp"].includes(theme)) theme = "walnut";
       state.settings.theme = theme;
       saveSettings();
 
-      document.body.classList.remove("theme-walnut", "theme-jukebox", "theme-hifi", "theme-studio", "theme-winamp", "theme-station", "theme-zen");
+      document.body.classList.remove("theme-walnut", "theme-dj", "theme-jukebox", "theme-hifi", "theme-studio", "theme-winamp", "theme-station", "theme-zen");
       document.body.classList.add("theme-" + theme);
 
       if ($("selTheme")) $("selTheme").value = theme;
       if (theme === "jukebox") scheduleJukeboxBulbsReflow();
       if (theme === "station") startStationSteamLoop();
       else stopStationSteamLoop();
-      if (theme === "zen") requestScreenWakeLock();
-      else if (!state.isFullscreen) releaseScreenWakeLock();
+      updateDjBoothVisuals(state.needlePos);
       updateAllUi();
       drawVuMeter();
+    }
+
+    function applyZenMode(enabled) {
+      state.zenMode = !!enabled;
+      document.body.classList.toggle("zen-mode", state.zenMode);
+      const btn = $("btnZenMode");
+      if (btn) btn.classList.toggle("active", state.zenMode);
+      if (state.zenMode) {
+        if (state.settings.miniMode) applyMiniMode(false);
+        requestScreenWakeLock();
+      } else if (!state.isFullscreen) {
+        releaseScreenWakeLock();
+      }
+      updateAllUi();
+    }
+
+    function updateDjBoothVisuals(pos = state.needlePos) {
+      const deckR = $("djDeckRadio");
+      const deckS = $("djDeckSpotify");
+      if (!deckR || !deckS) return;
+
+      const p = Math.max(0.08, Math.min(0.92, isFinite(pos) ? pos : 0.5));
+      const norm = (p - 0.08) / 0.84; // 0 = full Radio, 1 = full Spotify
+      const radioWeight = state.poweredOn ? Math.max(0, Math.min(1, 1 - norm * 1.45)) : 0;
+      const spotifyWeight = state.poweredOn ? Math.max(0, Math.min(1, (norm - 0.31) * 1.45)) : 0;
+
+      // Smoothly articulate BOTH chrome S-shaped tonearms onto/off their vinyl platters!
+      const armR = $("djArmRadio");
+      const armS = $("djArmSpotify");
+      if (armR) armR.style.transform = `rotate(${(radioWeight * 25).toFixed(1)}deg)`;
+      if (armS) armS.style.transform = `rotate(${(-spotifyWeight * 25).toFixed(1)}deg)`;
+
+      // Live twin vertical channel faders + horizontal club crossfader!
+      const faderR = $("djFaderRadio");
+      const faderS = $("djFaderSpotify");
+      const xfThumb = $("djCrossfaderThumb");
+      if (faderR) faderR.style.bottom = (state.poweredOn ? (12 + (1 - norm) * 68) : 14).toFixed(1) + "%";
+      if (faderS) faderS.style.bottom = (state.poweredOn ? (12 + norm * 68) : 14).toFixed(1) + "%";
+      if (xfThumb) xfThumb.style.left = (state.poweredOn ? (12 + norm * 76) : 50).toFixed(1) + "%";
+
+      // Spinning platters + glowing orange/emerald LED jog rings!
+      const radioActive = state.poweredOn && (radioWeight > 0.25 || state.activeSource === "radio");
+      const spotifyActive = state.poweredOn && (spotifyWeight > 0.25 || state.activeSource === "spotify");
+      deckR.classList.toggle("is-live", radioActive);
+      deckR.classList.toggle("is-spinning", radioActive);
+      deckS.classList.toggle("is-live", spotifyActive);
+      deckS.classList.toggle("is-spinning", spotifyActive && (state.spotifyPlaying || state.isFading || spotifyWeight > 0.25));
+
+      const led1 = $("djLedCh1"), led2 = $("djLedCh2"), smartBtn = $("djBtnSmartFader");
+      if (led1) led1.className = "dj-ch-led" + (radioActive ? " lit-orange" : "");
+      if (led2) led2.className = "dj-ch-led" + (spotifyActive ? " lit-green" : "");
+      if (smartBtn) smartBtn.classList.toggle("is-auto", state.mode === "auto");
+
+      const st = getCurrentStation();
+      if ($("djDeckRadioTag")) $("djDeckRadioTag").textContent = `DECK 1 · ${st.shortName.toUpperCase()}`;
+      if ($("djXfLabelRadio")) $("djXfLabelRadio").textContent = st.shortName.toUpperCase();
+
+      // Update live spinning vinyl record center labels (with real cover art when available!)
+      const lblR = $("djLabelRadio");
+      if (lblR) {
+        lblR.innerHTML = (state.lastIcyClass === "music" && state.npoCoverUrl)
+          ? `<img src="${escapeHtml(state.npoCoverUrl)}" alt="" /><span>${escapeHtml(st.shortName.toUpperCase())}</span>`
+          : `<span>${escapeHtml(st.shortName.toUpperCase())}</span>`;
+      }
+      const lblS = $("djLabelSpotify");
+      if (lblS) {
+        lblS.innerHTML = (state.spotifyTrack && state.spotifyTrack.art)
+          ? `<img src="${escapeHtml(state.spotifyTrack.art)}" alt="" /><span>SPOTIFY</span>`
+          : `<span>SPOTIFY</span>`;
+      }
     }
 
     function applyMiniMode(enabled) {
@@ -3642,9 +4797,21 @@
         state.radioDelayNode.connect(state.radioGainNode);
         state.radioGainNode.connect(state.audioCtx.destination);
 
+        // Inaudible -100 dB keep-alive oscillator so Chromium/Edge NEVER throttles AudioContext or <audio> when radio is muted during Spotify!
+        try {
+          const kaOsc = state.audioCtx.createOscillator();
+          const kaGain = state.audioCtx.createGain();
+          kaOsc.frequency.value = 22;
+          kaGain.gain.value = 0.00001;
+          kaOsc.connect(kaGain);
+          kaGain.connect(state.audioCtx.destination);
+          kaOsc.start();
+          state.keepAliveOsc = kaOsc;
+        } catch (_) {}
+
         buildLogBandMap(state.audioCtx.sampleRate, state.analyserNode.frequencyBinCount);
         state.webAudioOk = true;
-        addLog(`Web Audio API actief (vooruitluister-buffer: ${initialLookSec}s + VU-meter + Ster-jingle gereed).`, "ok");
+        addLog(`Web Audio API actief (vooruitluister-buffer: ${initialLookSec}s + Anti-Drift + Ster Start/Eind gereed).`, "ok");
       } catch (e) {
         state.webAudioOk = false;
         addLog("Web Audio fallback actief: " + e.message, "warn");
@@ -3656,8 +4823,10 @@
       if (!state.usingPlainAudio && state.webAudioOk && state.radioGainNode && state.audioCtx) {
         if (state.audioCtx.state === "suspended") state.audioCtx.resume().catch(() => {});
         const now = state.audioCtx.currentTime;
+        // Keep floor at -90.5 dB (0.00003, 100% inaudible!) instead of literal 0 so Edge never throttles the muted <audio> decoder!
+        const safeVol = (state.poweredOn && vol < 0.00003) ? 0.00003 : vol;
         state.radioGainNode.gain.cancelScheduledValues(now);
-        state.radioGainNode.gain.setTargetAtTime(vol, now, 0.025);
+        state.radioGainNode.gain.setTargetAtTime(safeVol, now, 0.025);
         radioAudioCors.volume = 1;
       } else {
         radioAudioPlain.volume = vol;
@@ -3836,6 +5005,17 @@
         }
       }
 
+      // Lock ringFrames strictly to real decoded radioAudioCors.currentTime progress so any micro-stall NEVER stretches jingles!
+      const curRadioT = radioAudioCors.currentTime;
+      if (isFinite(curRadioT) && curRadioT > 0) {
+        if (state.lastRadioAudioTime >= 0) {
+          const dtRadio = curRadioT - state.lastRadioAudioTime;
+          if (dtRadio >= 0 && dtRadio < 0.025) return;
+          if (dtRadio < -0.5) state.ringFrames = [];
+        }
+        state.lastRadioAudioTime = curRadioT;
+      }
+
       state.analyserNode.getFloatFrequencyData(fftFloatBuf);
       const vec = new Float32Array(16);
       let mean = 0;
@@ -3868,11 +5048,11 @@
        Subtracts each frequency band's temporal mean across the 2.6s window, removing
        static voice timbre & spectral tilt so talking DJs score ~15-25% while a real
        repeating Ster-jingle scores ~65-90%! */
-    function computeTemplateScore(template) {
+    function computeTemplateScore(template, tailOffset = 0) {
       if (!template || !template.frames || !template.frames.length) return 0;
       const T = template.frames.length;
       const R = state.ringFrames.length;
-      if (R < T + 10) return 0;
+      if (R < T + tailOffset + 10) return 0;
 
       let cached = jingleZnccCache.get(template);
       if (!cached) {
@@ -3905,7 +5085,7 @@
       let best = 0;
 
       for (let shift = 0; shift <= 10; shift++) {
-        const startIdx = R - T - shift;
+        const startIdx = R - T - tailOffset - shift;
         liveMean.fill(0);
         let activeFrames = 0;
         for (let f = 0; f < T; f++) {
@@ -4411,6 +5591,24 @@
       const jingles = getStationJingles(st.id);
       const thresh = s.jingleThreshold / 100;
 
+      // 0.002 LIVE-EDGE DRIFT WATCHDOG (elke 10s): voorkomt dat Edge <audio> ooit minuten achterloopt op live tijdens Spotify!
+      if (!state.usingPlainAudio && state.webAudioOk && state.radioLive && nowMs - state.lastDriftCheckAt >= 10000) {
+        state.lastDriftCheckAt = nowMs;
+        try {
+          if (radioAudioCors.buffered && radioAudioCors.buffered.length > 0) {
+            const bufEnd = radioAudioCors.buffered.end(radioAudioCors.buffered.length - 1);
+            const lagSec = bufEnd - (radioAudioCors.currentTime || 0);
+            if (isFinite(lagSec) && lagSec > 45 && state.activeSource === "spotify" && !state.pendingSwitch) {
+              const targetT = Math.max(0, bufEnd - 12);
+              addLog(`⚡ Radio-stream liep ${Math.round(lagSec)}s achter live tijdens Spotify — trek buffer direct bij naar live!`, "warn");
+              radioAudioCors.currentTime = targetT;
+              state.ringFrames = [];
+              state.lastRadioAudioTime = targetT;
+            }
+          }
+        } catch (_) {}
+      }
+
       // 0.00 BUFFER-BRUG OP SPOTIFY: blijf op Spotify bij opstarten, zenderwissel of haperende stream zolang radiolampje niet groen + gebufferd is!
       if (state.startupWarmup) {
         if (state.activeSource !== "spotify" || state.mode !== "auto") {
@@ -4427,10 +5625,12 @@
             (lookSec > 0 && elapsedPlaying >= lookSec * 1000 && state.vuLevel > 0.025) ||
             (lookSec > 0 && elapsedPlaying >= (lookSec + 2.5) * 1000)
           );
-          if (jingles.start && !state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 68) {
-            const sScore = computeTemplateScore(jingles.start);
-            const eScore = jingles.shared ? sScore : (jingles.end ? computeTemplateScore(jingles.end) : 0);
-            if (sScore >= thresh && (jingles.shared || !jingles.end || sScore >= eScore + 0.05)) {
+          if (jingles.start && !state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 84) {
+            const tailDiff = (jingles.end && !jingles.shared && jingles.start.frames.length > jingles.end.frames.length)
+              ? (jingles.start.frames.length - jingles.end.frames.length) : 0;
+            const sScore = computeTemplateScore(jingles.start, 0);
+            const eScore = jingles.shared ? sScore : (jingles.end ? computeTemplateScore(jingles.end, tailDiff) : 0);
+            if (sScore >= thresh && (jingles.shared || !jingles.end || sScore >= eScore + 0.08)) {
               state.startupWarmup = false;
               state.adStartedAt = nowMs;
               state.adMusicSince = 0;
@@ -4527,27 +5727,30 @@
         }
       }
 
-      // 1. Live Jingle Matching (2D-ZNCC anti-DJ + zuivere gedeelde Ster-kern op NPO + onderlinge uitsluiting bij aparte eigen jingles!)
+      // 1. Live Jingle Matching (100% pure audio-stream 2D-ZNCC — géén ICY-afhankelijkheid! Onset-aligned Start 74f vs End 60f!)
       if (nowMs - state.peakStartAt > 60000) state.peakStartScore = 0;
       if (nowMs - state.peakEndAt > 60000) state.peakEndScore = 0;
 
-      if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 68) {
-        const startScore = jingles.start ? computeTemplateScore(jingles.start) : 0;
-        const endScore = jingles.shared ? startScore : (jingles.end ? computeTemplateScore(jingles.end) : 0);
+      const minRing = Math.max(70, (jingles.start ? jingles.start.frames.length : 60) + 10);
+      if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= minRing) {
+        const tailDiff = (jingles.start && jingles.end && !jingles.shared && jingles.start.frames.length > jingles.end.frames.length)
+          ? (jingles.start.frames.length - jingles.end.frames.length) : 0;
+        const startScore = jingles.start ? computeTemplateScore(jingles.start, 0) : 0;
+        const endScore = jingles.shared ? startScore : (jingles.end ? computeTemplateScore(jingles.end, tailDiff) : 0);
         state.liveStartScore = startScore;
         state.liveEndScore = endScore;
         if (startScore > state.peakStartScore) { state.peakStartScore = startScore; state.peakStartAt = nowMs; }
         if (endScore > state.peakEndScore) { state.peakEndScore = endScore; state.peakEndAt = nowMs; }
 
-        const startBeatsEnd = jingles.shared || !jingles.end || (startScore >= endScore + 0.05);
-        const startThresh = (st.icy && state.lastIcyClass === "music") ? Math.max(thresh, 0.72) : thresh;
-        const endThresh = Math.max(thresh, 0.56);
-        const endBeatsStart = jingles.shared || !jingles.start || (endScore >= startScore + 0.05);
+        const startBeatsEnd = jingles.shared || !jingles.end || (startScore >= endScore + 0.08);
+        const startThresh = thresh;
+        const endThresh = Math.max(thresh, 0.58);
+        const endBeatsStart = jingles.shared || !jingles.start || (endScore >= startScore + 0.08);
 
         if (jingles.start && state.activeSource === "radio") {
           if (startScore >= 0.42 && startScore < startThresh && startBeatsEnd && nowMs - state.lastStartNearLogAt > 15000) {
             state.lastStartNearLogAt = nowMs;
-            addLog(`🎯 Start-pingel bijna-match: ${Math.round(startScore * 100)}% (drempel nu ${Math.round(startThresh * 100)}%).`, "ok");
+            addLog(`🎯 Start-pingel bijna-match: ${Math.round(startScore * 100)}% vs eind ${Math.round(endScore * 100)}% (drempel ${Math.round(startThresh * 100)}%).`, "ok");
           }
           if (
             startScore >= startThresh &&
@@ -4561,16 +5764,17 @@
             const pct = Math.round(startScore * 100);
             const lookSec = getActiveLookAheadSec();
             const fadeSec = Math.max(0.4, parseFloat(s.fadeDurationSec) || 1.8);
-            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - 2.9 - fadeSec - 0.3) * 1000)) : 0;
+            const tplSec = jingles.start.frames.length / 20;
+            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - tplSec - fadeSec - 0.2) * 1000)) : 0;
             if (waitMs > 150) {
-              state.pendingSwitch = { target: "spotify", fireAt: nowMs + waitMs, reason: `Jingle (${pct}%)` };
-              addLog(`🎯 Ster start-pingel (${pct}%) vooruit gehoord! Knipt over ${(waitMs / 1000).toFixed(1)}s (vóór reclame) naar Spotify!`, "ad");
+              state.pendingSwitch = { target: "spotify", fireAt: nowMs + waitMs, reason: `Ster Start (${pct}%)` };
+              addLog(`🎯 Ster start-pingel (${pct}% vs eind ${Math.round(endScore * 100)}%) vooruit gehoord! Knipt over ${(waitMs / 1000).toFixed(1)}s naar Spotify!`, "ad");
               showToast(`🎯 Ster-blok vooruit gespot — knipt over ${Math.max(1, Math.ceil(waitMs / 1000))}s vóór reclame over!`);
               updateAllUi();
             } else {
-              addLog(`🎯 Reclame-start pingel herkend (${pct}%) op ${st.shortName} → Spotify!`, "ad");
+              addLog(`🎯 Ster start-pingel herkend (${pct}% vs eind ${Math.round(endScore * 100)}%) op ${st.shortName} → Spotify!`, "ad");
               showToast(`🎯 Start-pingel (${pct}%) → Spotify`);
-              switchToSource("spotify", `Jingle (${pct}%)`);
+              switchToSource("spotify", `Ster Start (${pct}%)`);
             }
             return;
           }
@@ -4579,7 +5783,7 @@
         if (jingles.end && state.activeSource === "spotify") {
           if (endScore >= 0.42 && endScore < endThresh && endBeatsStart && nowMs - state.lastEndNearLogAt > 15000) {
             state.lastEndNearLogAt = nowMs;
-            addLog(`🎯 Eind-pingel bijna-match: ${Math.round(endScore * 100)}% (drempel staat op ${Math.round(endThresh * 100)}%).`, "ok");
+            addLog(`🎯 Eind-pingel bijna-match: ${Math.round(endScore * 100)}% vs start ${Math.round(startScore * 100)}% (drempel ${Math.round(endThresh * 100)}%).`, "ok");
           }
           if (
             endScore >= endThresh &&
@@ -4595,18 +5799,19 @@
             state.startupAdGuard = false;
             const pct = Math.round(endScore * 100);
             const lookSec = getActiveLookAheadSec();
-            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec + 0.1) * 1000)) : 0;
+            // Because End (60f) is onset-aligned with Start (74f), tailDiff (0.7s) already elapsed after jingle end -> wait lookSec - 0.4s!
+            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - (tailDiff / 20) + 0.3) * 1000)) : 0;
             if (waitMs > 150) {
-              state.pendingSwitch = { target: "radio", fireAt: nowMs + waitMs, reason: `Eind-pingel (${pct}%)` };
-              addLog(`🎯 Ster eind-pingel (${pct}%) vooruit gehoord! Wacht ${(waitMs / 1000).toFixed(1)}s tot reclame uit buffer is → ${st.shortName}!`, "ok");
+              state.pendingSwitch = { target: "radio", fireAt: nowMs + waitMs, reason: `Ster Eind (${pct}%)` };
+              addLog(`🎯 Ster eind-pingel (${pct}% vs start ${Math.round(startScore * 100)}%) vooruit gehoord! Wacht ${(waitMs / 1000).toFixed(1)}s tot reclame uit buffer is → ${st.shortName}!`, "ok");
               showToast(`🎯 Einde reclame gespot — terug naar ${st.shortName} over ${Math.ceil(waitMs / 1000)}s`);
               updateAllUi();
             } else {
-              addLog(`🎯 Reclame-einde pingel herkend (${pct}%) → terug naar ${st.shortName}!`, "ok");
+              addLog(`🎯 Ster eind-pingel herkend (${pct}% vs start ${Math.round(startScore * 100)}%) → terug naar ${st.shortName}!`, "ok");
               showToast(`🎯 Einde reclame (${pct}%) → terug naar ${st.shortName}`);
               state.manualAdOneShot = false;
               if (nowMs - state.adStartedAt >= 45000) state.suppressWindowUntilOutOfWindow = true;
-              switchToSource("radio", `Eind-pingel (${pct}%)`);
+              switchToSource("radio", `Ster Eind (${pct}%)`);
             }
             return;
           }
@@ -4618,35 +5823,6 @@
 
       const inWindow = isInConfiguredAdWindow(now);
       if (!inWindow) state.suppressWindowUntilOutOfWindow = false;
-
-      // 1.5 SLIM ICY-MUZIEK VANGNET (alleen als reserve wanneer een Ster eind-pingel ooit gemist werd — kan nooit tijdens reclamespotjes vals terugschakelen!)
-      if (
-        state.activeSource === "spotify" &&
-        !state.skipTrackMode &&
-        !state.startupAdGuard &&
-        !(state.pendingSwitch && state.pendingSwitch.target === "radio") &&
-        (state.mode === "auto" || state.manualAdOneShot) &&
-        s.returnOnNewTrack &&
-        st.icy &&
-        jingles.end &&
-        state.adStartedAt > 0 &&
-        nowMs - state.adStartedAt >= 45000
-      ) {
-        const recentGaps35 = state.silenceGapTimes.filter((t) => nowMs - t <= 35000).length;
-        const twoSongsPassed = state.adMusicTracks.length >= 2;
-        const cleanSong35s = state.lastIcyClass === "music" && state.adMusicSince > 0 && (nowMs - state.adMusicSince >= 35000) && recentGaps35 === 0;
-        if (twoSongsPassed || cleanSong35s) {
-          const reasonTxt = twoSongsPassed
-            ? `2e nieuwe plaat op ${st.shortName} (${state.lastIcyRaw})`
-            : `35s onafgebroken muziek zonder spot-pauzes (${state.lastIcyRaw})`;
-          addLog(`🎵 ICY-vangnet: ${reasonTxt} → terug naar ${st.shortName}!`, "ok");
-          showToast(`🎵 Muziek speelt weer op ${st.shortName} → terug naar radio!`);
-          state.manualAdOneShot = false;
-          state.suppressWindowUntilOutOfWindow = true;
-          switchToSource("radio", `Muziek terug op ${st.shortName}`);
-          return;
-        }
-      }
 
       if (state.activeSource === "spotify" && !state.skipTrackMode && !state.startupAdGuard && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
         const elapsedMin = (nowMs - state.adStartedAt) / 60000;
@@ -4662,7 +5838,8 @@
 
       if (s.detectMode === "smart") {
         if (state.activeSource === "radio") {
-          if (state.lastIcyClass === "ad_explicit") {
+          // Op zenders MET ingebouwde Ster-jingles (NPO) schakelen we 100% puur op audio-pingels (géén ICY-schakeling!).
+          if (!jingles.start && state.lastIcyClass === "ad_explicit") {
             addLog("ICY meldt expliciet reclame → Spotify!", "ad");
             showToast("📢 Reclame gedetecteerd (ICY) → Spotify");
             switchToSource("spotify", "ICY Reclame");
@@ -5442,6 +6619,8 @@
       state.radioBufferingSince = Date.now();
       state.radioPlayingStartedAt = 0;
       state.bufferReadyAt = 0;
+      state.lastRadioAudioTime = -1;
+      state.ringFrames = [];
       $("dotRadioConn").className = "dot on-amber";
       $("lblRadioConn").textContent = "Radio: Bufferen…";
       setRadioOutputGain(state.activeSource === "radio" && !state.startupWarmup ? state.settings.volume / 100 : 0);
@@ -5544,6 +6723,7 @@
             if (spTarget && spTarget.isBrowser) await setSpotifyOutputVolume(masterVol * p, spTarget);
             state.needlePos = 0.08 + p * 0.84;
             $("tunerNeedle").style.left = (state.needlePos * 100).toFixed(1) + "%";
+            updateDjBoothVisuals(state.needlePos);
             await sleep(stepMs);
           }
           state.activeSource = "spotify";
@@ -5555,6 +6735,7 @@
             if (spTarget && spTarget.isBrowser) await setSpotifyOutputVolume(masterVol * (1 - p), spTarget);
             state.needlePos = 0.92 - p * 0.84;
             $("tunerNeedle").style.left = (state.needlePos * 100).toFixed(1) + "%";
+            updateDjBoothVisuals(state.needlePos);
             await sleep(stepMs);
           }
           await pauseSpotifyNow();
@@ -5736,6 +6917,45 @@
       vuCtx.textAlign = "left";
       const theme = state.settings.theme || "walnut";
       const lvl = state.poweredOn ? Math.max(0, Math.min(1, state.vuLevel)) : 0;
+
+      // 0) 🎧 DJ BOOTH (Pioneer Club Controller): Twin-Channel Segmented Club LED Master Meter (Green -> Orange -> Peak Red)!
+      if (theme === "dj") {
+        vuCtx.fillStyle = "#090b0e";
+        vuCtx.fillRect(0, 0, w, h);
+        const segs = 24, leftPad = 24, rightPad = 8, gap = 2;
+        const segW = Math.floor((w - leftPad - rightPad - gap * (segs - 1)) / segs);
+        const lVal = state.poweredOn ? state.vuLevelL : 0;
+        const rVal = state.poweredOn ? state.vuLevelR : 0;
+        const pL = state.poweredOn ? state.vuPeakL : 0;
+        const pR = state.poweredOn ? state.vuPeakR : 0;
+        const drawClubRow = (label, y, val, peak) => {
+          vuCtx.font = "bold 9px 'JetBrains Mono', monospace";
+          vuCtx.fillStyle = "#ff8c1a";
+          vuCtx.fillText(label, 5, y + 12);
+          const lit = Math.round(val * segs);
+          const pIdx = Math.min(segs - 1, Math.round(peak * (segs - 1)));
+          for (let i = 0; i < segs; i++) {
+            const x = leftPad + i * (segW + gap);
+            const col = i >= 20 ? "#ff2e2e" : (i >= 14 ? "#ff8c1a" : "#1ee366");
+            const isLit = i < lit;
+            const isPeak = peak > 0.04 && i === pIdx;
+            if (isLit || isPeak) {
+              vuCtx.save();
+              vuCtx.shadowColor = isPeak ? "#ffffff" : col;
+              vuCtx.shadowBlur = isPeak ? 8 : 5;
+              vuCtx.fillStyle = isPeak ? "#ffffff" : col;
+              vuCtx.fillRect(x, y, segW, 14);
+              vuCtx.restore();
+            } else {
+              vuCtx.fillStyle = i >= 20 ? "rgba(255,46,46,0.14)" : (i >= 14 ? "rgba(255,140,26,0.13)" : "rgba(30,227,102,0.12)");
+              vuCtx.fillRect(x, y, segW, 14);
+            }
+          }
+        };
+        drawClubRow("M1", 14, lVal, pL);
+        drawClubRow("M2", 46, rVal, pR);
+        return;
+      }
 
       // 1) ⚡ WINAMP (1999): 16-Band Green -> Yellow -> Red LED Spectrum Analyzer + white peak caps
       if (theme === "winamp") {
@@ -6086,7 +7306,7 @@
       $("cardRadio").classList.remove("active-radio");
       $("cardSpotify").classList.remove("active-spotify");
 
-      const isZen = state.settings.theme === "zen";
+      const isZen = state.zenMode;
       if (!state.poweredOn) {
         tag.textContent = isZen ? "Stand-by" : "STAND-BY";
         $("vuLabel").textContent = `VU · ${st.shortName.toUpperCase()}`;
@@ -6114,6 +7334,7 @@
       if (!state.isFading) {
         state.needlePos = !state.poweredOn ? 0.5 : (state.activeSource === "radio" ? 0.08 : 0.92);
         $("tunerNeedle").style.left = (state.needlePos * 100).toFixed(1) + "%";
+        updateDjBoothVisuals(state.needlePos);
       }
 
       const modeName =
@@ -6377,14 +7598,25 @@
     }
 
     function wireEvents() {
-      // Theme dropdown, Zen exit button, Mini-player & Fullscreen
+      // Theme dropdown, Standalone Klokmodus button, Mini-player & Fullscreen
       $("selTheme").addEventListener("change", (e) => applyTheme(e.target.value));
-      $("btnExitZen").addEventListener("click", () => applyTheme(state.lastNonZenTheme || "walnut"));
+      $("btnZenMode").addEventListener("click", () => applyZenMode(!state.zenMode));
+      $("btnExitZen").addEventListener("click", () => applyZenMode(false));
       $("btnMiniMode").addEventListener("click", () => {
         if (!state.settings.miniMode && state.isFullscreen) toggleFullscreen();
+        if (!state.settings.miniMode && state.zenMode) applyZenMode(false);
         applyMiniMode(!state.settings.miniMode);
       });
       $("btnFullscreen").addEventListener("click", toggleFullscreen);
+
+      // Interactive DJ Booth Turntables & Smart Fader
+      if ($("djPlatterRadio")) $("djPlatterRadio").addEventListener("click", () => $("btnRadio").click());
+      if ($("djBtnPlayRadio")) $("djBtnPlayRadio").addEventListener("click", () => $("btnRadio").click());
+      if ($("djBtnCueRadio")) $("djBtnCueRadio").addEventListener("click", () => $("btnRadio").click());
+      if ($("djPlatterSpotify")) $("djPlatterSpotify").addEventListener("click", () => $("btnSpotify").click());
+      if ($("djBtnPlaySpotify")) $("djBtnPlaySpotify").addEventListener("click", () => $("btnSpotify").click());
+      if ($("djBtnCueSpotify")) $("djBtnCueSpotify").addEventListener("click", () => $("btnSpotify").click());
+      if ($("djBtnSmartFader")) $("djBtnSmartFader").addEventListener("click", () => $("btnAuto").click());
 
       const onFsChange = () => {
         const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
@@ -6393,7 +7625,7 @@
       document.addEventListener("fullscreenchange", onFsChange);
       document.addEventListener("webkitfullscreenchange", onFsChange);
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible" && state.isFullscreen) requestScreenWakeLock();
+        if (document.visibilityState === "visible" && (state.isFullscreen || state.zenMode)) requestScreenWakeLock();
       });
       document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -6404,8 +7636,8 @@
           toggleFullscreen();
         } else if (e.key === "Escape") {
           if (!$("sonosModal").classList.contains("hidden")) { openSonosModal(false); return; }
-          if (state.settings.theme === "zen" && !(document.fullscreenElement || document.webkitFullscreenElement)) {
-            applyTheme(state.lastNonZenTheme || "walnut");
+          if (state.zenMode && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+            applyZenMode(false);
             return;
           }
           if (state.isFullscreen && !(document.fullscreenElement || document.webkitFullscreenElement)) {
@@ -6726,7 +7958,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v5.5 gereed (standaard: ${getCurrentStation().name} · 🎯 Zuivere Ster-kern + strakke terugkomst + achtergrond-klok).`, "ok");
+      addLog(`Martin's Radio Mixer v6.1 gereed (standaard: ${getCurrentStation().name} · 🎯 100% pure audio Ster Start/Eind + ⚡ Anti-Drift + 🎧 DJ Booth).`, "ok");
     }
 
     boot();
