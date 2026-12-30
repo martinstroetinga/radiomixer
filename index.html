@@ -1296,10 +1296,10 @@
       white-space: nowrap;
     }
     body.theme-station .station-clock-svg {
-      width: 112px;
-      height: 112px;
+      width: 146px;
+      height: 146px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 18px rgba(255, 208, 110, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 0 22px rgba(255, 208, 110, 0.6)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.78));
     }
 
     body.theme-station .grille {
@@ -2169,8 +2169,6 @@
       <div class="station-clock-banner" aria-hidden="true">
         <div class="st-arch-wing">
           <span class="st-iron-line"></span>
-          <span class="st-wing-label">SPOOR 2 · CENTRAAL</span>
-          <span class="st-iron-line"></span>
         </div>
         <svg class="station-clock-svg" id="stationClockSvg" viewBox="0 0 140 140" role="img" aria-label="Stationsklok">
           <defs>
@@ -2222,8 +2220,6 @@
           <circle cx="70" cy="70" r="4.2" fill="url(#stBrassRim)" stroke="#1b140c" stroke-width="1.2" />
         </svg>
         <div class="st-arch-wing">
-          <span class="st-iron-line"></span>
-          <span class="st-wing-label">VERTREK · STOOMEXPRES</span>
           <span class="st-iron-line"></span>
         </div>
       </div>
@@ -2662,7 +2658,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 5.1 — 🚂 Treinstation + Live Klok &amp; Stoom · ⚡ Winamp 2.x · ⏪ 6s Vooruitluisteren</span>
+        <span>Firmware 5.2 — 🚂 Treinstation + Grote Live Klok &amp; Stoom · ⚡ Winamp 2.x · 6 VU-meters</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -6421,7 +6417,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v5.1 gereed (standaard: ${getCurrentStation().name} · 🚂 Treinstation + ⚡ Winamp 2.x + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
+      addLog(`Martin's Radio Mixer v5.2 gereed (standaard: ${getCurrentStation().name} · 🚂 Treinstation + ⚡ Winamp 2.x + 6 VU-meters).`, "ok");
     }
 
     boot();
