@@ -1681,7 +1681,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 4.7 — 🎵 Spotify Opstart-warmup (wacht op groen) · ⏪ 6s Vooruitluisteren · Ster-pingel</span>
+        <span>Firmware 4.8 — 🎵 Spotify bij Bufferen &amp; Zenderwissel · ⏪ 6s Vooruitluisteren · Ster-pingel</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -2003,6 +2003,7 @@
       usingPlainAudio: false,
       bufferReadyAt: 0,
       radioLive: false,
+      radioBufferingSince: 0,
       radioPlayingStartedAt: 0,
       startupWarmup: false,
       startupWarmupStartedAt: 0,
@@ -2398,6 +2399,16 @@
         $("radioTrackTitle").textContent = "Verbinden met " + st.name + "…";
         $("radioTrackArtist").textContent = st.icy ? "ICY-metadata ophalen…" : "Stream actief (geen publieke ICY-header)";
         $("radioClassBadge").textContent = "—";
+
+        const bridgeOnSpotify = state.mode === "auto" && state.spotifyConnected;
+        if (bridgeOnSpotify) {
+          state.startupWarmup = true;
+          state.startupWarmupStartedAt = Date.now();
+          state.manualAdOneShot = false;
+          state.skipTrackMode = false;
+          state.adTriggerReason = `Bufferen (${st.shortName})`;
+        }
+
         startRadioStream(false);
         if (st.icy) {
           startIcyPolling();
@@ -2407,6 +2418,11 @@
           $("lblIcy").textContent = "ICY: N.v.t.";
         }
         startNpoMetaPolling();
+
+        if (bridgeOnSpotify && state.activeSource === "radio") {
+          addLog(`🎵 Zenderwissel: even naar Spotify terwijl ${st.name} buffert…`, "ok");
+          switchToSource("spotify", `Bufferen (${st.shortName})`);
+        }
       }
       updateAllUi();
     }
@@ -3150,8 +3166,9 @@
       const jingles = getStationJingles(st.id);
       const thresh = s.jingleThreshold / 100;
 
-      // 0.00 OPSTART-WARMUP OP SPOTIFY: blijf op Spotify zolang radio-lampje oranje/rood is; pas over als groen + buffer vol!
+      // 0.00 BUFFER-BRUG OP SPOTIFY: blijf op Spotify bij opstarten, zenderwissel of haperende stream zolang radiolampje niet groen + gebufferd is!
       if (state.startupWarmup) {
+        if (state.isFading) return;
         if (state.activeSource !== "spotify" || state.mode !== "auto") {
           state.startupWarmup = false;
         } else {
@@ -3162,9 +3179,9 @@
           const lookSec = getActiveLookAheadSec();
           const elapsedPlaying = state.radioPlayingStartedAt > 0 ? (nowMs - state.radioPlayingStartedAt) : 0;
           const delayFilled = state.radioPlayingStartedAt > 0 && (
-            lookSec === 0 ||
-            (elapsedPlaying >= lookSec * 1000 && state.vuLevel > 0.025) ||
-            elapsedPlaying >= (lookSec + 2.5) * 1000
+            (lookSec === 0 && elapsedPlaying >= 1200) ||
+            (lookSec > 0 && elapsedPlaying >= lookSec * 1000 && state.vuLevel > 0.025) ||
+            (lookSec > 0 && elapsedPlaying >= (lookSec + 2.5) * 1000)
           );
           if (jingles.start && !state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 66) {
             const sScore = computeTemplateScore(jingles.start);
@@ -3173,7 +3190,7 @@
               state.startupWarmup = false;
               state.adStartedAt = nowMs;
               state.adTriggerReason = `Jingle (${Math.round(sScore * 100)}%)`;
-              addLog(`🎯 Reclame-start tijdens opstarten gedetecteerd (${Math.round(sScore * 100)}%) — blijft op Spotify!`, "ad");
+              addLog(`🎯 Reclame-start tijdens bufferen gedetecteerd (${Math.round(sScore * 100)}%) — blijft op Spotify!`, "ad");
               updateAllUi();
               return;
             }
@@ -3187,6 +3204,24 @@
           }
           return;
         }
+      }
+
+      // 0.005 TUSSENTIJDS BUFFEREN OP RADIO (in AUTO-modus, niet bij handmatige Radio-override): schakel na 2s oranje/rood over naar Spotify!
+      if (
+        state.mode === "auto" &&
+        state.activeSource === "radio" &&
+        !state.radioLive &&
+        !state.isFading &&
+        state.spotifyConnected &&
+        state.radioBufferingSince > 0 &&
+        nowMs - state.radioBufferingSince >= 2000
+      ) {
+        state.startupWarmup = true;
+        state.startupWarmupStartedAt = nowMs;
+        cancelPendingSwitch();
+        addLog(`⏳ ${st.shortName} buffert (>2s) — tijdelijk naar Spotify tot het lampje weer groen is!`, "ok");
+        switchToSource("spotify", `Bufferen (${st.shortName})`);
+        return;
       }
 
       // 0.0 GEPLANDE VOORUITLUISTER-OVERGANG UITVOEREN (precies vóór Ster-start of ná Ster-eind!)
@@ -3996,6 +4031,7 @@
         cancelPendingSwitch();
         state.bufferReadyAt = 0;
         state.radioLive = false;
+        state.radioBufferingSince = 0;
         state.radioPlayingStartedAt = 0;
         state.startupWarmup = false;
         stopIcyPolling();
@@ -4018,7 +4054,7 @@
         try { await state.spotifyPlayer.activateElement(); } catch (_) {}
       }
 
-      const useSpotifyWarmup = state.spotifyConnected && st.cors && state.webAudioOk && getActiveLookAheadSec() > 0;
+      const useSpotifyWarmup = state.spotifyConnected;
 
       state.poweredOn = true;
       state.mode = "auto";
@@ -4097,11 +4133,12 @@
       el.src = url;
       if (!usePlain && state.webAudioOk) applyLookAheadDelay(false);
       state.radioLive = false;
+      state.radioBufferingSince = Date.now();
       state.radioPlayingStartedAt = 0;
       state.bufferReadyAt = 0;
       $("dotRadioConn").className = "dot on-amber";
       $("lblRadioConn").textContent = "Radio: Bufferen…";
-      setRadioOutputGain(state.activeSource === "radio" ? state.settings.volume / 100 : 0);
+      setRadioOutputGain(state.activeSource === "radio" && !state.startupWarmup ? state.settings.volume / 100 : 0);
 
       const playPromise = el.play();
       if (playPromise && playPromise.catch) {
@@ -4123,18 +4160,20 @@
         if (!state.poweredOn) return;
         if ((isCorsEl && state.usingPlainAudio) || (!isCorsEl && !state.usingPlainAudio)) return;
         state.radioLive = true;
+        state.radioBufferingSince = 0;
         $("dotRadioConn").className = "dot on-green";
         $("lblRadioConn").textContent = "Radio: Live";
         if (!state.radioPlayingStartedAt) {
           state.radioPlayingStartedAt = Date.now();
           const lookSec = getActiveLookAheadSec();
-          state.bufferReadyAt = lookSec > 0 ? Date.now() + lookSec * 1000 : 0;
+          state.bufferReadyAt = lookSec > 0 ? Date.now() + lookSec * 1000 : Date.now() + 1200;
         }
       });
       const markBuffering = () => {
         if (!state.poweredOn) return;
         if ((isCorsEl && state.usingPlainAudio) || (!isCorsEl && !state.usingPlainAudio)) return;
         state.radioLive = false;
+        if (!state.radioBufferingSince) state.radioBufferingSince = Date.now();
         if (state.startupWarmup) {
           state.radioPlayingStartedAt = 0;
           state.bufferReadyAt = 0;
@@ -4148,6 +4187,7 @@
         if (!state.poweredOn) return;
         if ((isCorsEl && state.usingPlainAudio) || (!isCorsEl && !state.usingPlainAudio)) return;
         state.radioLive = false;
+        if (!state.radioBufferingSince) state.radioBufferingSince = Date.now();
         state.radioPlayingStartedAt = 0;
         state.bufferReadyAt = 0;
         if (isCorsEl) {
@@ -4180,6 +4220,11 @@
           state.adTriggerReason = reason || "Handmatig";
           state.lastTrackBeforeAd = state.lastMusicRaw || "";
           const spTarget = await startOrResumeSpotify();
+          if (!spTarget && state.startupWarmup) {
+            state.startupWarmup = false;
+            setRadioOutputGain(masterVol);
+            return;
+          }
 
           if (spTarget && !spTarget.isBrowser) {
             setSpotifyOutputVolume(masterVol, spTarget);
@@ -4940,7 +4985,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v4.7 gereed (standaard: ${getCurrentStation().name} · 🎵 Spotify Opstart-warmup tot groen + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
+      addLog(`Martin's Radio Mixer v4.8 gereed (standaard: ${getCurrentStation().name} · 🎵 Spotify bij bufferen/zenderwissel + ⏪ ${state.settings.lookAheadSec ?? 6}s vooruitluisteren).`, "ok");
     }
 
     boot();

@@ -1,4 +1,4 @@
-# 📻 Martin's Radio Mixer v4.7 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
+# 📻 Martin's Radio Mixer v4.8 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
 
 Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **⏪ 6s vooruitluister-buffer** zodat hij **vóór het Ster-pingeltje** al knipt + **ingebouwde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **4 schakelbare retro-thema's** (waaronder een vloeiende **1955 Wurlitzer Jukebox**), **⛶ Volledig scherm** (`F`) en **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**).
 
@@ -26,8 +26,8 @@ Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Neder
   - **♡ Bewaar radio-plaat op Spotify:** 1 klik naast het Radio-nummer zoekt hem op en bewaart hem direct in je Spotify Liked Songs.
   - **Alle afspeellijsten + ❤️ Liked Songs + eigen playlist-link plakken.**
   - **⏮ / ⏭ knoppen** om Spotify-nummers over te slaan, plus **echt pauzeren & hervatten**.
-- **🎵 Directe Spotify Opstart-warmup & ⏪ 6s Vooruitluister-buffer (v4.7):**
-  - Klik op **▶ START** en Spotify speelt direct door zolang het radiolampje nog oranje is (*Bufferen…*) — pas zodra het lampje echt **groen** (`Radio: Live`) staat én de 6s vooruitluister-buffer vol is, fadet hij vloeiend over naar Radio 2 (0 seconden stilte!).
+- **🎵 Spotify Buffer-brug & ⏪ 6s Vooruitluister-buffer (v4.8):**
+  - Altijd stiltevrij luisteren in **✨ AUTO**-modus: zowel bij **▶ START**, bij het **wisselen van radiozender**, als wanneer een stream tussendoor hapert/buffert (>2s oranje/rood), springt de mixer automatisch op Spotify tot het radiolampje weer **groen** (`Radio: Live`) én de 6s vooruitluister-buffer vol is (tenzij je handmatig op de **📻 RADIO**-override klikt).
   - De Web Audio `DelayNode` laat de jingle-herkenner 6 sec vooruitluisteren, zodat de crossfade naar Spotify al **vóór de eerste toon van het Ster-pingeltje** klaar is — en pas terugschakelt zodra het Ster Eind-pingeltje uit de buffer is gelopen.
   - Op NPO-zenders schakelt de mixer tijdens reclame **100% puur op het Ster Eind-pingeltje** terug (vroege ICY-titels breken een reclameblok dus nooit meer af; max. reclameduur staat ruim op 15 min).
   - Open het **🔊 Sonos**-venster om direct de Windows Sonos-stream te starten/stoppen of eenmalig te installeren.
