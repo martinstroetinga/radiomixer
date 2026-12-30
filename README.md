@@ -1,4 +1,4 @@
-# 📻 Martin's Radio Mixer v6.1 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
+# 📻 Martin's Radio Mixer v6.2 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
 
 Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **⏪ 6s vooruitluister-buffer** zodat hij **vóór het Ster-pingeltje** al knipt + **ingebouwde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **6 schakelbare retro-thema's** (waaronder een **🚂 Victoriaans Treinstation** met grote live werkende stationsklok & stoomlocomotieven, **⚡ Winamp Classic 1999** en een vloeiende **1955 Wurlitzer Jukebox**!), **⛶ Volledig scherm** (`F`) en **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**).
 
@@ -9,7 +9,8 @@ Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Neder
   - **Werkt direct uit de doos zonder ICY-afhankelijkheid** op NPO Radio 2, 3FM, Radio 1 en Radio 5! ICY wordt alleen nog gebruikt voor titel/hoes op het scherm — alle schakelmomenten komen 100% rechtstreeks uit de echte audiostream.
   - **Zuiver gescheiden Ster START (3,7s) & Ster EIND (3,0s):** dubbel blind geverifieerd over meerdere dagen — **90–92%** op Ster Start en **98,4–98,9%** op Ster Eind (zowel vóór het NOS Journaal als ná het nieuws richting Top 2000!) tegenover max. **25,8%** op muziek, DJ's, reclamespots en nieuws.
   - **⚡ Edge Anti-Throttle & Live-Edge Watchdog:** voorkomt met een onhoorbare keep-alive (`-90 dB`) + `currentTime`-synchronisatie + buffer-watchdog dat Chromium/Edge de gedempte radiostream tijdens Spotify ooit vertraagt of minuten laat achterlopen op live!
-  - **🎧 DJ Booth (Dual Turntables) + 7 eigen stijlen + 🕒 losse klokmodus** (v6.0/v6.1).
+  - **🧪 Ingebouwde 1-klik Test-reclameblok (`74s`, v6.2):** Onder *Instellingen → Zender & Apparaten → 📜 Live Detectie-logboek* kun je op elk gewenst moment een echte 74-seconden NPO Radio 2-opname (`test-reclame.mp3`, incl. Ster Start, 33s reclame, Ster Eind en Top 2000-opener) door de volledige mixer en vooruitluister-buffer laten lopen zonder op het hele uur te wachten!
+  - **🎧 DJ Booth (Dual Turntables) + 7 eigen stijlen + 🕒 losse klokmodus** (v6.0–v6.2).
   - **🔇 Micro-stilte detector:** herkent op commerciële zenders zonder vaste jingle de korte spot-pauzes (`150–900 ms`) tussen reclamespotjes (3–5×/min vs. 0×/min bij muziek en nieuws).
   - Live **albumhoes, DJ-naam & Top 2000-notering** op NPO Radio 2 via de officiële NPO-feed!
 - **⏭ Skip irritant radio-nummer:**

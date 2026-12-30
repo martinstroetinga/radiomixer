@@ -3844,6 +3844,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
               <h4 style="margin:0;">📜 Live Detectie-logboek</h4>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="mini-btn" id="btnTestAdBlock" type="button" title="Speel een echte NPO Radio 2 test-opname (74s) met Ster Start, 33s reclame en Ster Eind om het overschakelen direct te testen!">🧪 Test reclameblok (74s)</button>
                 <button class="mini-btn" id="btnToggleAdvDetect" type="button" title="Toon of verberg de geavanceerde reclame-instellingen">🔧 Geavanceerde detectie</button>
                 <button class="mini-btn" id="btnClearLog" type="button">Leeg log</button>
               </div>
@@ -3854,7 +3855,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 6.1 — 🎯 Zuivere Ster Start/Eind (98%) · ⚡ Anti-Drift · 🎧 DJ Booth · 🕒 Klokmodus</span>
+        <span>Firmware 6.2 — 🧪 Test-reclameblok (74s) · 🎯 Ster Start/Eind (98%) · ⚡ Anti-Drift · 🎧 DJ Booth</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -4193,6 +4194,8 @@
       startupWarmupStartedAt: 0,
       startupGuardEligible: false,
       startupAdGuard: false,
+      testMode: false,
+      testEndTimer: null,
       pendingSwitch: null,
       icyTimer: null,
       icyFetching: false,
@@ -4267,6 +4270,9 @@
         : st.url;
     }
     function getStationJingles(stationId = state.settings.stationId) {
+      if (state.testMode) {
+        return { start: BUILTIN_NPO_STER_JINGLES.start, end: BUILTIN_NPO_STER_JINGLES.end, shared: false };
+      }
       const saved = (state.settings.jinglesByStation && state.settings.jinglesByStation[stationId]) || null;
       const builtin = NPO_STER_STATIONS.has(stationId) ? BUILTIN_NPO_STER_JINGLES : null;
       if (!saved) {
@@ -5592,7 +5598,7 @@
       const thresh = s.jingleThreshold / 100;
 
       // 0.002 LIVE-EDGE DRIFT WATCHDOG (elke 10s): voorkomt dat Edge <audio> ooit minuten achterloopt op live tijdens Spotify!
-      if (!state.usingPlainAudio && state.webAudioOk && state.radioLive && nowMs - state.lastDriftCheckAt >= 10000) {
+      if (!state.testMode && !state.usingPlainAudio && state.webAudioOk && state.radioLive && nowMs - state.lastDriftCheckAt >= 10000) {
         state.lastDriftCheckAt = nowMs;
         try {
           if (radioAudioCors.buffered && radioAudioCors.buffered.length > 0) {
@@ -6513,6 +6519,9 @@
         state.startupWarmup = false;
         state.startupGuardEligible = false;
         state.startupAdGuard = false;
+        state.testMode = false;
+        clearTimeout(state.testEndTimer);
+        updateTestAdBlockBtn();
         stopIcyPolling();
         stopNpoMetaPolling();
         clearTimeout(state.reconnectTimer);
@@ -6603,7 +6612,105 @@
       updateAllUi();
     }
 
+    function updateTestAdBlockBtn() {
+      const btn = $("btnTestAdBlock");
+      if (!btn) return;
+      btn.textContent = state.testMode ? "⏹ Stop testblok" : "🧪 Test reclameblok (74s)";
+      btn.classList.toggle("danger", state.testMode);
+    }
+
+    async function startTestAdBlock() {
+      initWebAudio();
+      if (state.spotifyPlayer && typeof state.spotifyPlayer.activateElement === "function") {
+        try { await state.spotifyPlayer.activateElement(); } catch (_) {}
+      }
+      clearTimeout(state.testEndTimer);
+      stopIcyPolling();
+      stopNpoMetaPolling();
+      clearTimeout(state.reconnectTimer);
+      cancelPendingSwitch();
+      stopAllRadioElements();
+
+      state.testMode = true;
+      state.poweredOn = true;
+      state.mode = "auto";
+      state.activeSource = "radio";
+      state.startupWarmup = false;
+      state.startupGuardEligible = false;
+      state.startupAdGuard = false;
+      state.skipTrackMode = false;
+      state.manualAdOneShot = false;
+      state.usingPlainAudio = false;
+      state.lastStartMatchTime = 0;
+      state.lastEndMatchTime = 0;
+      state.peakStartScore = 0;
+      state.peakEndScore = 0;
+      state.ringFrames = [];
+      state.lastRadioAudioTime = -1;
+      state.silenceGapTimes = [];
+      state.adStartedAt = 0;
+      state.needlePos = 0.08;
+
+      await pauseSpotifyNow();
+      if (state.webAudioOk) applyLookAheadDelay(false);
+      setRadioOutputGain(state.settings.volume / 100);
+
+      const testUrl = window.location.protocol === "file:"
+        ? "https://martinstroetinga.github.io/radiomixer/test-reclame.mp3"
+        : "test-reclame.mp3";
+      radioAudioCors.src = testUrl;
+      state.radioLive = false;
+      state.radioBufferingSince = Date.now();
+      state.radioPlayingStartedAt = 0;
+      state.bufferReadyAt = 0;
+
+      $("dotRadioConn").className = "dot on-amber";
+      $("lblRadioConn").textContent = "Testblok: Laden…";
+      $("dotIcy").className = "dot on-blue";
+      $("lblIcy").textContent = "ICY: Gepauzeerd (test)";
+      $("radioTrackTitle").textContent = "🧪 Test-reclameblok (NPO Radio 2)";
+      $("radioTrackArtist").textContent = "Radio → Ster Start (0:19) → 33s reclame → Ster Eind (0:56) → Top 2000";
+      $("radioClassBadge").textContent = "🧪 TEST";
+      if ($("radioArt")) $("radioArt").innerHTML = "🧪";
+
+      updateTestAdBlockBtn();
+      updateAllUi();
+      addLog("🧪 TESTMODUS GESTART (74s echte NPO Radio 2 opname): 6s buffer → ~0:19 Ster Start → Spotify → ~0:56 Ster Eind → terug naar Top 2000!", "ok");
+      showToast("🧪 Test-reclameblok (74s) gestart!");
+
+      const playPromise = radioAudioCors.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch((err) => {
+          addLog("Testblok kon niet starten: " + err.message, "warn");
+          showToast("Testblok kon niet starten: " + err.message);
+          stopTestAdBlock(false);
+        });
+      }
+    }
+
+    function stopTestAdBlock(resumeLive = true) {
+      clearTimeout(state.testEndTimer);
+      if (!state.testMode) return;
+      state.testMode = false;
+      cancelPendingSwitch();
+      updateTestAdBlockBtn();
+      if (resumeLive && state.poweredOn) {
+        const st = getCurrentStation();
+        addLog(`🧪 Testmodus beëindigd — schakelt terug naar live ${st.name}.`, "ok");
+        showToast(`✅ Test klaar — terug naar live ${st.shortName}!`);
+        startRadioStream(false);
+        if (st.icy) startIcyPolling();
+        startNpoMetaPolling();
+      }
+      updateAllUi();
+    }
+
     function startRadioStream(forcePlain = false) {
+      if (state.testMode) {
+        state.testMode = false;
+        clearTimeout(state.testEndTimer);
+        updateTestAdBlockBtn();
+      }
       const st = getCurrentStation();
       const url = getActiveStreamUrl();
       stopAllRadioElements();
@@ -6668,9 +6775,25 @@
       };
       el.addEventListener("waiting", markBuffering);
       el.addEventListener("stalled", markBuffering);
+      el.addEventListener("ended", () => {
+        if (isCorsEl && state.testMode && state.poweredOn) {
+          const tailMs = Math.max(1000, Math.round(getActiveLookAheadSec() * 1000));
+          addLog(`🧪 Test-opname ten einde — laatste ${(tailMs / 1000).toFixed(0)}s lopen nog uit de vooruit-buffer…`, "ok");
+          clearTimeout(state.testEndTimer);
+          state.testEndTimer = setTimeout(() => {
+            if (state.testMode && state.poweredOn) stopTestAdBlock(true);
+          }, tailMs);
+        }
+      });
       el.addEventListener("error", () => {
         if (!state.poweredOn) return;
         if ((isCorsEl && state.usingPlainAudio) || (!isCorsEl && !state.usingPlainAudio)) return;
+        if (isCorsEl && state.testMode) {
+          addLog("Test-opname (test-reclame.mp3) niet kunnen laden — terug naar live radio.", "warn");
+          showToast("Kon test-reclame.mp3 niet laden.");
+          stopTestAdBlock(true);
+          return;
+        }
         state.radioLive = false;
         if (!state.radioBufferingSince) state.radioBufferingSince = Date.now();
         state.radioPlayingStartedAt = 0;
@@ -7435,7 +7558,10 @@
         const diffSec = Math.max(0, Math.floor((nextSw - now) / 1000));
         const mm = String(Math.floor(diffSec / 60)).padStart(2, "0");
         const ss = String(diffSec % 60).padStart(2, "0");
-        if (state.startupWarmup) {
+        if (state.testMode) {
+          const cur = Math.min(74, Math.floor(radioAudioCors.currentTime || 0));
+          $("countdownText").textContent = `🧪 Testblok: ${Math.floor(cur / 60)}:${String(cur % 60).padStart(2, "0")} / 1:14`;
+        } else if (state.startupWarmup) {
           $("countdownText").textContent = state.radioLive && state.radioPlayingStartedAt > 0 && bufRemSec > 0 ? `Radio over: ${bufRemSec}s` : "Wacht op groen…";
         } else if (psRemSec > 0) {
           $("countdownText").textContent = state.pendingSwitch.target === "spotify" ? `Spotify over: ${psRemSec}s` : `Terug over: ${psRemSec}s`;
@@ -7863,6 +7989,10 @@
         if (state.poweredOn && state.settings.stationId === "custom") startRadioStream(false);
       });
       $("btnTestIcy").addEventListener("click", () => pollIcyOnce(true));
+      $("btnTestAdBlock").addEventListener("click", () => {
+        if (state.testMode) stopTestAdBlock(true);
+        else startTestAdBlock();
+      });
       $("btnClearLog").addEventListener("click", () => { $("logBox").innerHTML = ""; });
 
       // Multi-device sync
@@ -7958,7 +8088,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v6.1 gereed (standaard: ${getCurrentStation().name} · 🎯 100% pure audio Ster Start/Eind + ⚡ Anti-Drift + 🎧 DJ Booth).`, "ok");
+      addLog(`Martin's Radio Mixer v6.2 gereed (standaard: ${getCurrentStation().name} · 🧪 Test-reclameblok + 🎯 100% pure audio Ster Start/Eind + ⚡ Anti-Drift).`, "ok");
     }
 
     boot();
