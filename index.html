@@ -1952,6 +1952,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      overflow: visible;
     }
     .dj-platter-well {
       position: relative;
@@ -1959,6 +1960,7 @@
       height: 196px;
       border-radius: 50%;
       padding: 6px;
+      overflow: visible;
       background: radial-gradient(circle, #090b0e 60%, #242830 100%);
       border: 2.5px solid #353b48;
       box-shadow:
@@ -1974,6 +1976,59 @@
       border-color: #1ee366;
       box-shadow: 0 0 22px rgba(30, 227, 102, 0.55), 0 10px 24px rgba(0,0,0,0.8), inset 0 0 12px rgba(30,227,102,0.3);
     }
+
+    /* Tactile Vinyl Record-Swap Carrier (handles lift -> slide off -> drop on spindle independently of spin!) */
+    .dj-vinyl-carrier {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      transition: transform 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, filter 0.3s ease;
+    }
+    .dj-deck-radio .dj-vinyl-carrier.swap-out {
+      transform: translate(-112px, -24px) scale(1.07) rotate(-18deg);
+      opacity: 0;
+      filter: drop-shadow(0 20px 18px rgba(0,0,0,0.85));
+    }
+    .dj-deck-spotify .dj-vinyl-carrier.swap-out {
+      transform: translate(112px, -24px) scale(1.07) rotate(18deg);
+      opacity: 0;
+      filter: drop-shadow(0 20px 18px rgba(0,0,0,0.85));
+    }
+    .dj-deck-radio .dj-vinyl-carrier.swap-in-prep {
+      transition: none !important;
+      transform: translate(-112px, -32px) scale(1.08) rotate(14deg);
+      opacity: 0;
+      filter: drop-shadow(0 22px 20px rgba(0,0,0,0.85));
+    }
+    .dj-deck-spotify .dj-vinyl-carrier.swap-in-prep {
+      transition: none !important;
+      transform: translate(112px, -32px) scale(1.08) rotate(-14deg);
+      opacity: 0;
+      filter: drop-shadow(0 22px 20px rgba(0,0,0,0.85));
+    }
+    .dj-vinyl-carrier.swap-in {
+      transition: transform 0.46s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.34s ease, filter 0.38s ease;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+      opacity: 1;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    }
+    .dj-deck.is-swapping .dj-vinyl {
+      animation-play-state: paused !important;
+    }
+    .dj-deck.is-swapping .dj-arm-pivot {
+      transform: rotate(0deg) !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .dj-deck.is-swapping .dj-stylus-glow {
+      opacity: 0.2 !important;
+      filter: none !important;
+    }
+    @keyframes djCoverPop {
+      from { opacity: 0; transform: scale(0.84); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .dj-vinyl-label img { animation: djCoverPop 0.35s ease; }
 
     .dj-vinyl {
       width: 100%;
@@ -2513,39 +2568,41 @@
 
     /* =========================================================================
        FULLSCREEN / KIOSK DISPLAY MODUS (⛶ VOLLEDIG SCHERM / SNELTOETS F)
+       Auto-fit op 1 scherm voor álle 7 stijlen (géén scrollbar of afgesneden randen!)
        ========================================================================= */
-    body.is-fullscreen {
+    body.is-fullscreen:not(.zen-mode):not(.fs-drawer-open) {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
       justify-content: center;
-      padding: 14px 22px 22px;
+      align-items: center;
+      padding: 0;
     }
-    body.is-fullscreen .top-toolbar {
+    body.is-fullscreen.fs-drawer-open:not(.zen-mode) {
+      min-height: 100vh;
+      overflow-y: auto;
+      justify-content: flex-start;
+      padding: 52px 18px 28px;
+    }
+    body.is-fullscreen:not(.zen-mode) .top-toolbar {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 960px);
       max-width: 960px;
-      opacity: 0.34;
+      margin: 0;
+      z-index: 60;
+      opacity: 0.28;
       transition: opacity 0.25s ease;
     }
-    body.is-fullscreen .top-toolbar:hover,
-    body.is-fullscreen .top-toolbar:focus-within {
+    body.is-fullscreen:not(.zen-mode) .top-toolbar:hover,
+    body.is-fullscreen:not(.zen-mode) .top-toolbar:focus-within {
       opacity: 1;
     }
-    body.is-fullscreen .cabinet {
-      max-width: 960px;
-    }
-    body.is-fullscreen .clock {
-      font-size: clamp(2.6rem, 6.5vw, 3.8rem);
-    }
-    body.is-fullscreen .np-title {
-      font-size: 0.94rem;
-    }
-    body.is-fullscreen .np-sub {
-      font-size: 0.78rem;
-    }
-    body.is-fullscreen .btn {
-      font-size: 0.86rem;
-      padding: 13px 20px;
-    }
-    body.is-fullscreen.theme-jukebox .grille {
-      height: 178px;
-      padding: 50px 68px 16px;
+    body.is-fullscreen:not(.zen-mode) .cabinet {
+      transform-origin: center center;
+      transition: transform 0.22s ease;
     }
 
     /* =========================================================================
@@ -3353,11 +3410,13 @@
           </div>
           <div class="dj-turntable-wrap" id="djPlatterRadio" title="Klik om naar Radio te schakelen">
             <div class="dj-platter-well">
-              <div class="dj-vinyl">
-                <div class="dj-vinyl-label radio-lbl" id="djLabelRadio">
-                  <span>RADIO 2</span>
+              <div class="dj-vinyl-carrier" id="djCarrierRadio">
+                <div class="dj-vinyl">
+                  <div class="dj-vinyl-label radio-lbl" id="djLabelRadio">
+                    <span>RADIO 2</span>
+                  </div>
+                  <div class="dj-spindle"></div>
                 </div>
-                <div class="dj-spindle"></div>
               </div>
             </div>
             <!-- Articulated Brushed-Chrome S-Tonearm & Glowing Orange Stylus (swings onto vinyl when Radio plays!) -->
@@ -3443,11 +3502,13 @@
           </div>
           <div class="dj-turntable-wrap" id="djPlatterSpotify" title="Klik om naar Spotify te schakelen">
             <div class="dj-platter-well">
-              <div class="dj-vinyl">
-                <div class="dj-vinyl-label spotify-lbl" id="djLabelSpotify">
-                  <span>SPOTIFY</span>
+              <div class="dj-vinyl-carrier" id="djCarrierSpotify">
+                <div class="dj-vinyl">
+                  <div class="dj-vinyl-label spotify-lbl" id="djLabelSpotify">
+                    <span>SPOTIFY</span>
+                  </div>
+                  <div class="dj-spindle"></div>
                 </div>
-                <div class="dj-spindle"></div>
               </div>
             </div>
             <!-- Articulated Brushed-Chrome S-Tonearm & Glowing Green Stylus (swings onto vinyl when Spotify plays!) -->
@@ -3855,7 +3916,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 6.2 — 🧪 Test-reclameblok (74s) · 🎯 Ster Start/Eind (98%) · ⚡ Anti-Drift · 🎧 DJ Booth</span>
+        <span>Firmware 6.3 — 🎧 DJ Plaatwissel-animatie · ⛶ Auto-Fit Fullscreen · 🧪 Testblok · 🎯 Ster (98%)</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -4169,11 +4230,16 @@
       wakeLock: null,
       needlePos: 0.5,
 
-      // NPO Radio 2 official live API enrichment (cover art, DJ name, Top 2000 pos)
+      // NPO Radio 2 official live API + universal album cover lookup + DJ record-swap state
       npoMetaTimer: null,
       npoPresenter: "",
       npoProgram: "",
       npoCoverUrl: "",
+      radioCoverUrl: "",
+      radioCoverCache: new Map(),
+      djLastRadioTrackKey: "",
+      djLastSpotifyTrackKey: "",
+      djSwapTimers: { radio: [], spotify: [] },
       npoChartPos: "",
       npoTrackUntilMs: 0,
 
@@ -4430,6 +4496,8 @@
       updateDjBoothVisuals(state.needlePos);
       updateAllUi();
       drawVuMeter();
+      fitFullscreenLayout();
+      setTimeout(fitFullscreenLayout, 120);
     }
 
     function applyZenMode(enabled) {
@@ -4443,7 +4511,138 @@
       } else if (!state.isFullscreen) {
         releaseScreenWakeLock();
       }
+      fitFullscreenLayout();
       updateAllUi();
+    }
+
+    function getActiveRadioCoverUrl() {
+      return state.radioCoverUrl || state.npoCoverUrl || "";
+    }
+
+    function applyRadioCoverDom() {
+      const st = getCurrentStation();
+      const url = (state.lastIcyClass === "music" && !state.testMode) ? getActiveRadioCoverUrl() : "";
+      const artKey = url || ("TEXT:" + st.shortName.toUpperCase());
+      const radioArt = $("radioArt");
+      if (radioArt && !state.testMode) {
+        if (radioArt.dataset.artKey !== artKey) {
+          radioArt.dataset.artKey = artKey;
+          radioArt.innerHTML = url ? `<img src="${escapeHtml(url)}" alt="" />` : "📻";
+        }
+      }
+      const lblR = $("djLabelRadio");
+      if (lblR && lblR.dataset.artKey !== artKey) {
+        lblR.dataset.artKey = artKey;
+        lblR.innerHTML = url
+          ? `<img src="${escapeHtml(url)}" alt="" /><span>${escapeHtml(st.shortName.toUpperCase())}</span>`
+          : `<span>${escapeHtml(st.shortName.toUpperCase())}</span>`;
+      }
+    }
+
+    function applySpotifyCoverDom() {
+      const url = (state.spotifyTrack && state.spotifyTrack.art) ? state.spotifyTrack.art : "";
+      const artKey = url || "TEXT:SPOTIFY";
+      const lblS = $("djLabelSpotify");
+      if (lblS && lblS.dataset.artKey !== artKey) {
+        lblS.dataset.artKey = artKey;
+        lblS.innerHTML = url
+          ? `<img src="${escapeHtml(url)}" alt="" /><span>SPOTIFY</span>`
+          : `<span>SPOTIFY</span>`;
+      }
+    }
+
+    function triggerDjRecordSwap(deck) {
+      if (state.settings.theme !== "dj" || !state.poweredOn) return;
+      const isRadio = deck === "radio";
+      const deckEl = $(isRadio ? "djDeckRadio" : "djDeckSpotify");
+      const carrier = $(isRadio ? "djCarrierRadio" : "djCarrierSpotify");
+      if (!deckEl || !carrier) return;
+
+      // Cancel any in-flight swap timers for this deck
+      const timers = state.djSwapTimers[deck] || [];
+      timers.forEach((id) => clearTimeout(id));
+      state.djSwapTimers[deck] = [];
+
+      // Beat 1 (0ms): Lift tonearm to rest & pause vinyl spin
+      deckEl.classList.add("is-swapping");
+      carrier.classList.remove("swap-out", "swap-in-prep", "swap-in");
+
+      // Beat 2 (220ms): Lift & glide old LP off the platter
+      const t1 = setTimeout(() => {
+        carrier.classList.add("swap-out");
+      }, 220);
+
+      // Beat 3 (610ms): Swap album center label while off platter, then glide fresh LP down onto spindle
+      const t2 = setTimeout(() => {
+        if (isRadio) applyRadioCoverDom(); else applySpotifyCoverDom();
+        carrier.classList.remove("swap-out");
+        carrier.classList.add("swap-in-prep");
+        void carrier.offsetWidth; // force layout before drop-in transition
+        carrier.classList.remove("swap-in-prep");
+        carrier.classList.add("swap-in");
+      }, 610);
+
+      // Beat 4 (1080ms): Drop tonearm smoothly back onto groove & spin up!
+      const t3 = setTimeout(() => {
+        carrier.classList.remove("swap-in");
+        deckEl.classList.remove("is-swapping");
+        if (isRadio) applyRadioCoverDom(); else applySpotifyCoverDom();
+        updateDjBoothVisuals(state.needlePos);
+      }, 1080);
+
+      state.djSwapTimers[deck].push(t1, t2, t3);
+    }
+
+    async function fetchRadioTrackCover(raw, artist, title) {
+      if (!raw || !title) return;
+      if (state.radioCoverCache.has(raw)) {
+        const cached = state.radioCoverCache.get(raw);
+        if (state.lastIcyRaw === raw && cached) {
+          state.radioCoverUrl = cached;
+          applyRadioCoverDom();
+        }
+        return;
+      }
+
+      let foundUrl = "";
+      const cleanArtist = (artist || "").replace(/\b(ft\.?|feat\.?|featuring)\b.*/i, "").trim();
+      const query = `${cleanArtist} ${title}`.trim();
+
+      // 1. Try authenticated Spotify Search API first (crisp 300x300 cover art, super fast!)
+      if (state.spotifyConnected && query) {
+        try {
+          const data = await spotifyApi(`/search?type=track&limit=1&q=${encodeURIComponent(query)}`);
+          const item = data && data.tracks && data.tracks.items && data.tracks.items[0];
+          const imgs = item && item.album && item.album.images;
+          if (imgs && imgs.length) {
+            foundUrl = (imgs[1] && imgs[1].url) || imgs[0].url || "";
+          }
+        } catch (_) {}
+      }
+
+      // 2. Public CORS fallback via iTunes Search API (works on ALL 12 stations even without Spotify!)
+      if (!foundUrl && query) {
+        try {
+          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`);
+          if (res.ok) {
+            const j = await res.json();
+            const art100 = j && j.results && j.results[0] && j.results[0].artworkUrl100;
+            if (art100) foundUrl = art100.replace(/100x100bb/i, "300x300bb");
+          }
+        } catch (_) {}
+      }
+
+      if (foundUrl) {
+        state.radioCoverCache.set(raw, foundUrl);
+        if (state.radioCoverCache.size > 60) {
+          const firstKey = state.radioCoverCache.keys().next().value;
+          state.radioCoverCache.delete(firstKey);
+        }
+        if (state.lastIcyRaw === raw && state.lastIcyClass === "music") {
+          state.radioCoverUrl = foundUrl;
+          applyRadioCoverDom();
+        }
+      }
     }
 
     function updateDjBoothVisuals(pos = state.needlePos) {
@@ -4459,8 +4658,8 @@
       // Smoothly articulate BOTH chrome S-shaped tonearms onto/off their vinyl platters!
       const armR = $("djArmRadio");
       const armS = $("djArmSpotify");
-      if (armR) armR.style.transform = `rotate(${(radioWeight * 25).toFixed(1)}deg)`;
-      if (armS) armS.style.transform = `rotate(${(-spotifyWeight * 25).toFixed(1)}deg)`;
+      if (armR && !deckR.classList.contains("is-swapping")) armR.style.transform = `rotate(${(radioWeight * 25).toFixed(1)}deg)`;
+      if (armS && !deckS.classList.contains("is-swapping")) armS.style.transform = `rotate(${(-spotifyWeight * 25).toFixed(1)}deg)`;
 
       // Live twin vertical channel faders + horizontal club crossfader!
       const faderR = $("djFaderRadio");
@@ -4487,19 +4686,36 @@
       if ($("djDeckRadioTag")) $("djDeckRadioTag").textContent = `DECK 1 · ${st.shortName.toUpperCase()}`;
       if ($("djXfLabelRadio")) $("djXfLabelRadio").textContent = st.shortName.toUpperCase();
 
-      // Update live spinning vinyl record center labels (with real cover art when available!)
-      const lblR = $("djLabelRadio");
-      if (lblR) {
-        lblR.innerHTML = (state.lastIcyClass === "music" && state.npoCoverUrl)
-          ? `<img src="${escapeHtml(state.npoCoverUrl)}" alt="" /><span>${escapeHtml(st.shortName.toUpperCase())}</span>`
-          : `<span>${escapeHtml(st.shortName.toUpperCase())}</span>`;
+      // Update live spinning vinyl record center labels (non-flickering, synced with cover art!)
+      if (!deckR.classList.contains("is-swapping")) applyRadioCoverDom();
+      if (!deckS.classList.contains("is-swapping")) applySpotifyCoverDom();
+    }
+
+    function fitFullscreenLayout() {
+      const cab = $("cabinet");
+      if (!cab) return;
+      const drawerEl = $("drawer");
+      const drawerOpen = !!(drawerEl && !drawerEl.classList.contains("hidden"));
+      document.body.classList.toggle("fs-drawer-open", !!(state.isFullscreen && drawerOpen));
+
+      if (!state.isFullscreen || state.zenMode || drawerOpen) {
+        cab.style.transform = "";
+        return;
       }
-      const lblS = $("djLabelSpotify");
-      if (lblS) {
-        lblS.innerHTML = (state.spotifyTrack && state.spotifyTrack.art)
-          ? `<img src="${escapeHtml(state.spotifyTrack.art)}" alt="" /><span>SPOTIFY</span>`
-          : `<span>SPOTIFY</span>`;
-      }
+      // Measure natural unscaled layout dimensions & compute exact single-screen scale!
+      cab.style.transition = "none";
+      cab.style.transform = "none";
+      const natW = cab.offsetWidth || 810;
+      const natH = cab.offsetHeight || 700;
+      const padTop = 48;
+      const padBot = 14;
+      const padX = 24;
+      const availW = Math.max(320, window.innerWidth - padX * 2);
+      const availH = Math.max(260, window.innerHeight - padTop - padBot);
+      const scale = Math.max(0.45, Math.min(1.16, availW / natW, availH / natH));
+      const offsetY = Math.round((padTop - padBot) / 2);
+      cab.style.transform = `translateY(${offsetY}px) scale(${scale.toFixed(3)})`;
+      requestAnimationFrame(() => { cab.style.transition = ""; });
     }
 
     function applyMiniMode(enabled) {
@@ -4565,7 +4781,9 @@
       } else {
         releaseScreenWakeLock();
       }
-      setTimeout(scheduleJukeboxBulbsReflow, 120);
+      fitFullscreenLayout();
+      setTimeout(() => { fitFullscreenLayout(); scheduleJukeboxBulbsReflow(); }, 120);
+      setTimeout(fitFullscreenLayout, 320);
     }
 
     async function toggleFullscreen() {
@@ -4653,9 +4871,12 @@
       state.npoPresenter = "";
       state.npoProgram = "";
       state.npoCoverUrl = "";
+      state.radioCoverUrl = "";
+      state.djLastRadioTrackKey = "";
       state.npoChartPos = "";
       state.npoTrackUntilMs = 0;
-      if ($("radioArt")) $("radioArt").innerHTML = "📻";
+      if ($("radioArt")) { $("radioArt").dataset.artKey = ""; $("radioArt").innerHTML = "📻"; }
+      applyRadioCoverDom();
 
       const st = getCurrentStation();
       $("selStationFront").value = st.id;
@@ -5282,7 +5503,9 @@
     function applyIcyMetadata(raw, fromQueue = false) {
       const st = getCurrentStation();
       const info = classifyStreamTitle(raw);
-      if (raw !== state.lastIcyRaw) {
+      const prevRaw = state.lastIcyRaw;
+      const trackChanged = raw !== prevRaw;
+      if (trackChanged) {
         addLog(
           `ICY [${st.shortName}]${fromQueue ? " (sync)" : ""}: ${raw ? "'" + raw + "'" : "(leeg)"} → [${info.kind}]`,
           info.kind === "music" ? "ok" : "ad"
@@ -5305,10 +5528,25 @@
         info.kind === "music" ? (state.npoChartPos ? `🎵 #${state.npoChartPos}` : "🎵 Muziek") :
         info.kind === "ad_explicit" ? "📢 Reclame" : "🎙️ DJ / Praat";
 
-      if ($("radioArt")) {
-        $("radioArt").innerHTML = (info.kind === "music" && state.npoCoverUrl)
-          ? `<img src="${escapeHtml(state.npoCoverUrl)}" alt="" />`
-          : "📻";
+      if (info.kind === "music") {
+        if (trackChanged) {
+          // Clear stale artwork from the previous song & immediately fetch fresh cover art + spin DJ vinyl swap!
+          state.radioCoverUrl = state.radioCoverCache.get(raw) || "";
+          state.npoCoverUrl = "";
+          if (state.djLastRadioTrackKey && state.djLastRadioTrackKey !== raw) {
+            triggerDjRecordSwap("radio");
+          } else {
+            applyRadioCoverDom();
+          }
+          state.djLastRadioTrackKey = raw;
+          if (st.id === "npo-radio2") pollNpoRadio2MetaOnce();
+          fetchRadioTrackCover(raw, info.artist, info.title);
+        } else {
+          applyRadioCoverDom();
+        }
+      } else {
+        state.radioCoverUrl = "";
+        applyRadioCoverDom();
       }
 
       if (info.kind === "music") {
@@ -5386,15 +5624,19 @@
           const nowMs = Date.now();
           state.npoTrackUntilMs = isFinite(untilMs) ? untilMs : 0;
           const isStillPlaying = untilMs && nowMs < untilMs + (getEffectiveIcyDelaySec() || 24) * 1000;
-          state.npoCoverUrl = (isStillPlaying && tp.radioTracks && tp.radioTracks.coverUrl) ? tp.radioTracks.coverUrl : "";
-          state.npoChartPos = (isStillPlaying && tp.cmsChartEditionPositions && tp.cmsChartEditionPositions.position)
+          const npoSongNorm = ((tp.song || "") + " " + (tp.artist || "")).toLowerCase();
+          const curTitleLow = (state.lastIcyTitle || "").toLowerCase();
+          const matchesCurrentSong = !curTitleLow || npoSongNorm.includes(curTitleLow.slice(0, Math.min(8, curTitleLow.length)));
+          if (isStillPlaying && matchesCurrentSong && tp.radioTracks && tp.radioTracks.coverUrl) {
+            state.npoCoverUrl = tp.radioTracks.coverUrl;
+            if (state.lastIcyRaw) state.radioCoverCache.set(state.lastIcyRaw, state.npoCoverUrl);
+          } else if (!isStillPlaying) {
+            state.npoCoverUrl = "";
+          }
+          state.npoChartPos = (isStillPlaying && matchesCurrentSong && tp.cmsChartEditionPositions && tp.cmsChartEditionPositions.position)
             ? String(tp.cmsChartEditionPositions.position) : "";
 
-          if ($("radioArt")) {
-            $("radioArt").innerHTML = (state.lastIcyClass === "music" && state.npoCoverUrl)
-              ? `<img src="${escapeHtml(state.npoCoverUrl)}" alt="" />`
-              : "📻";
-          }
+          applyRadioCoverDom();
           if (state.lastIcyClass === "music" && state.npoChartPos) {
             $("radioClassBadge").textContent = `🎵 #${state.npoChartPos}`;
           } else if (state.lastIcyClass === "non_music" && state.npoPresenter) {
@@ -7360,9 +7602,18 @@
         $("spotifyArt").innerHTML = state.spotifyTrack.art
           ? `<img src="${escapeHtml(state.spotifyTrack.art)}" alt="" />`
           : "🎵";
+        const spKey = `${state.spotifyTrack.name || ""}|${state.spotifyTrack.artist || ""}`;
+        if (spKey && state.djLastSpotifyTrackKey && state.djLastSpotifyTrackKey !== spKey) {
+          state.djLastSpotifyTrackKey = spKey;
+          triggerDjRecordSwap("spotify");
+        } else {
+          if (spKey) state.djLastSpotifyTrackKey = spKey;
+          applySpotifyCoverDom();
+        }
       } else {
         $("spotifyTrackTitle").textContent = "Gereed voor reclameblok";
         $("spotifyTrackArtist").textContent = state.spotifyUser ? `Ingelogd als ${state.spotifyUser.display_name || state.spotifyUser.id}` : "";
+        applySpotifyCoverDom();
       }
     }
 
@@ -7684,6 +7935,7 @@
       $("btnToggleDrawer").textContent = "⚙️ Instellingen ▾";
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+      fitFullscreenLayout();
     }
 
     function syncInputsFromSettings() {
@@ -7877,6 +8129,7 @@
         if (state.settings.miniMode) applyMiniMode(false);
         const hidden = $("drawer").classList.toggle("hidden");
         $("btnToggleDrawer").textContent = hidden ? "⚙️ Instellingen ▸" : "⚙️ Instellingen ▾";
+        fitFullscreenLayout();
       });
       $("btnToggleAdvDetect").addEventListener("click", () => {
         const tabBtn = $("btnTabDetect");
@@ -8047,10 +8300,9 @@
       wireEvents();
       buildJukeboxBulbs();
       if (typeof ResizeObserver !== "undefined") {
-        new ResizeObserver(() => scheduleJukeboxBulbsReflow()).observe($("cabinet"));
-      } else {
-        window.addEventListener("resize", scheduleJukeboxBulbsReflow);
+        new ResizeObserver(() => { scheduleJukeboxBulbsReflow(); if (state.isFullscreen) fitFullscreenLayout(); }).observe($("cabinet"));
       }
+      window.addEventListener("resize", () => { fitFullscreenLayout(); scheduleJukeboxBulbsReflow(); });
       if (window.Spotify && window.Spotify.Player) state.spotifySdkReady = true;
       await handleSpotifyCallbackIfPresent();
       await initSpotifySession();
@@ -8088,7 +8340,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v6.2 gereed (standaard: ${getCurrentStation().name} · 🧪 Test-reclameblok + 🎯 100% pure audio Ster Start/Eind + ⚡ Anti-Drift).`, "ok");
+      addLog(`Martin's Radio Mixer v6.3 gereed (standaard: ${getCurrentStation().name} · 🎧 DJ plaatwissel-animatie + ⛶ Auto-Fit Fullscreen + 🎯 pure Ster).`, "ok");
     }
 
     boot();
