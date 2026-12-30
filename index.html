@@ -271,43 +271,88 @@
     body.theme-jukebox .cabinet {
       max-width: 830px;
       border-radius: 50% 50% 38px 38px / 195px 195px 38px 38px;
-      padding: 32px 30px 26px;
-      border: 4px solid #f2f8ff;
+      padding: 28px 26px 24px;
+      border: 3px solid #eef6ff;
+      overflow: visible;
       background:
-        radial-gradient(ellipse at 50% 4%, rgba(255, 42, 120, 0.34) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 4%, rgba(255, 112, 200, 0.28) 0%, transparent 46%),
         linear-gradient(180deg, #3c0c4a 0%, #200630 42%, #11031e 100%);
       box-shadow:
         0 0 0 3px #8aa2be,
-        0 0 0 6px rgba(235, 245, 255, 0.22),
-        0 0 46px rgba(255, 42, 120, 0.48),
-        0 0 96px rgba(0, 229, 255, 0.28),
+        0 0 0 5px rgba(242, 248, 255, 0.3),
+        0 0 36px rgba(255, 115, 185, 0.45),
+        0 0 88px rgba(99, 234, 255, 0.28),
         0 30px 75px rgba(0, 0, 0, 0.88),
-        inset 0 0 34px rgba(0, 229, 255, 0.22);
+        inset 0 0 34px rgba(110, 238, 255, 0.2);
     }
 
-    body.theme-jukebox .cabinet::before {
+    /* Outer soft blurred Wurlitzer 1015 neon-tube bloom halo around the cathedral arch */
+    body.theme-jukebox .cabinet::after {
       content: "";
       position: absolute;
-      inset: 6px;
-      border-radius: 50% 50% 32px 32px / 189px 189px 32px 32px;
-      padding: 8px;
+      inset: -12px;
+      border-radius: 50% 50% 44px 44px / 206px 206px 44px 44px;
+      padding: 20px;
       background: conic-gradient(
         from var(--jb-angle, 0deg),
-        #ff2a78,
-        #ff9e1b,
-        #ffe84d,
-        #00f5a0,
-        #00e5ff,
-        #c84bff,
-        #ff2a78
+        #ff4226,
+        #ff991f,
+        #ffeb6e,
+        #ff73c8,
+        #cf94ff,
+        #63eaff,
+        #ff73c8,
+        #ff4226
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      filter: drop-shadow(0 0 12px rgba(255, 64, 150, 0.9));
-      animation: jukeboxTubeFlow 8s linear infinite;
+      filter: blur(18px);
+      opacity: 0.72;
+      animation: jukeboxTubeFlow 9s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.is-playing.theme-jukebox .cabinet::after {
+      opacity: 0.96;
+      animation-duration: 5.8s;
+    }
+
+    /* Main thick continuous glowing Wurlitzer 1015 milk-glass neon arch tube (zero dots!) */
+    body.theme-jukebox .cabinet::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50% 50% 34px 34px / 191px 191px 34px 34px;
+      padding: 15px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.24) 100%),
+        conic-gradient(
+          from var(--jb-angle, 0deg),
+          #ff4226,
+          #ff9b1f,
+          #fff07a,
+          #ff76c8,
+          #d29eff,
+          #6eeeff,
+          #ff76c8,
+          #ff4226
+        );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 118, 200, 0.8))
+        drop-shadow(0 0 22px rgba(100, 238, 255, 0.48));
+      animation: jukeboxTubeFlow 9s linear infinite;
       pointer-events: none;
       z-index: 1;
+    }
+    body.is-playing.theme-jukebox .cabinet::before {
+      animation-duration: 5.8s;
+      filter:
+        drop-shadow(0 0 14px rgba(255, 118, 200, 0.95))
+        drop-shadow(0 0 28px rgba(100, 238, 255, 0.65));
     }
 
     @property --jb-angle {
@@ -319,20 +364,564 @@
       from { --jb-angle: 0deg; }
       to   { --jb-angle: 360deg; }
     }
-    body.theme-jukebox .jukebox-bulbs { display: block; }
-    .jb-bulb {
+    body.theme-jukebox .jukebox-bulbs { display: none !important; }
+
+    /* Wurlitzer 1015 Art Deco Chrome & Ruby Arch Ornaments + Tubular Gloss Highlight */
+    .jb-ornaments {
+      display: none;
       position: absolute;
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
-      animation: jbChase 2.4s ease-in-out infinite;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
     }
-    body.is-playing.theme-jukebox .jb-bulb { animation-duration: 1.25s; }
-    @keyframes jbChase {
-      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.84); }
-      45%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.22); }
+    body.theme-jukebox .jb-ornaments { display: block; }
+    .jb-tube-gloss {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50% 50% 30px 30px / 186px 186px 30px 30px;
+      border: 2px solid rgba(255, 255, 255, 0.56);
+      box-shadow:
+        inset 0 0 0 1.5px rgba(220, 24, 58, 0.58),
+        0 0 10px rgba(255, 255, 255, 0.34);
+      pointer-events: none;
+    }
+    .jb-crown {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 152px;
+      height: 44px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 12px rgba(255, 66, 86, 0.45));
+    }
+    .jb-clasp {
+      position: absolute;
+      top: 176px;
+      width: 30px;
+      height: 66px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.78));
+    }
+    .jb-clasp-left { left: -7px; }
+    .jb-clasp-right { right: -7px; transform: scaleX(-1); }
+
+    /* =========================================================================
+       3D MECHANICAL JUKEBOX ALBUM CARD-FLIP RACK (VISIBLE ONLY IN THEME-JUKEBOX)
+       ========================================================================= */
+    .jb-flip-stage { display: none; }
+    body.theme-jukebox:not(.mini-mode):not(.zen-mode) .jb-flip-stage {
+      display: grid;
+      grid-template-columns: 66px 1fr;
+      gap: 10px;
+      align-items: stretch;
+      padding: 10px 12px;
+      border-radius: 26px;
+      border: 2.5px solid #e8f4ff;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 118, 200, 0.24) 0%, transparent 60%),
+        linear-gradient(180deg, #27083c 0%, #130422 55%, #0c0217 100%);
+      box-shadow:
+        inset 0 4px 18px rgba(0, 0, 0, 0.86),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+        0 0 22px rgba(255, 80, 165, 0.34),
+        0 6px 18px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Left vintage Wurlitzer red/chrome push-button selector strip */
+    .jb-keypad {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 7px 6px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #eef6ff 0%, #a5bcd6 50%, #647b99 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+    .jb-key-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: #1a0726;
+      text-transform: uppercase;
+    }
+    .jb-key-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .jb-key-btn {
+      border: 1.5px solid #ffd5e0;
+      border-radius: 6px;
+      padding: 3px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      font-weight: 800;
+      color: #fff6f8;
+      background: linear-gradient(180deg, #ff5478 0%, #b80f38 100%);
+      box-shadow: 0 2px 0 #590418, inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .jb-key-btn:hover { filter: brightness(1.18); }
+    .jb-key-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #590418; }
+    .jb-key-btn.is-lit {
+      background: linear-gradient(180deg, #fff59e 0%, #ffb703 100%);
+      color: #240812;
+      border-color: #ffffff;
+      box-shadow: 0 2px 0 #8a4b00, 0 0 10px rgba(255, 232, 85, 0.85);
+    }
+    .jb-flip-trigger {
+      border: 1.5px solid #ffffff;
+      border-radius: 8px;
+      padding: 4px 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.54rem;
+      font-weight: 800;
+      color: #160524;
+      background: linear-gradient(180deg, #ffffff 0%, #c6f6ff 100%);
+      box-shadow: 0 2px 0 #2e5975, 0 0 8px rgba(100, 238, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .jb-flip-trigger:hover { filter: brightness(1.08); }
+    .jb-flip-trigger:active { transform: translateY(1px); }
+
+    /* Open 2-Page Mechanical Chrome Jukebox Book */
+    .jb-book {
+      position: relative;
+      height: 142px;
+      perspective: 1250px;
+      border-radius: 16px;
+      padding: 6px;
+      background: linear-gradient(180deg, #d8e8fa 0%, #7d96b4 48%, #475b75 100%);
+      border: 2px solid #ffffff;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.72),
+        0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .jb-book-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 11px;
+      background: #14051f;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
+      overflow: visible;
+      transform-style: preserve-3d;
+    }
+
+    /* Left Vintage Cream-and-Crimson Wurlitzer Title-Strip Card */
+    .jb-page-left {
+      position: relative;
+      height: 100%;
+      padding: 7px 14px 7px 9px;
+      border-radius: 10px 0 0 10px;
+      background:
+        repeating-linear-gradient(180deg, rgba(185, 20, 56, 0.06) 0px, rgba(185, 20, 56, 0.06) 1px, transparent 1px, transparent 22px),
+        linear-gradient(90deg, #fff6e6 0%, #fcebd0 84%, #dbc3a0 100%);
+      border-right: 1px solid rgba(90, 50, 20, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: #210a1a;
+    }
+    .jb-left-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #c9183c;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+    .jb-left-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #a80d2e;
+      text-transform: uppercase;
+    }
+    .jb-left-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      font-weight: 700;
+      color: #6b3d4a;
+      letter-spacing: 0.05em;
+    }
+    .jb-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+    .jb-strip-row {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7e6c9 100%);
+      border: 1px solid #d95b70;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    .jb-strip-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: #c9183c;
+      border-radius: 4px;
+      text-align: center;
+      padding: 1px 2px;
+      line-height: 1.25;
+    }
+    .jb-strip-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .jb-strip-title {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #1c0719;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jb-strip-artist {
+      font-size: 0.52rem;
+      font-weight: 600;
+      color: #66384c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jb-strip-src {
+      font-size: 0.62rem;
+      line-height: 1;
+    }
+    .jb-strip-row.is-empty {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    /* Right Active Playing Album-Cover Showcase Card (Radio OR Spotify!) */
+    .jb-page-right,
+    .jb-flip-front {
+      background:
+        linear-gradient(270deg, #fff8ec 0%, #fdf0d8 86%, #dec7a6 100%);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 10px 9px 16px;
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 10px;
+      align-items: center;
+      color: #1d0719;
+      overflow: hidden;
+    }
+    .jb-page-right {
+      position: relative;
+      height: 100%;
+    }
+    .jb-page-right.src-spotify,
+    .jb-flip-front.src-spotify {
+      background:
+        radial-gradient(circle at 88% 14%, rgba(0, 232, 150, 0.16) 0%, transparent 55%),
+        linear-gradient(270deg, #f5fffb 0%, #e4f8f0 86%, #c1dfd3 100%);
+    }
+    .jb-page-right.src-radio,
+    .jb-flip-front.src-radio {
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 66, 130, 0.14) 0%, transparent 55%),
+        linear-gradient(270deg, #fff8ee 0%, #fcedd6 86%, #dcc2a2 100%);
+    }
+    .jb-cover-frame {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2.5px solid #c9183c;
+      background: radial-gradient(circle at 35% 32%, #47145e 0%, #1a062b 72%, #0a0212 100%);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.42),
+        0 0 0 2px rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .src-spotify .jb-cover-frame {
+      border-color: #0b9e63;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38), 0 0 12px rgba(0, 224, 136, 0.36), 0 0 0 2px rgba(255, 255, 255, 0.82);
+    }
+    .jb-cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, transparent 44%, rgba(0, 0, 0, 0.16) 100%);
+      pointer-events: none;
+    }
+    .jb-cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: jbArtFadeIn 0.32s ease;
+    }
+    @keyframes jbArtFadeIn {
+      from { opacity: 0.25; transform: scale(1.04); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .jb-cover-fallback {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #ffe855 0 14%, #c9183c 15% 32%, #18131d 33% 100%);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 14px rgba(255, 66, 136, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    body.is-playing.theme-jukebox .jb-cover-fallback {
+      animation: jbMiniVinylSpin 4.5s linear infinite;
+    }
+    @keyframes jbMiniVinylSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .jb-card-meta {
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+    .jb-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .jb-code-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #c9183c;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .jb-source-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #2b0c40;
+      color: #ffe855;
+      border: 1px solid #ff4d94;
+    }
+    .src-spotify .jb-source-pill {
+      background: #063d26;
+      color: #7bffca;
+      border-color: #00d984;
+    }
+    .jb-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 900;
+      line-height: 1.14;
+      color: #1a061c;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .jb-card-artist {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #662e49;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .src-spotify .jb-card-artist { color: #14593e; }
+    .jb-card-foot {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #a61e3e;
+      border-top: 1.5px solid rgba(201, 24, 60, 0.35);
+      padding-top: 3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .src-spotify .jb-card-foot {
+      color: #0d7a4e;
+      border-top-color: rgba(11, 158, 99, 0.35);
+    }
+
+    /* Central Brushed-Chrome Mechanical Spine & Double Binder Rings */
+    .jb-spine {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      left: 50%;
+      width: 12px;
+      transform: translateX(-50%);
+      z-index: 8;
+      pointer-events: none;
+      background: linear-gradient(90deg, #3c4a60 0%, #eef6ff 42%, #ffffff 55%, #5b6d87 100%);
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 8px 0;
+    }
+    .jb-ring {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      border: 2px solid #f2f8ff;
+      background: linear-gradient(180deg, #ffffff 0%, #7d95b5 60%, #2c384a 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 3D Mechanical Flipping Page Leaf (swings smoothly 0deg -> -180deg over the spine!) */
+    .jb-flip-leaf {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform;
+    }
+    .jb-flip-leaf.is-flipping {
+      opacity: 1;
+      visibility: visible;
+      animation: jbPageFlip 0.88s cubic-bezier(0.38, 0.05, 0.22, 1) forwards;
+    }
+    .jb-flip-front,
+    .jb-flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48);
+    }
+    .jb-flip-front::after,
+    .jb-flip-back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(16, 4, 28, 0.45) 0%, rgba(16, 4, 28, 0.14) 45%, transparent 100%);
+    }
+    .jb-flip-leaf.is-flipping .jb-flip-front::after {
+      animation: jbLeafShadeFront 0.88s ease forwards;
+    }
+    .jb-flip-back {
+      transform: rotateY(180deg);
+      border-radius: 10px 0 0 10px;
+      background:
+        repeating-linear-gradient(180deg, rgba(201, 24, 60, 0.08) 0px, rgba(201, 24, 60, 0.08) 1px, transparent 1px, transparent 18px),
+        linear-gradient(90deg, #fff5e2 0%, #f8e3be 82%, #d4ba92 100%);
+      border: 1.5px solid #c9183c;
+      padding: 12px 16px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      color: #a80d2e;
+    }
+    .jb-flip-back-badge {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      border-top: 2px solid #c9183c;
+      border-bottom: 2px solid #c9183c;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+    .jb-flip-back-track {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #1f081b;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jb-flip-back-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.52rem;
+      font-weight: 700;
+      color: #6b3b4c;
+    }
+    .jb-flip-leaf.is-flipping .jb-flip-back::after {
+      animation: jbLeafShadeBack 0.88s ease forwards;
+    }
+    @keyframes jbPageFlip {
+      0%   { transform: rotateY(0deg); }
+      11%  { transform: rotateY(-12deg); }
+      52%  { transform: rotateY(-96deg); }
+      90%  { transform: rotateY(-174deg); }
+      100% { transform: rotateY(-180deg); }
+    }
+    @keyframes jbLeafShadeFront {
+      0%   { opacity: 0; }
+      45%  { opacity: 0.82; }
+      55%  { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    @keyframes jbLeafShadeBack {
+      0%   { opacity: 0.9; }
+      55%  { opacity: 0.68; }
+      100% { opacity: 0; }
+    }
+    .jb-book.is-flipping-glow {
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        0 0 24px rgba(255, 232, 85, 0.62),
+        0 6px 16px rgba(0, 0, 0, 0.65);
     }
 
     .jb-arch-svg {
@@ -359,7 +948,7 @@
 
     body.theme-jukebox .cabinet-inner {
       border-radius: 50% 50% 26px 26px / 162px 162px 26px 26px;
-      padding: 24px 20px 18px;
+      padding: 20px 18px 16px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(0, 229, 255, 0.16) 0%, transparent 44%),
         linear-gradient(180deg, #320b46 0%, #1d0730 52%, #11041f 100%);
@@ -367,13 +956,13 @@
       box-shadow:
         0 0 0 2px #6b809c,
         inset 0 0 34px rgba(0, 0, 0, 0.76),
-        inset 0 3px 18px rgba(255, 42, 120, 0.25);
+        inset 0 3px 18px rgba(255, 72, 160, 0.28);
     }
 
     body.theme-jukebox .grille {
-      border-radius: 50% 50% 28px 28px / 138px 138px 28px 28px;
-      height: 162px;
-      padding: 46px 56px 14px;
+      border-radius: 50% 50% 28px 28px / 128px 128px 28px 28px;
+      height: 138px;
+      padding: 34px 50px 12px;
       align-items: flex-end;
       border: 2.5px solid #eef6ff;
       background-color: #240736;
@@ -2430,6 +3019,8 @@
     }
     body.zen-mode .top-toolbar,
     body.zen-mode .jukebox-bulbs,
+    body.zen-mode .jb-ornaments,
+    body.zen-mode .jb-flip-stage,
     body.zen-mode .winamp-titlebar,
     body.zen-mode .winamp-subbar,
     body.zen-mode .station-clock-banner,
@@ -2464,7 +3055,8 @@
       width: 100% !important;
       border-radius: 0 !important;
     }
-    body.zen-mode .cabinet::before {
+    body.zen-mode .cabinet::before,
+    body.zen-mode .cabinet::after {
       display: none !important;
     }
     body.zen-mode .clock-row {
@@ -2542,7 +3134,9 @@
     body.mini-mode .knob-group,
     body.mini-mode .drawer,
     body.mini-mode .footer,
-    body.mini-mode .jukebox-bulbs {
+    body.mini-mode .jukebox-bulbs,
+    body.mini-mode .jb-ornaments,
+    body.mini-mode .jb-flip-stage {
       display: none !important;
     }
     body.mini-mode .cabinet {
@@ -2553,6 +3147,9 @@
     body.mini-mode .cabinet::before {
       border-radius: 12px !important;
       padding: 4px !important;
+    }
+    body.mini-mode .cabinet::after {
+      display: none !important;
     }
     body.mini-mode .cabinet-inner {
       padding: 10px 12px;
@@ -3276,8 +3873,21 @@
     }
 
     @media (max-width: 640px) {
-      body.theme-jukebox .cabinet { border-radius: 50% 50% 24px 24px / 110px 110px 24px 24px; padding: 24px 18px 20px; }
-      body.theme-jukebox .cabinet::before { border-radius: 50% 50% 18px 18px / 104px 104px 18px 18px; }
+      body.theme-jukebox .cabinet { border-radius: 50% 50% 24px 24px / 110px 110px 24px 24px; padding: 22px 18px 20px; }
+      body.theme-jukebox .cabinet::before { border-radius: 50% 50% 20px 20px / 106px 106px 20px 20px; padding: 11px; }
+      body.theme-jukebox .cabinet::after { border-radius: 50% 50% 28px 28px / 118px 118px 28px 28px; }
+      body.theme-jukebox .jb-tube-gloss { border-radius: 50% 50% 17px 17px / 102px 102px 17px 17px; }
+      body.theme-jukebox .jb-crown { width: 114px; height: 34px; top: -11px; }
+      body.theme-jukebox .jb-clasp { display: none; }
+      body.theme-jukebox:not(.mini-mode):not(.zen-mode) .jb-flip-stage { grid-template-columns: 1fr; padding: 8px; }
+      body.theme-jukebox .jb-keypad { flex-direction: row; align-items: center; }
+      body.theme-jukebox .jb-key-grid { grid-template-columns: repeat(4, 1fr); flex: 1; }
+      body.theme-jukebox .jb-book { height: 132px; }
+      body.theme-jukebox .jb-book-inner { grid-template-columns: 1fr; }
+      body.theme-jukebox .jb-page-left, body.theme-jukebox .jb-spine { display: none; }
+      body.theme-jukebox .jb-page-right { border-radius: 10px; padding: 9px 10px; grid-template-columns: 88px 1fr; }
+      body.theme-jukebox .jb-cover-frame { width: 88px; height: 88px; }
+      body.theme-jukebox .jb-flip-leaf { left: 0; width: 100%; }
       body.theme-jukebox .cabinet-inner { border-radius: 50% 50% 16px 16px / 88px 88px 16px 16px; padding: 20px 14px 16px; }
       body.theme-jukebox .grille { border-radius: 50% 50% 16px 16px / 70px 70px 16px 16px; padding: 34px 18px 14px; height: auto; align-items: center; }
       body.theme-jukebox .station-bar, body.theme-jukebox .quick-strip { border-radius: 22px; }
@@ -3333,8 +3943,53 @@
       </span>
     </div>
 
-    <!-- Animated Jukebox Perimeter Bulbs (visible in Jukebox theme) -->
+    <!-- Legacy Jukebox container (kept empty; replaced by Wurlitzer glowing neon arch tubes in v6.5) -->
     <div class="jukebox-bulbs" id="jukeboxBulbs" aria-hidden="true"></div>
+
+    <!-- Wurlitzer 1015 Art Deco Chrome & Ruby Arch Ornaments + Tubular Gloss Sheen (visible in Jukebox theme) -->
+    <div class="jb-ornaments" id="jbOrnaments" aria-hidden="true">
+      <div class="jb-tube-gloss"></div>
+      <!-- Top Center Wurlitzer Ribbed Chrome & Ruby Crown Crest -->
+      <svg class="jb-crown" viewBox="0 0 160 46" role="presentation">
+        <defs>
+          <linearGradient id="jbCrownChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="42%" stop-color="#cdddf0" />
+            <stop offset="72%" stop-color="#607694" />
+            <stop offset="100%" stop-color="#eef6ff" />
+          </linearGradient>
+          <linearGradient id="jbCrownRuby" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b6b" />
+            <stop offset="48%" stop-color="#d91136" />
+            <stop offset="100%" stop-color="#6e0318" />
+          </linearGradient>
+        </defs>
+        <!-- Outer sculpted Art Deco chrome crown silhouette -->
+        <path d="M 10 38 Q 28 8, 80 5 Q 132 8, 150 38 L 136 42 Q 112 24, 80 23 Q 48 24, 24 42 Z" fill="url(#jbCrownChrome)" stroke="#233044" stroke-width="1.6" />
+        <!-- Glowing ruby-red center crest inlays -->
+        <path d="M 32 34 Q 48 13, 80 11 Q 112 13, 128 34 L 116 36 Q 100 22, 80 21 Q 60 22, 44 36 Z" fill="url(#jbCrownRuby)" />
+        <!-- Iconic vertical Art Deco chrome ribs across the ruby jewel -->
+        <path d="M 60 11 L 56 34 M 72 9 L 70 33 M 80 8 L 80 33 M 88 9 L 90 33 M 100 11 L 104 34" stroke="url(#jbCrownChrome)" stroke-width="4.2" stroke-linecap="round" />
+        <ellipse cx="80" cy="18" rx="14" ry="4" fill="rgba(255,255,255,0.42)" />
+      </svg>
+      <!-- Left & Right Ribbed Chrome-and-Ruby Shoulder Clasps -->
+      <svg class="jb-clasp jb-clasp-left" viewBox="0 0 32 70" role="presentation">
+        <rect x="2" y="4" width="28" height="62" rx="9" fill="url(#jbCrownChrome)" stroke="#253247" stroke-width="1.6" />
+        <rect x="4" y="14" width="24" height="10" rx="3" fill="url(#jbCrownRuby)" />
+        <rect x="4" y="30" width="24" height="10" rx="3" fill="url(#jbCrownRuby)" />
+        <rect x="4" y="46" width="24" height="10" rx="3" fill="url(#jbCrownRuby)" />
+        <line x1="10" y1="6" x2="10" y2="64" stroke="#ffffff" stroke-width="2.2" opacity="0.82" />
+        <line x1="20" y1="6" x2="20" y2="64" stroke="#dfefff" stroke-width="1.8" opacity="0.72" />
+      </svg>
+      <svg class="jb-clasp jb-clasp-right" viewBox="0 0 32 70" role="presentation">
+        <rect x="2" y="4" width="28" height="62" rx="9" fill="url(#jbCrownChrome)" stroke="#253247" stroke-width="1.6" />
+        <rect x="4" y="14" width="24" height="10" rx="3" fill="url(#jbCrownRuby)" />
+        <rect x="4" y="30" width="24" height="10" rx="3" fill="url(#jbCrownRuby)" />
+        <rect x="4" y="46" width="24" height="10" rx="3" fill="url(#jbCrownRuby)" />
+        <line x1="10" y1="6" x2="10" y2="64" stroke="#ffffff" stroke-width="2.2" opacity="0.82" />
+        <line x1="20" y1="6" x2="20" y2="64" stroke="#dfefff" stroke-width="1.8" opacity="0.72" />
+      </svg>
+    </div>
 
     <div class="cabinet-inner">
 
@@ -3462,6 +4117,77 @@
       <section class="station-bar" aria-label="Zenderkiezer">
         <label class="station-bar-label" for="selStationFront">📻 Radiozender:</label>
         <select class="station-select-front" id="selStationFront" aria-label="Kies radiozender"></select>
+      </section>
+
+      <!-- 3D Mechanical Jukebox Album Card-Flipper (visible only in Jukebox theme) -->
+      <section class="jb-flip-stage" id="jbFlipStage" aria-label="Jukebox Album Kaartenflipper">
+        <div class="jb-keypad" id="jbKeypad">
+          <span class="jb-key-title">SELECT</span>
+          <div class="jb-key-grid">
+            <button type="button" class="jb-key-btn is-lit" data-jb-slot="A1" title="Toon jukebox-kaart A1">A1</button>
+            <button type="button" class="jb-key-btn" data-jb-slot="A2" title="Toon jukebox-kaart A2">A2</button>
+            <button type="button" class="jb-key-btn" data-jb-slot="B1" title="Toon jukebox-kaart B1">B1</button>
+            <button type="button" class="jb-key-btn" data-jb-slot="B2" title="Toon jukebox-kaart B2">B2</button>
+          </div>
+          <button type="button" class="jb-flip-trigger" id="btnJbDemoFlip" title="Laat de jukebox-kaart visueel omslaan">↻ FLIP</button>
+        </div>
+
+        <div class="jb-book" id="jbBook">
+          <div class="jb-book-inner">
+            <!-- Left Page: Vintage Wurlitzer Title-Strip History Rack -->
+            <div class="jb-page-left">
+              <div class="jb-left-hdr">
+                <span class="jb-left-brand">Wurlitzer Select</span>
+                <span class="jb-left-sub">RECENT GESPEELD</span>
+              </div>
+              <div class="jb-history-list" id="jbHistoryList">
+                <div class="jb-strip-row is-empty">
+                  <span class="jb-strip-code">A1</span>
+                  <div class="jb-strip-text"><span class="jb-strip-title">Klaar voor eerste plaat…</span><span class="jb-strip-artist">Radio &amp; Spotify auto-flip</span></div>
+                  <span class="jb-strip-src">🎷</span>
+                </div>
+                <div class="jb-strip-row is-empty">
+                  <span class="jb-strip-code">A2</span>
+                  <div class="jb-strip-text"><span class="jb-strip-title">Wisselt bij elk nummer</span><span class="jb-strip-artist">Met live albumhoes</span></div>
+                  <span class="jb-strip-src">💿</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Central Chrome Mechanical Hinge Spine & Binder Rings -->
+            <div class="jb-spine" aria-hidden="true">
+              <span class="jb-ring"></span>
+              <span class="jb-ring"></span>
+              <span class="jb-ring"></span>
+            </div>
+
+            <!-- Right Page: Currently Playing Album Cover (Radio OR Spotify!) -->
+            <div class="jb-page-right src-radio" id="jbRightPage">
+              <div class="jb-cover-frame" id="jbRightCover">
+                <div class="jb-cover-fallback">📻</div>
+              </div>
+              <div class="jb-card-meta">
+                <div class="jb-meta-top">
+                  <span class="jb-code-badge" id="jbRightCode">A1</span>
+                  <span class="jb-source-pill" id="jbRightSource">📻 RADIO 2</span>
+                </div>
+                <div class="jb-card-title" id="jbRightTitle">NPO Radio 2</div>
+                <div class="jb-card-artist" id="jbRightArtist">Stand-by · Klik op START</div>
+                <div class="jb-card-foot" id="jbRightFoot">45 RPM · HI-FI STEREO · LIVE</div>
+              </div>
+            </div>
+
+            <!-- 3D Flipping Page Leaf (overlays right page & swings 0deg -> -180deg over spine!) -->
+            <div class="jb-flip-leaf" id="jbFlipLeaf" aria-hidden="true">
+              <div class="jb-flip-front src-radio" id="jbFlipFront"></div>
+              <div class="jb-flip-back" id="jbFlipBack">
+                <span class="jb-flip-back-badge">Wurlitzer 1015</span>
+                <span class="jb-flip-back-track" id="jbFlipBackTrack">Volgende plaat…</span>
+                <span class="jb-flip-back-sub">45 RPM · HI-FI STEREO</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Dual Turntable DJ Booth Controller Stage (visible only in DJ Booth theme) -->
@@ -3985,7 +4711,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 6.4 — 📰 Nieuws AAN/UIT schakelaar · 🎧 DJ Plaatwissel · ⛶ Auto-Fit Fullscreen · 🎯 Ster (98%)</span>
+        <span>Firmware 6.5 — 🎷 Wurlitzer Neon Glow + 3D Album Kaartenflipper · 📰 Nieuws AAN/UIT · 🎯 Ster (98%)</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -4389,7 +5115,14 @@
       spotifyLoadedPlaylistUri: "",
       spotifyTrack: null,
       spotifyDevices: [],
-      spotifyVolume: 0
+      spotifyVolume: 0,
+
+      // Jukebox 3D Album Card-Flipper state (v6.5)
+      jbCurrentCard: null,
+      jbHistory: [],
+      jbSlotIdx: 0,
+      jbFlipTimer: null,
+      jbFlipping: false
     };
 
     /* =========================================================================
@@ -4455,107 +5188,244 @@
     }
 
     /* =========================================================================
-       THEMES, JUKEBOX PERIMETER BULBS & MINI-PLAYER MODE
+       THEMES, WURLITZER GLOW BORDER, 3D JUKEBOX CARD-FLIPPER & MINI-PLAYER MODE
        ========================================================================= */
     function buildJukeboxBulbs() {
+      // v6.5: Replaced discrete dotted perimeter bulbs with continuous Wurlitzer 1015
+      // glowing neon arch tubes (CSS ::before/::after + Art Deco chrome/ruby ornaments).
       const wrap = $("jukeboxBulbs");
-      const cab = $("cabinet");
-      if (!wrap || !cab) return;
-      wrap.innerHTML = "";
-
-      const W = cab.clientWidth || 810;
-      const H = cab.clientHeight || 820;
-      const isMobile = W <= 640;
-      const inset = isMobile ? 11 : 15;
-      const rx = Math.max(40, (W / 2) - inset);
-      const ry = Math.max(40, Math.min(H * 0.42, isMobile ? 110 : 190) - inset);
-      const br = Math.max(8, (isMobile ? 24 : 38) - inset);
-      const cx = W / 2;
-      const topCy = inset + ry;
-
-      const palette = ["#ff2a6d", "#ff9e1b", "#ffe84d", "#00f5a0", "#00d9ff", "#d46bff"];
-      const positions = [];
-
-      // 1. Left pilaster (going up smoothly toward the arch springline)
-      const sideBottom = H - inset - br - 8;
-      const sideTop = topCy + 22;
-      const sideSpan = Math.max(0, sideBottom - sideTop);
-      const sideCount = Math.max(4, Math.round(sideSpan / 48));
-      for (let i = 0; i < sideCount; i++) {
-        const t = sideCount === 1 ? 0.5 : i / sideCount;
-        positions.push({ x: inset, y: sideBottom - t * sideSpan });
-      }
-
-      // 2. Top cathedral arch (arc-length parameterized exact ellipse -> perfectly even spacing!)
-      const samples = [];
-      let totalLen = 0;
-      const steps = 160;
-      for (let s = 0; s <= steps; s++) {
-        const theta = Math.PI * (1 - s / steps); // PI (left) -> 0 (right)
-        const x = cx + rx * Math.cos(theta);
-        const y = topCy - ry * Math.sin(theta);
-        if (s > 0) {
-          const dx = x - samples[s - 1].x;
-          const dy = y - samples[s - 1].y;
-          totalLen += Math.hypot(dx, dy);
-        }
-        samples.push({ x, y, d: totalLen });
-      }
-      const archCount = isMobile ? 13 : 21;
-      for (let i = 0; i < archCount; i++) {
-        const targetD = (i / (archCount - 1)) * totalLen;
-        let lo = 0, hi = samples.length - 1;
-        while (lo < hi) {
-          const mid = (lo + hi) >> 1;
-          if (samples[mid].d < targetD) lo = mid + 1;
-          else hi = mid;
-        }
-        const pt = samples[lo];
-        positions.push({ x: pt.x, y: pt.y });
-      }
-
-      // 3. Right pilaster (going down from arch springline)
-      for (let i = 1; i <= sideCount; i++) {
-        const t = sideCount === 1 ? 0.5 : i / sideCount;
-        positions.push({ x: W - inset, y: sideTop + t * sideSpan });
-      }
-
-      // 4. Bottom rim (right to left)
-      const botLeft = inset + br + 24;
-      const botRight = W - inset - br - 24;
-      const botSpan = Math.max(0, botRight - botLeft);
-      const botCount = Math.max(5, Math.round(botSpan / 62));
-      for (let i = 0; i <= botCount; i++) {
-        const t = i / botCount;
-        positions.push({ x: botRight - t * botSpan, y: H - inset });
-      }
-
-      positions.forEach((pos, idx) => {
-        const b = document.createElement("span");
-        b.className = "jb-bulb";
-        const color = palette[idx % palette.length];
-        b.style.left = pos.x.toFixed(1) + "px";
-        b.style.top = pos.y.toFixed(1) + "px";
-        b.style.color = color;
-        b.style.background = color;
-        b.style.animationDelay = ((idx % 12) * 0.14).toFixed(2) + "s";
-        wrap.appendChild(b);
-      });
+      if (wrap) wrap.innerHTML = "";
     }
 
-    let jukeboxBulbRaf = null;
     function scheduleJukeboxBulbsReflow() {
-      if (jukeboxBulbRaf) cancelAnimationFrame(jukeboxBulbRaf);
-      jukeboxBulbRaf = requestAnimationFrame(() => {
-        jukeboxBulbRaf = null;
-        if (state.settings.theme === "jukebox" && !state.settings.miniMode) {
-          buildJukeboxBulbs();
+      // No-op kept for resize/theme hook compatibility (glow tubes scale natively via CSS).
+    }
+
+    const JB_SLOT_CODES = ["A1", "A2", "B1", "B2", "C1", "C2", "D1", "D2"];
+
+    function getJukeboxSlotCode(idx) {
+      const n = ((idx % JB_SLOT_CODES.length) + JB_SLOT_CODES.length) % JB_SLOT_CODES.length;
+      return JB_SLOT_CODES[n];
+    }
+
+    function getActiveJukeboxCardData() {
+      const st = getCurrentStation();
+      const useSpotify = state.activeSource === "spotify" && (state.poweredOn || state.spotifyPlaying);
+
+      if (useSpotify) {
+        const sp = state.spotifyTrack;
+        const title = (sp && sp.name) ? sp.name : (state.spotifyConnected ? "Spotify afspeellijst" : "Koppel Spotify Premium");
+        const artist = (sp && sp.artist) ? sp.artist : (state.spotifyConnected ? "Gereed voor reclameblok" : "Pauzeert automatisch bij radio");
+        const cover = (sp && sp.art) ? sp.art : "";
+        const key = `SP:${sp ? `${sp.name || ""}|${sp.artist || ""}` : "IDLE"}`;
+        return {
+          key,
+          source: "spotify",
+          sourceLabel: state.spotifyPlaying ? "🎵 SPOTIFY LIVE" : "🎵 SPOTIFY",
+          title,
+          artist,
+          cover,
+          foot: "SPOTIFY PREMIUM · 45 RPM HI-FI"
+        };
+      }
+
+      if (state.testMode) {
+        return {
+          key: "RAD:TEST",
+          source: "radio",
+          sourceLabel: "🧪 TEST-RECLAMEBLOK",
+          title: "NPO Radio 2 Test-opname (74s)",
+          artist: "Ster Start → 33s reclame → Ster Eind",
+          cover: "",
+          foot: "LIVE SIMULATIE · VOORUITLUISTER-BUFFER"
+        };
+      }
+
+      const isMusic = state.lastIcyClass === "music" && !!state.lastIcyTitle;
+      const cover = isMusic ? getActiveRadioCoverUrl() : "";
+      const title = isMusic
+        ? state.lastIcyTitle
+        : ((state.lastIcyClass === "non_music" && state.npoPresenter) ? `🎙️ ${state.npoPresenter}` : st.name);
+      const artist = isMusic
+        ? (state.npoChartPos ? `${state.lastIcyArtist || st.name} · #${state.npoChartPos}` : (state.lastIcyArtist || st.name))
+        : ((state.lastIcyClass === "non_music" && state.npoProgram)
+            ? state.npoProgram
+            : (state.poweredOn ? (state.lastIcyTitle || "Live uitzending") : "Stand-by · Klik op START"));
+      const rawKey = state.lastIcyRaw || (state.poweredOn ? (isMusic ? title : "LIVE") : "IDLE");
+      return {
+        key: `RAD:${st.id}:${rawKey}`,
+        source: "radio",
+        sourceLabel: `📻 ${st.shortName.toUpperCase()}`,
+        title,
+        artist,
+        cover,
+        foot: `LIVE RADIO · ${st.name.toUpperCase()}`
+      };
+    }
+
+    function buildJukeboxCardInnerHtml(card, code) {
+      const fallbackIcon = card.source === "spotify" ? "🎵" : "📻";
+      const coverHtml = card.cover
+        ? `<img src="${escapeHtml(card.cover)}" alt="" />`
+        : `<div class="jb-cover-fallback">${fallbackIcon}</div>`;
+      return `
+        <div class="jb-cover-frame">${coverHtml}</div>
+        <div class="jb-card-meta">
+          <div class="jb-meta-top">
+            <span class="jb-code-badge">${escapeHtml(code)}</span>
+            <span class="jb-source-pill">${escapeHtml(card.sourceLabel)}</span>
+          </div>
+          <div class="jb-card-title">${escapeHtml(card.title)}</div>
+          <div class="jb-card-artist">${escapeHtml(card.artist)}</div>
+          <div class="jb-card-foot">${escapeHtml(card.foot)}</div>
+        </div>
+      `;
+    }
+
+    function renderJukeboxRightPage(card, code) {
+      const page = $("jbRightPage");
+      if (!page || !card) return;
+      page.className = "jb-page-right " + (card.source === "spotify" ? "src-spotify" : "src-radio");
+
+      const coverEl = $("jbRightCover");
+      const artKey = card.cover || ("ICON:" + card.source);
+      if (coverEl && coverEl.dataset.artKey !== artKey) {
+        coverEl.dataset.artKey = artKey;
+        coverEl.innerHTML = card.cover
+          ? `<img src="${escapeHtml(card.cover)}" alt="" />`
+          : `<div class="jb-cover-fallback">${card.source === "spotify" ? "🎵" : "📻"}</div>`;
+      }
+      if ($("jbRightCode")) $("jbRightCode").textContent = code;
+      if ($("jbRightSource")) $("jbRightSource").textContent = card.sourceLabel;
+      if ($("jbRightTitle")) $("jbRightTitle").textContent = card.title;
+      if ($("jbRightArtist")) $("jbRightArtist").textContent = card.artist;
+      if ($("jbRightFoot")) $("jbRightFoot").textContent = card.foot;
+
+      // Light up matching keypad button (cycles A1/A2/B1/B2 visually)
+      const litIdx = ((state.jbSlotIdx % 4) + 4) % 4;
+      const btns = document.querySelectorAll("#jbKeypad .jb-key-btn");
+      btns.forEach((b, i) => b.classList.toggle("is-lit", i === litIdx));
+    }
+
+    function renderJukeboxHistory() {
+      const list = $("jbHistoryList");
+      if (!list) return;
+      if (!state.jbHistory.length) {
+        list.innerHTML = `
+          <div class="jb-strip-row is-empty">
+            <span class="jb-strip-code">A1</span>
+            <div class="jb-strip-text"><span class="jb-strip-title">Klaar voor eerste plaat…</span><span class="jb-strip-artist">Radio &amp; Spotify auto-flip</span></div>
+            <span class="jb-strip-src">🎷</span>
+          </div>
+          <div class="jb-strip-row is-empty">
+            <span class="jb-strip-code">A2</span>
+            <div class="jb-strip-text"><span class="jb-strip-title">Wisselt bij elk nummer</span><span class="jb-strip-artist">Met live albumhoes</span></div>
+            <span class="jb-strip-src">💿</span>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = state.jbHistory.slice(0, 3).map((item) => `
+        <div class="jb-strip-row">
+          <span class="jb-strip-code">${escapeHtml(item.code)}</span>
+          <div class="jb-strip-text">
+            <span class="jb-strip-title">${escapeHtml(item.title)}</span>
+            <span class="jb-strip-artist">${escapeHtml(item.artist)}</span>
+          </div>
+          <span class="jb-strip-src">${item.source === "spotify" ? "🎵" : "📻"}</span>
+        </div>
+      `).join("");
+    }
+
+    function triggerJukeboxCardFlip(outgoingCard, outgoingCode, incomingCard, incomingCode) {
+      const leaf = $("jbFlipLeaf");
+      const front = $("jbFlipFront");
+      const backTrack = $("jbFlipBackTrack");
+      const book = $("jbBook");
+
+      // Always render the fresh incoming card onto the underlying right page first
+      renderJukeboxRightPage(incomingCard, incomingCode);
+
+      if (!leaf || !front || state.settings.theme !== "jukebox" || state.settings.miniMode || state.zenMode) {
+        renderJukeboxHistory();
+        return;
+      }
+
+      if (state.jbFlipTimer) {
+        clearTimeout(state.jbFlipTimer);
+        state.jbFlipTimer = null;
+      }
+
+      // Snapshot the outgoing card on the front face of the 3D turning leaf
+      const snap = outgoingCard || incomingCard;
+      front.className = "jb-flip-front " + (snap.source === "spotify" ? "src-spotify" : "src-radio");
+      front.innerHTML = buildJukeboxCardInnerHtml(snap, outgoingCode || incomingCode);
+      if (backTrack) backTrack.textContent = snap.title || "Volgende plaat…";
+
+      // Restart CSS 3D mechanical page-turn animation cleanly
+      leaf.classList.remove("is-flipping");
+      if (book) book.classList.remove("is-flipping-glow");
+      void leaf.offsetWidth;
+      leaf.classList.add("is-flipping");
+      if (book) book.classList.add("is-flipping-glow");
+      state.jbFlipping = true;
+
+      state.jbFlipTimer = setTimeout(() => {
+        leaf.classList.remove("is-flipping");
+        if (book) book.classList.remove("is-flipping-glow");
+        state.jbFlipping = false;
+        state.jbFlipTimer = null;
+        renderJukeboxHistory();
+      }, 900);
+    }
+
+    function syncJukeboxFlipCard(forceFlip = false) {
+      const next = getActiveJukeboxCardData();
+      const prev = state.jbCurrentCard;
+
+      if (!prev) {
+        state.jbCurrentCard = next;
+        renderJukeboxRightPage(next, getJukeboxSlotCode(state.jbSlotIdx));
+        renderJukeboxHistory();
+        if (forceFlip && state.settings.theme === "jukebox") {
+          triggerJukeboxCardFlip(next, getJukeboxSlotCode(state.jbSlotIdx), next, getJukeboxSlotCode(state.jbSlotIdx));
         }
-      });
+        return;
+      }
+
+      const keyChanged = next.key !== prev.key || next.source !== prev.source;
+      if (keyChanged || forceFlip) {
+        const prevCode = getJukeboxSlotCode(state.jbSlotIdx);
+        // Push outgoing real track onto left title-strip history rack
+        if (keyChanged && prev.title && !prev.key.endsWith(":IDLE")) {
+          const alreadyTop = state.jbHistory[0] && state.jbHistory[0].title === prev.title && state.jbHistory[0].source === prev.source;
+          if (!alreadyTop) {
+            state.jbHistory.unshift({
+              code: prevCode,
+              title: prev.title,
+              artist: prev.artist,
+              source: prev.source
+            });
+            if (state.jbHistory.length > 6) state.jbHistory.length = 6;
+          }
+        }
+        state.jbSlotIdx = (state.jbSlotIdx + 1) % JB_SLOT_CODES.length;
+        const nextCode = getJukeboxSlotCode(state.jbSlotIdx);
+        state.jbCurrentCard = next;
+        triggerJukeboxCardFlip(prev, prevCode, next, nextCode);
+      } else {
+        // Same track, e.g. async album cover or chart position just arrived — update silently without double-flipping!
+        const visualChanged = next.cover !== prev.cover || next.title !== prev.title || next.artist !== prev.artist || next.sourceLabel !== prev.sourceLabel;
+        state.jbCurrentCard = next;
+        if (visualChanged) {
+          renderJukeboxRightPage(next, getJukeboxSlotCode(state.jbSlotIdx));
+        }
+      }
     }
 
     function applyTheme(theme) {
       if (!["walnut", "dj", "station", "jukebox", "hifi", "studio", "winamp"].includes(theme)) theme = "walnut";
+      const prevTheme = state.settings.theme;
       state.settings.theme = theme;
       saveSettings();
 
@@ -4563,7 +5433,10 @@
       document.body.classList.add("theme-" + theme);
 
       if ($("selTheme")) $("selTheme").value = theme;
-      if (theme === "jukebox") scheduleJukeboxBulbsReflow();
+      if (theme === "jukebox") {
+        buildJukeboxBulbs();
+        syncJukeboxFlipCard(prevTheme !== "jukebox");
+      }
       if (theme === "station") startStationSteamLoop();
       else stopStationSteamLoop();
       updateDjBoothVisuals(state.needlePos);
@@ -4610,6 +5483,7 @@
           ? `<img src="${escapeHtml(url)}" alt="" /><span>${escapeHtml(st.shortName.toUpperCase())}</span>`
           : `<span>${escapeHtml(st.shortName.toUpperCase())}</span>`;
       }
+      syncJukeboxFlipCard(false);
     }
 
     function applySpotifyCoverDom() {
@@ -4622,6 +5496,7 @@
           ? `<img src="${escapeHtml(url)}" alt="" /><span>SPOTIFY</span>`
           : `<span>SPOTIFY</span>`;
       }
+      syncJukeboxFlipCard(false);
     }
 
     function triggerDjRecordSwap(deck) {
@@ -5603,15 +6478,16 @@
 
       if (info.kind === "music") {
         if (trackChanged) {
-          // Clear stale artwork from the previous song & immediately fetch fresh cover art + spin DJ vinyl swap!
+          // Clear stale artwork from the previous song & immediately fetch fresh cover art + spin DJ vinyl swap / Jukebox flip!
           state.radioCoverUrl = state.radioCoverCache.get(raw) || "";
           state.npoCoverUrl = "";
-          if (state.djLastRadioTrackKey && state.djLastRadioTrackKey !== raw) {
+          if (state.settings.theme === "dj" && state.poweredOn && state.djLastRadioTrackKey && state.djLastRadioTrackKey !== raw) {
             triggerDjRecordSwap("radio");
           } else {
             applyRadioCoverDom();
           }
           state.djLastRadioTrackKey = raw;
+          syncJukeboxFlipCard(false);
           if (st.id === "npo-radio2") pollNpoRadio2MetaOnce();
           fetchRadioTrackCover(raw, info.artist, info.title);
         } else {
@@ -7735,13 +8611,14 @@
           ? `<img src="${escapeHtml(state.spotifyTrack.art)}" alt="" />`
           : "🎵";
         const spKey = `${state.spotifyTrack.name || ""}|${state.spotifyTrack.artist || ""}`;
-        if (spKey && state.djLastSpotifyTrackKey && state.djLastSpotifyTrackKey !== spKey) {
+        if (state.settings.theme === "dj" && state.poweredOn && spKey && state.djLastSpotifyTrackKey && state.djLastSpotifyTrackKey !== spKey) {
           state.djLastSpotifyTrackKey = spKey;
           triggerDjRecordSwap("spotify");
         } else {
           if (spKey) state.djLastSpotifyTrackKey = spKey;
           applySpotifyCoverDom();
         }
+        syncJukeboxFlipCard(false);
       } else {
         $("spotifyTrackTitle").textContent = "Gereed voor reclameblok";
         $("spotifyTrackArtist").textContent = state.spotifyUser ? `Ingelogd als ${state.spotifyUser.display_name || state.spotifyUser.id}` : "";
@@ -7894,6 +8771,7 @@
       renderSpotifyTrackCard();
       updateLikeButtonState();
       updateIcySyncInfo();
+      syncJukeboxFlipCard(false);
     }
 
     function updateClockAndMeters() {
@@ -8408,6 +9286,17 @@
       });
       $("btnClearLog").addEventListener("click", () => { $("logBox").innerHTML = ""; });
 
+      // Jukebox 3D Album Card-Flipper manual trigger & selector keypad buttons
+      if ($("btnJbDemoFlip")) {
+        $("btnJbDemoFlip").addEventListener("click", () => syncJukeboxFlipCard(true));
+      }
+      document.querySelectorAll("#jbKeypad .jb-key-btn").forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          state.jbSlotIdx = (idx + JB_SLOT_CODES.length - 1) % JB_SLOT_CODES.length;
+          syncJukeboxFlipCard(true);
+        });
+      });
+
       // Multi-device sync
       $("btnCopyShareUrl").addEventListener("click", async () => {
         const b64 = utf8ToBase64(JSON.stringify(buildExportPayload()));
@@ -8500,7 +9389,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v6.4 gereed (standaard: ${getCurrentStation().name} · 📰 Nieuws ${state.settings.playNews !== false ? "AAN" : "UIT"} + 🎧 DJ plaatwissel + 🎯 pure Ster).`, "ok");
+      addLog(`Martin's Radio Mixer v6.5 gereed (standaard: ${getCurrentStation().name} · 🎷 Wurlitzer Neon Glow + 3D Album Kaartenflipper · 📰 Nieuws ${state.settings.playNews !== false ? "AAN" : "UIT"}).`, "ok");
     }
 
     boot();
