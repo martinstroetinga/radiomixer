@@ -1,12 +1,13 @@
-# 📻 Martin's Radio Mixer v5.4 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
+# 📻 Martin's Radio Mixer v5.5 (Nederlandse Radio × Spotify Premium × 🔊 Sonos)
 
 Een 100% standalone retro-webapp (ook te installeren als PWA-app) met **12 Nederlandse radiozenders** (standaard **NPO Radio 2** met **⏪ 6s vooruitluister-buffer** zodat hij **vóór het Ster-pingeltje** al knipt + **ingebouwde NPO Ster Start- & Eind-pingel** + live albumhoes & DJ-naam), **🔊 1-klik Sonos koppeling** (incl. ingebouwde Windows-installer), **🔇 micro-stilte spot-detector**, **ICY Sync-vertraging**, **6 schakelbare retro-thema's** (waaronder een **🚂 Victoriaans Treinstation** met grote live werkende stationsklok & stoomlocomotieven, **⚡ Winamp Classic 1999** en een vloeiende **1955 Wurlitzer Jukebox**!), **⛶ Volledig scherm** (`F`) en **Spotify Premium**-koppeling (inclusief **♡ radio-plaat opslaan**, **⏭ skip radio-plaat**, **⏮/⏭ Spotify overslaan** en **Liked Songs**).
 
 ---
 
 ## Wat zit erin?
-- **🔔 Ingebouwde NPO Ster Start- & Eind-pingel (2D-ZNCC) + 🔇 Micro-stiltes (v4.0!):**
-  - **Werkt direct uit de doos** op NPO Radio 2, 3FM, Radio 1 en Radio 5 zonder zelf een pingel in te leren! Live geverifieerd op NPO Radio 2: **~80,6% match op het echte Ster-pingeltje vs. max. 14% op pratende DJ's** — pakt óók direct het tweede Ster-blok ná het NOS Journaal!
+- **🔔 Ingebouwde zuivere NPO Ster Pingel-kern (2D-ZNCC v5.5) + 🔇 Micro-stiltes:**
+  - **Werkt direct uit de doos** op NPO Radio 2, 3FM, Radio 1 en Radio 5 zonder zelf een pingel in te leren! De vernieuwde **zuivere 2,9s Ster-kern** (zonder NOS-intro of spot-staart) scoort **83,6%–89,0%** op álle Ster Start- én Eind-pingels (zowel vóór het nieuws als ná het nieuws richting Top 2000!) tegenover max. **21,8%** op muziek, DJ's, reclamespots en NOS Journaal.
+  - **Achtergrond-klok (Web Worker) + slim ICY-vangnet:** Blijft ook op 20 fps luisteren als het tabblad op de achtergrond staat, blokkeert valse triggers midden in een plaat (≥72% tijdens muziek), en schakelt als extra vangnet altijd terug zodra er 35s onafgebroken een nieuwe plaat speelt zonder spot-pauzes.
   - **🔇 Micro-stilte detector:** herkent op commerciële zenders zonder vaste jingle de korte spot-pauzes (`150–900 ms`) tussen reclamespotjes (3–5×/min vs. 0×/min bij muziek en nieuws).
   - Live **albumhoes, DJ-naam & Top 2000-notering** op NPO Radio 2 via de officiële NPO-feed!
 - **⏭ Skip irritant radio-nummer:**

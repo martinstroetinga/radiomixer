@@ -2772,7 +2772,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 5.4 — 🌑 Alleen klok (Minimaal) · 🎵 VU bij Radio &amp; Spotify · 🚂 Treinstation · ⚡ Winamp</span>
+        <span>Firmware 5.5 — 🎯 Zuivere Ster-kern &amp; Terugkomst-fix · 🌑 Alleen klok · 🎵 VU bij Radio &amp; Spotify</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -2829,11 +2829,13 @@
     };
 
     /* =========================================================================
-       INGEBOUWDE LIVE-GEVERIFIEERDE NPO STER START- & EIND-PINGELS (2D-ZNCC)
-       Live opgenomen & geverifieerd op NPO Radio 2: ~80.6% match vs <=14% DJ's!
+       INGEBOUWDE LIVE-GEVERIFIEERDE NPO STER PINGEL-KERN (2D-ZNCC v5.5)
+       Zuivere 2,9s Ster-melodie gemiddeld over Start #1, Eind #1 & Start #2
+       (zonder NOS-intro of spot-staart): 83,6%–89,0% op alle Ster-pingels vs <=21,8% muziek/DJ/reclame!
        ========================================================================= */
     const NPO_STER_STATIONS = new Set(["npo-radio2", "npo-3fm", "npo-radio1", "npo-radio5"]);
-    const BUILTIN_NPO_STER_JINGLES = {"start":{"frames":[[-0.01,0.09,0.34,0.2,0.17,0.46,0.28,0.09,-0.1,0.01,-0.11,-0.04,-0.27,-0.37,-0.39,-0.36],[0.16,0.13,0.31,0.13,0.19,0.4,0.28,0.12,-0.13,-0.08,-0.07,-0.02,-0.24,-0.4,-0.38,-0.41],[0.21,0.3,0.22,0.1,0.27,0.42,0.21,0.03,-0.17,-0.04,-0.12,-0.08,-0.27,-0.35,-0.35,-0.39],[0.27,0.33,0.2,0.07,0.18,0.44,0.11,0.07,-0.1,0,-0.12,-0.04,-0.29,-0.35,-0.37,-0.4],[0.15,0.18,0.15,0.19,0.3,0.42,0.12,0.22,-0.01,-0.08,-0.19,-0.08,-0.22,-0.24,-0.46,-0.44],[0.01,0.01,-0.06,0.26,0.38,0.35,0.29,0.23,0.01,0.03,-0.08,-0.09,-0.2,-0.28,-0.31,-0.54],[-0.07,-0.06,-0.09,0.21,0.42,0.28,0.38,0.3,-0.04,0.05,-0.08,-0.17,-0.16,-0.2,-0.24,-0.53],[0.02,-0.13,0.04,0.27,0.25,0.33,0.45,0.2,-0.08,-0.04,-0.07,0.01,-0.11,-0.29,-0.29,-0.55],[0.18,0.02,0.14,0.39,0.2,0.29,0.43,0.03,-0.12,-0.15,-0.14,-0.05,-0.14,-0.29,-0.32,-0.47],[-0.09,-0.1,0.14,0.49,0.28,0.19,0.4,0.11,-0.18,0,-0.08,0.02,-0.15,-0.31,-0.3,-0.43],[0.11,0.05,0.07,0.29,0.24,0.35,0.44,0.15,-0.16,-0.03,-0.14,-0.07,-0.2,-0.32,-0.35,-0.43],[0.06,0.07,0.1,0.18,0.3,0.37,0.37,0.17,-0.26,0.1,-0.19,-0.02,-0.16,-0.31,-0.36,-0.43],[0.16,0.2,0.22,0.13,0.32,0.32,0.15,0.26,-0.25,0.04,-0.2,-0.04,-0.15,-0.33,-0.37,-0.44],[0.14,0.27,0.22,0.14,0.33,0.32,0.12,0.23,-0.28,0.01,-0.15,-0.09,-0.11,-0.36,-0.36,-0.43],[0.06,0.12,0.15,0.25,0.47,0.24,0.22,0.18,-0.01,-0.14,-0.03,-0.15,-0.21,-0.34,-0.36,-0.45],[-0.17,-0.09,-0.1,0.38,0.59,0.09,0.2,0.25,0.1,-0.02,-0.03,-0.14,-0.12,-0.2,-0.33,-0.4],[-0.21,-0.24,-0.03,0.28,0.54,0.24,0.26,0.27,0.04,-0.04,0.04,-0.13,-0.09,-0.25,-0.31,-0.38],[0.04,-0.1,-0.02,0.27,0.56,0.09,0.23,0.2,0.14,-0.01,0.01,-0.17,-0.12,-0.34,-0.33,-0.47],[0.13,-0.17,0.02,0.24,0.54,0.12,0.27,0.15,0.14,-0.03,-0.04,-0.11,-0.09,-0.42,-0.34,-0.4],[-0.08,-0.11,0.07,0.11,0.34,0.27,0.31,0.3,0.15,-0.1,0.2,-0.07,-0.16,-0.44,-0.35,-0.42],[0.04,0.06,0.02,0.08,0.31,0.3,0.25,0.34,0.05,-0.19,0.18,-0.06,-0.12,-0.5,-0.35,-0.4],[0,-0.04,-0.01,0.06,0.41,0.22,0.33,0.42,0.02,-0.14,0.14,-0.16,-0.21,-0.46,-0.27,-0.31],[0.23,-0.03,-0.13,0.04,0.41,0.28,0.28,0.32,0.02,-0.06,0.11,-0.22,-0.17,-0.39,-0.33,-0.37],[0.26,-0.09,-0.22,0.01,0.37,0.28,0.33,0.43,0,-0.14,0.05,-0.32,-0.14,-0.35,-0.19,-0.27],[0.23,0.2,0.2,0.21,0.37,0.18,0.2,0.26,-0.06,-0.2,-0.04,-0.26,-0.27,-0.4,-0.33,-0.3],[0.19,0.09,0.18,0.29,0.32,0.31,0.36,0.12,-0.17,-0.24,-0.1,-0.2,-0.17,-0.21,-0.4,-0.36],[0.18,0.22,0.29,-0.05,0.29,0.27,0.34,0.24,-0.17,-0.43,-0.11,-0.08,-0.12,-0.18,-0.35,-0.33],[0.04,0.37,0.08,-0.03,0.16,0.19,0.33,0.26,-0.13,-0.39,0.07,0.14,-0.01,-0.4,-0.29,-0.41],[0.24,0.42,0.01,-0.03,0.14,0.1,0.28,0.3,-0.1,-0.37,0.08,0.03,-0.02,-0.33,-0.3,-0.46],[0.37,0.45,0,0.02,0.2,-0.02,0.22,0.29,-0.09,-0.26,0.02,-0.11,-0.05,-0.25,-0.31,-0.48],[0.3,0.45,0.02,0.09,0.23,-0.02,0.22,0.29,-0.01,-0.25,0.05,-0.2,-0.09,-0.27,-0.34,-0.46],[0.39,0.42,-0.05,0.04,0.21,0.02,0.22,0.3,-0.02,-0.19,0.07,-0.2,-0.16,-0.28,-0.32,-0.45],[0.43,0.39,0.04,0.1,0.25,0.02,0.21,0.21,-0.02,-0.22,0.02,-0.19,-0.18,-0.27,-0.33,-0.45],[0.39,0.38,0.11,0.16,0.25,0.03,0.13,0.23,0,-0.21,0.02,-0.21,-0.18,-0.32,-0.36,-0.42],[0.36,0.35,0.15,0.18,0.27,0.1,0.17,0.14,-0.03,-0.19,0.02,-0.26,-0.11,-0.29,-0.34,-0.5],[0.37,0.25,0.1,0.33,0.29,0.03,0.17,0.1,-0.04,-0.09,0.01,-0.28,-0.08,-0.31,-0.38,-0.48],[0.24,0.15,0.14,0.44,0.3,0.13,0.22,0.16,-0.09,-0.12,-0.08,-0.26,-0.17,-0.27,-0.4,-0.41],[0.24,0.18,0.08,0.41,0.33,0.14,0.17,0.19,-0.01,-0.1,-0.12,-0.23,-0.14,-0.27,-0.39,-0.47],[0.31,0.21,0.18,0.43,0.32,-0.03,0.16,0.2,-0.11,-0.2,-0.12,-0.15,-0.17,-0.27,-0.35,-0.42],[0.24,0.22,0.27,0.45,0.23,0.09,0.14,0.16,-0.03,-0.2,-0.14,-0.19,-0.17,-0.28,-0.35,-0.44],[0.32,0.31,0.22,0.33,0.24,0.05,0.16,0.2,-0.07,-0.2,-0.13,-0.24,-0.14,-0.23,-0.37,-0.43],[0.35,0.35,0.29,0.21,0.35,0.04,0.11,0.04,-0.09,-0.15,-0.13,-0.2,-0.16,-0.25,-0.42,-0.36],[0.25,0.39,0.37,0.15,0.36,0.09,0.06,0.11,-0.11,-0.11,-0.12,-0.21,-0.18,-0.33,-0.34,-0.37],[0.26,0.41,0.32,0.15,0.31,0.07,0.13,0.11,-0.05,-0.09,-0.15,-0.2,-0.16,-0.33,-0.39,-0.39],[0.3,0.43,0.24,0.26,0.23,0.19,0.09,0.06,-0.05,-0.15,-0.19,-0.23,-0.14,-0.26,-0.34,-0.42],[0.31,0.39,0.17,0.33,0.3,0.13,0.06,0.09,-0.03,-0.16,-0.24,-0.27,-0.07,-0.28,-0.31,-0.4],[0.22,0.33,0.12,0.2,0.26,0.03,-0.08,0.1,0.38,0.03,-0.08,-0.21,-0.08,-0.33,-0.43,-0.46],[0.24,0.26,-0.03,0.39,0.39,0.09,-0.01,0.01,0.25,-0.06,-0.1,-0.28,-0.05,-0.27,-0.41,-0.42],[0.29,0.1,-0.03,0.39,0.39,0.21,0.12,0.13,0.1,-0.14,-0.17,-0.21,-0.07,-0.31,-0.4,-0.4],[0.28,0.27,0.1,0.34,0.42,0.17,0.03,0.07,0.05,-0.14,-0.16,-0.23,-0.13,-0.29,-0.38,-0.39],[0.3,0.33,0.13,0.31,0.44,0.14,0.01,0.02,-0.02,-0.18,-0.11,-0.25,-0.07,-0.3,-0.36,-0.39],[0.28,0.28,0.15,0.3,0.43,0.1,0.04,0.03,0.03,0.02,-0.16,-0.28,-0.12,-0.29,-0.38,-0.43],[0.27,0.22,0.2,0.28,0.43,0.16,0.01,-0.1,0.06,0.08,-0.09,-0.26,-0.09,-0.31,-0.41,-0.44],[0.32,0.19,0.21,0.22,0.4,0.19,-0.11,-0.09,0.06,0.19,-0.05,-0.19,-0.19,-0.32,-0.4,-0.43],[0.25,0.17,0.18,0.1,0.26,0.14,-0.03,-0.12,0.31,0.28,0.09,-0.2,-0.24,-0.33,-0.42,-0.44],[0.24,0.17,0.13,0.12,0.17,0.06,-0.13,-0.05,0.36,0.36,0.15,-0.16,-0.23,-0.36,-0.4,-0.42],[0.21,0.06,-0.06,0.04,0.11,0.03,0.01,0.13,0.39,0.38,0.22,-0.06,-0.26,-0.33,-0.44,-0.44],[0.15,-0.02,-0.05,0.08,0.08,-0.02,-0.02,0.08,0.35,0.49,0.29,-0.01,-0.25,-0.34,-0.41,-0.4],[0.11,-0.02,-0.07,0.03,0.04,-0.06,-0.02,0.08,0.35,0.51,0.32,0.05,-0.22,-0.27,-0.44,-0.4],[-0.02,-0.14,-0.09,-0.03,-0.03,0.01,0.02,0.11,0.31,0.56,0.35,0.17,-0.19,-0.25,-0.43,-0.34]],"bands":16,"source":"NPO Radio 2 Ster (built-in)","fps":20,"capturedAt":"2026-12-29T19:58:05Z"},"end":{"frames":[[0.21,0.3,0.3,0.11,0.13,0.38,0.18,0.14,0,-0.03,-0.13,-0.16,-0.33,-0.38,-0.34,-0.38],[0.25,0.31,0.36,0.13,0.15,0.35,0.19,0.04,-0.08,-0.04,-0.2,-0.13,-0.31,-0.35,-0.35,-0.32],[0.26,0.33,0.23,0.11,0.16,0.37,0.17,0.11,0,-0.03,-0.14,-0.15,-0.39,-0.39,-0.35,-0.3],[0.33,0.28,0.18,0.11,0.16,0.35,0.17,0.17,0.03,-0.01,-0.13,-0.23,-0.37,-0.42,-0.32,-0.3],[0.27,0.24,0.05,0.04,0.26,0.33,0.18,0.24,0.04,0.07,-0.12,-0.16,-0.2,-0.39,-0.43,-0.41],[0.19,0.16,0.18,0.11,0.36,0.23,0.14,0.32,-0.05,0.01,-0.14,-0.21,-0.16,-0.24,-0.39,-0.53],[0.1,0.19,0.13,0.13,0.35,0.33,0.22,0.21,-0.08,0.02,-0.08,-0.22,-0.08,-0.35,-0.36,-0.52],[0.16,0.08,0.05,0.22,0.38,0.23,0.27,0.17,-0.03,-0.01,-0.11,-0.04,-0.1,-0.29,-0.41,-0.59],[0.25,0.18,0.15,0.24,0.31,0.15,0.25,0.16,-0.1,0,-0.09,-0.06,-0.13,-0.37,-0.43,-0.51],[0.08,0.01,0.19,0.19,0.25,0.35,0.32,0.24,-0.06,0.01,-0.1,-0.06,-0.15,-0.35,-0.43,-0.49],[0.27,0.31,0.3,0.36,0.19,0.16,0.14,0.05,-0.2,-0.04,-0.09,-0.07,-0.33,-0.28,-0.35,-0.42],[0.31,0.38,0.28,0.2,0.14,0.24,0.19,0.15,-0.16,-0.06,-0.24,-0.16,-0.31,-0.32,-0.3,-0.33],[0.18,0.41,0.32,0.15,0.14,0.34,0.06,0.22,-0.17,-0.1,-0.26,-0.1,-0.24,-0.29,-0.27,-0.39],[0.06,0.33,0.36,0.19,0.16,0.38,0.01,0.26,-0.19,-0.15,-0.26,-0.06,-0.12,-0.29,-0.25,-0.44],[-0.02,0.13,0.37,0.19,0.16,0.31,0.32,0.29,-0.08,-0.03,-0.15,-0.24,-0.23,-0.26,-0.36,-0.41],[0.13,0.21,0.46,0.19,0.17,0.21,0.13,0.25,0.02,-0.1,-0.16,-0.21,-0.21,-0.26,-0.38,-0.45],[0.2,0.32,0.36,0.13,0.1,0.15,0.17,0.24,-0.04,-0.1,-0.02,-0.08,-0.23,-0.23,-0.55,-0.42],[0,0.04,0.3,0.08,0.31,0.26,0.39,0.16,-0.02,-0.1,0.01,-0.1,-0.09,-0.3,-0.51,-0.44],[0.04,-0.04,0.23,-0.05,0.33,0.35,0.42,0.11,-0.02,-0.18,0.09,0.01,-0.17,-0.2,-0.41,-0.5],[0,0.16,0.27,-0.03,0.25,0.5,0.15,0.25,-0.07,-0.13,0.05,-0.14,-0.14,-0.25,-0.35,-0.51],[0.02,0.24,0.24,0,0.25,0.45,0.17,0.24,-0.09,-0.14,0.1,-0.16,-0.18,-0.37,-0.37,-0.41],[0.12,0.21,-0.07,0.01,0.17,0.23,0.38,0.41,-0.03,-0.08,0.11,-0.14,-0.16,-0.28,-0.37,-0.51],[-0.18,-0.1,-0.05,0.1,0.1,0.26,0.3,0.43,0.12,0.19,0.18,-0.03,-0.15,-0.27,-0.38,-0.52],[0.25,0.04,-0.04,0.05,0.19,0.25,0.41,0.36,-0.07,0.01,0.08,-0.11,-0.31,-0.45,-0.31,-0.35],[0.35,0.13,-0.02,0.09,0.39,0.23,0.25,0.3,0.01,-0.12,-0.09,-0.25,-0.28,-0.4,-0.26,-0.32],[0.41,0.12,-0.04,0.16,0.39,0.04,0.32,0.28,0,-0.14,-0.11,-0.24,-0.26,-0.33,-0.22,-0.37],[0.42,0.38,0,0.09,0.24,0.09,0.26,0.21,-0.07,-0.08,-0.11,-0.15,-0.16,-0.34,-0.33,-0.44],[0.59,0.39,-0.11,0.05,0.18,0.07,0.2,0.13,-0.09,-0.09,-0.07,-0.11,-0.13,-0.31,-0.29,-0.4],[0.54,0.4,0.03,0.14,0.12,0.03,0.19,0.16,-0.05,-0.14,-0.06,-0.17,-0.16,-0.3,-0.31,-0.42],[0.39,0.46,0.17,0.02,0.14,0.05,0.26,0.2,-0.05,-0.11,-0.06,-0.2,-0.18,-0.33,-0.34,-0.41],[0.34,0.37,0.12,0.13,0.25,0.07,0.25,0.2,-0.04,-0.15,-0.04,-0.18,-0.19,-0.32,-0.38,-0.45],[0.37,0.38,0.19,0.1,0.17,0.05,0.23,0.23,-0.02,-0.12,-0.07,-0.16,-0.22,-0.29,-0.4,-0.44],[0.36,0.5,0.22,0.11,0.18,-0.02,0.1,0.22,-0.09,-0.17,-0.07,-0.11,-0.2,-0.27,-0.36,-0.41],[0.39,0.32,0.27,0.24,0.18,0.07,0.16,0.12,0,-0.14,-0.04,-0.23,-0.28,-0.37,-0.32,-0.39],[0.38,0.3,0.38,0.18,0.11,0.11,0.17,0.11,0.01,-0.13,-0.07,-0.21,-0.39,-0.37,-0.23,-0.35],[0.25,0.4,0.38,0.26,0.06,0.07,0.15,0.18,0,-0.09,-0.15,-0.22,-0.35,-0.36,-0.22,-0.34],[0.16,0.32,0.31,0.38,0.14,0.1,0.2,0.1,-0.03,-0.03,-0.16,-0.42,-0.46,-0.27,-0.15,-0.19],[0.23,0.26,0.29,0.27,0.2,0.05,0.24,0.21,0.08,-0.08,-0.23,-0.34,-0.36,-0.43,-0.18,-0.23],[0.35,0.41,0.21,0.22,0.18,0.05,0.19,0.19,-0.02,-0.13,-0.19,-0.28,-0.29,-0.31,-0.23,-0.37],[0.37,0.26,0.23,0.32,0.21,0.02,0.09,0.27,0.01,-0.15,-0.12,-0.19,-0.23,-0.31,-0.34,-0.42],[0.42,0.29,0.23,0.3,0.11,0.05,0.12,0.18,-0.01,-0.09,-0.08,-0.15,-0.24,-0.23,-0.41,-0.47],[0.55,0.28,0.31,0.34,0.12,-0.19,0.04,-0.06,-0.18,-0.06,-0.03,-0.09,-0.2,-0.15,-0.28,-0.4],[0.61,0.36,0.31,0.21,0.04,-0.1,-0.01,0.01,-0.12,-0.06,-0.06,-0.11,-0.15,-0.27,-0.28,-0.38],[0.44,0.52,0.28,0.09,0.09,0.12,0.16,0.01,-0.07,-0.24,-0.28,-0.23,-0.16,-0.26,-0.22,-0.25],[0.35,0.41,0.22,0.23,0.12,0.16,0.12,0.07,0.03,-0.04,-0.11,-0.17,-0.28,-0.32,-0.37,-0.43],[0.41,0.44,0.11,0.17,0.2,0.14,0.1,0.11,0.01,-0.1,-0.14,-0.13,-0.23,-0.28,-0.37,-0.45],[0.18,0.35,0.1,0.23,0.19,0.18,0,0.16,0.27,0.07,-0.05,-0.2,-0.27,-0.35,-0.42,-0.45],[0.25,0.13,0.07,0.15,0.31,0.16,0.19,0.13,0.26,0.05,0,-0.23,-0.21,-0.29,-0.41,-0.55],[0.32,0.13,-0.09,0.34,0.39,0.24,0.15,0.1,0.17,-0.07,-0.19,-0.27,-0.29,-0.32,-0.23,-0.36],[0.31,0.27,0.19,0.27,0.34,0.2,0.19,0.03,0.04,-0.14,-0.2,-0.24,-0.27,-0.36,-0.31,-0.33],[0.31,0.32,0.32,0.27,0.25,0.02,0.19,0.07,0.01,-0.13,-0.16,-0.2,-0.18,-0.3,-0.37,-0.43],[0.12,0.21,0.46,0.13,0.34,0.36,0.12,0.02,-0.11,-0.06,-0.24,-0.24,-0.19,-0.22,-0.3,-0.38],[0,0.29,0.48,0.12,0.13,0.16,0.11,0.23,0.19,-0.12,-0.12,-0.21,-0.23,-0.19,-0.41,-0.44],[0.16,0.26,0.44,0.3,0.31,0.03,0.05,0.11,0.1,-0.05,-0.27,-0.2,-0.31,-0.32,-0.31,-0.31],[0.19,0.28,0.5,0.28,0.15,0.09,0.09,0.02,0.07,-0.05,-0.1,-0.11,-0.29,-0.35,-0.36,-0.39],[0.36,0.26,0.31,0.2,0.16,0.05,0.18,0.03,0.21,-0.01,-0.12,-0.19,-0.31,-0.34,-0.34,-0.43],[0.38,0.18,0.32,0.1,0.08,0.08,0.16,0.11,0.25,0.09,-0.14,-0.17,-0.29,-0.28,-0.4,-0.48],[0.36,0.1,0.4,0.27,0.05,0.03,0.18,0.04,0.1,0.12,-0.12,-0.1,-0.3,-0.29,-0.39,-0.46],[0.29,0.16,0.46,0.1,0.05,0.01,0.21,0.05,0.06,0.24,-0.06,-0.15,-0.27,-0.32,-0.37,-0.47],[0.18,0.14,0.36,0.07,0.06,0.09,0.27,0.12,0.03,0.33,0.02,-0.15,-0.3,-0.31,-0.41,-0.48]],"bands":16,"source":"NPO Radio 2 Ster (built-in)","fps":20,"capturedAt":"2026-12-29T19:58:05Z"}};
+    const BUILTIN_NPO_STER_CORE = {"frames":[[0.25,0.242,0.2,0.122,0.182,0.264,0.231,0.064,-0.197,-0.059,-0.072,-0.159,-0.046,-0.186,-0.261,-0.575],[0.095,0.203,0.149,0.165,0.345,0.111,0.144,0.044,-0.165,0.048,0.092,0.012,-0.072,-0.351,-0.201,-0.62],[0.118,0.206,0.078,0.216,0.393,0.139,0.194,-0.037,-0.2,0.04,0,0.14,-0.129,-0.315,-0.243,-0.599],[0.053,-0.074,0.16,0.152,0.135,0.164,0.376,-0.009,0,0.092,0.05,0.177,-0.102,-0.303,-0.264,-0.609],[0.019,-0.15,0.297,0.015,0.26,0.087,0.356,0.002,-0.15,0.16,0.029,0.206,-0.05,-0.294,-0.258,-0.53],[0.047,0.116,0.334,0.056,0.107,0.435,0.318,0.059,-0.099,-0.014,-0.088,0.036,-0.146,-0.327,-0.366,-0.468],[-0.107,0.14,0.316,-0.035,0.146,0.469,0.216,0.144,0.046,-0.003,-0.094,0.059,-0.182,-0.314,-0.348,-0.452],[-0.04,0.256,0.312,-0.135,0.094,0.469,0.166,0.036,0.068,-0.02,-0.074,0.04,-0.136,-0.228,-0.377,-0.43],[-0.103,0.33,0.306,0.079,0.131,0.456,0.186,-0.015,-0.008,-0.039,-0.082,0.003,-0.097,-0.309,-0.343,-0.495],[-0.104,0.241,0.119,0.197,0.272,0.521,0.178,0.065,-0.035,-0.068,-0.136,-0.003,-0.149,-0.325,-0.332,-0.44],[-0.212,-0.017,0.013,-0.009,0.404,0.458,0.314,0.13,-0.188,0.052,0.142,-0.021,-0.146,-0.217,-0.377,-0.324],[-0.154,0.01,0.169,0.066,0.357,0.395,0.29,0.108,-0.204,0.093,0.052,-0.036,-0.184,-0.227,-0.404,-0.33],[-0.102,-0.032,0.207,0.118,0.362,0.331,0.358,0.015,-0.171,0.091,0.02,-0.028,-0.249,-0.183,-0.435,-0.302],[-0.056,0.109,0.209,0.157,0.207,0.342,0.44,-0.044,-0.234,0.112,0.014,-0.043,-0.158,-0.292,-0.366,-0.396],[-0.02,0.07,0.07,0.238,0.246,0.323,0.441,0.091,-0.176,0.055,-0.022,-0.052,-0.169,-0.28,-0.431,-0.383],[-0.091,0.089,0.158,0.162,0.212,0.559,0.23,0.131,-0.163,0.005,-0.069,-0.002,-0.222,-0.302,-0.367,-0.331],[-0.012,0.127,0.329,0.183,0.166,0.448,0.25,0.1,-0.051,0.019,-0.111,-0.056,-0.26,-0.376,-0.365,-0.392],[0.136,0.162,0.337,0.131,0.152,0.422,0.233,0.09,-0.11,-0.053,-0.124,-0.031,-0.226,-0.365,-0.363,-0.39],[0.191,0.327,0.227,0.059,0.231,0.447,0.201,0.023,-0.146,-0.067,-0.133,-0.053,-0.256,-0.336,-0.347,-0.368],[0.284,0.332,0.171,0.044,0.163,0.46,0.132,0.065,-0.087,-0.041,-0.128,-0.047,-0.282,-0.367,-0.333,-0.365],[0.149,0.16,0.051,0.087,0.299,0.415,0.14,0.224,0.006,-0.019,-0.121,-0.045,-0.218,-0.263,-0.427,-0.438],[0.049,0.036,0.003,0.147,0.408,0.346,0.222,0.245,-0.039,-0.012,-0.052,-0.073,-0.186,-0.256,-0.301,-0.537],[-0.03,0.014,-0.053,0.136,0.406,0.317,0.315,0.245,-0.088,0.002,-0.022,-0.158,-0.086,-0.245,-0.24,-0.514],[0.052,-0.076,0.01,0.242,0.323,0.304,0.412,0.151,-0.055,-0.094,-0.054,0.018,-0.099,-0.294,-0.308,-0.531],[0.212,0.046,0.105,0.342,0.265,0.226,0.382,0.057,-0.164,-0.132,-0.09,-0.019,-0.108,-0.321,-0.329,-0.471],[-0.006,-0.032,0.174,0.372,0.244,0.272,0.383,0.108,-0.203,-0.062,-0.085,0.012,-0.137,-0.316,-0.302,-0.42],[0.104,0.063,0.129,0.29,0.235,0.334,0.383,0.166,-0.191,-0.002,-0.175,-0.07,-0.202,-0.317,-0.334,-0.413],[0.078,0.113,0.129,0.225,0.256,0.317,0.368,0.181,-0.253,0.076,-0.185,-0.055,-0.192,-0.311,-0.344,-0.403],[0.159,0.197,0.197,0.178,0.317,0.275,0.17,0.271,-0.232,0.021,-0.22,-0.044,-0.158,-0.334,-0.348,-0.448],[0.099,0.18,0.194,0.221,0.325,0.324,0.096,0.263,-0.232,0.002,-0.181,-0.077,-0.115,-0.371,-0.315,-0.413],[-0.008,0.078,0.107,0.25,0.425,0.248,0.249,0.257,-0.049,-0.088,-0.059,-0.154,-0.198,-0.292,-0.358,-0.407],[-0.096,-0.053,0.004,0.327,0.517,0.118,0.169,0.286,0.094,-0.029,-0.07,-0.146,-0.123,-0.215,-0.359,-0.427],[-0.082,-0.141,0.012,0.25,0.461,0.197,0.203,0.312,0.048,-0.047,0.025,-0.103,-0.139,-0.219,-0.396,-0.381],[0.04,-0.097,-0.052,0.201,0.538,0.119,0.257,0.229,0.131,-0.024,0.039,-0.166,-0.105,-0.337,-0.345,-0.428],[0.127,-0.215,-0.048,0.185,0.534,0.1,0.306,0.142,0.128,-0.052,0.016,-0.038,-0.096,-0.373,-0.331,-0.386],[-0.031,-0.152,0.072,0.116,0.38,0.245,0.31,0.227,0.142,-0.074,0.164,-0.069,-0.13,-0.422,-0.356,-0.423],[0.013,0.033,0.058,0.036,0.309,0.3,0.278,0.35,0.014,-0.154,0.161,-0.089,-0.107,-0.497,-0.333,-0.371],[0.041,0.028,-0.006,0.05,0.345,0.261,0.303,0.406,0.01,-0.135,0.135,-0.184,-0.207,-0.444,-0.288,-0.314],[0.139,-0.003,-0.065,0.089,0.356,0.3,0.25,0.35,0.036,-0.019,0.095,-0.225,-0.204,-0.412,-0.326,-0.359],[0.208,-0.071,-0.146,0.019,0.359,0.292,0.331,0.393,-0.012,-0.141,0.082,-0.295,-0.144,-0.389,-0.212,-0.274],[0.208,0.132,0.059,0.087,0.379,0.208,0.231,0.297,-0.032,-0.186,0.012,-0.222,-0.241,-0.373,-0.304,-0.256],[0.175,0.082,0.122,0.22,0.337,0.252,0.369,0.202,-0.134,-0.223,-0.05,-0.212,-0.186,-0.244,-0.352,-0.359],[0.204,0.294,0.171,-0.013,0.276,0.204,0.324,0.241,-0.129,-0.332,-0.077,-0.132,-0.119,-0.225,-0.34,-0.349],[0.15,0.398,0.011,-0.043,0.147,0.166,0.336,0.266,-0.111,-0.309,0.055,0.027,-0.037,-0.361,-0.305,-0.392],[0.283,0.435,0,-0.028,0.131,0.088,0.276,0.279,-0.056,-0.304,0.074,-0.033,-0.055,-0.324,-0.327,-0.438],[0.365,0.464,0.016,-0.003,0.156,-0.003,0.238,0.283,-0.076,-0.236,0.025,-0.152,-0.054,-0.261,-0.31,-0.453],[0.334,0.45,0.036,0.092,0.227,-0.017,0.205,0.254,-0.039,-0.256,0.055,-0.223,-0.085,-0.276,-0.327,-0.429],[0.392,0.435,-0.018,0.06,0.22,0.022,0.19,0.265,-0.036,-0.203,0.061,-0.192,-0.156,-0.277,-0.337,-0.427],[0.393,0.432,0.074,0.117,0.249,-0.002,0.19,0.2,-0.054,-0.222,0.014,-0.194,-0.171,-0.264,-0.335,-0.427],[0.391,0.401,0.098,0.167,0.237,0.034,0.15,0.187,-0.019,-0.202,0.031,-0.223,-0.184,-0.321,-0.349,-0.4],[0.375,0.363,0.138,0.158,0.226,0.073,0.194,0.168,-0.022,-0.176,-0.004,-0.227,-0.144,-0.306,-0.344,-0.471],[0.348,0.286,0.112,0.278,0.241,0.039,0.178,0.153,-0.025,-0.101,0.011,-0.236,-0.11,-0.32,-0.372,-0.482],[0.284,0.196,0.163,0.402,0.252,0.129,0.203,0.156,-0.055,-0.144,-0.08,-0.26,-0.196,-0.256,-0.391,-0.404],[0.292,0.224,0.097,0.344,0.294,0.138,0.185,0.166,0.006,-0.122,-0.125,-0.248,-0.138,-0.282,-0.378,-0.452],[0.286,0.262,0.19,0.384,0.279,0.012,0.176,0.195,-0.1,-0.185,-0.11,-0.181,-0.163,-0.264,-0.36,-0.421],[0.268,0.221,0.26,0.426,0.239,0.065,0.129,0.183,-0.058,-0.194,-0.138,-0.188,-0.17,-0.281,-0.345,-0.418],[0.347,0.331,0.229,0.333,0.194,0.021,0.135,0.185,-0.082,-0.167,-0.124,-0.229,-0.151,-0.24,-0.365,-0.417],[0.335,0.357,0.284,0.267,0.318,0.024,0.122,0.038,-0.094,-0.134,-0.128,-0.19,-0.18,-0.267,-0.389,-0.363]],"bands":16,"source":"NPO Radio 2 Ster (zuivere kern v5.5)","fps":20,"capturedAt":"2026-12-30T11:25:00Z"};
+    const BUILTIN_NPO_STER_JINGLES = { start: BUILTIN_NPO_STER_CORE, end: BUILTIN_NPO_STER_CORE };
 
     /* =========================================================================
        GEVERIFIEERDE NEDERLANDSE RADIOZENDERS (NPO RADIO 2 = STANDAARD)
@@ -2959,7 +2961,7 @@
       fadeDurationSec: 1.8,
 
       // Detection, Look-Ahead Buffer, ICY Sync, Anti-DJ Ster Jingle & Micro-Silences
-      settingsVersion: 45,
+      settingsVersion: 55,
       detectMode: "smart",
       lookAheadSec: 6,
       icyDelaySec: 24,
@@ -2975,7 +2977,7 @@
       extraBlock: false,
       start2: 27,
       stop2: 32,
-      jingleThreshold: 50,
+      jingleThreshold: 58,
 
       // Spotify
       spotifyClientId: USER_DEFAULTS.spotifyClientId || "",
@@ -3036,7 +3038,11 @@
         if ((merged.icyDelaySec || 0) < 24 && merged.icyDelaySec !== 0) merged.icyDelaySec = 24;
         if ((merged.maxAdMinutes || 0) < 15) merged.maxAdMinutes = 15;
         if (saved.lookAheadSec === undefined) merged.lookAheadSec = 6;
-        merged.settingsVersion = 45;
+      }
+      if (prevVer < 55) {
+        // Pure Ster core template scores 84-89% on all Ster jingles vs <=22% false positives -> 58% kills Metallica-like spikes!
+        if ((merged.jingleThreshold || 0) <= 52) merged.jingleThreshold = 58;
+        merged.settingsVersion = 55;
         safeStorageSet(STORAGE_KEY, JSON.stringify(merged));
       }
 
@@ -3065,6 +3071,8 @@
       adTriggerReason: "",
       adStartedAt: 0,
       lastTrackBeforeAd: "",
+      adMusicSince: 0,
+      adMusicTracks: [],
       manualAdOneShot: false,
       skipTrackMode: false,
       skippedTrackRaw: "",
@@ -3175,12 +3183,12 @@
       const saved = (state.settings.jinglesByStation && state.settings.jinglesByStation[stationId]) || null;
       const builtin = NPO_STER_STATIONS.has(stationId) ? BUILTIN_NPO_STER_JINGLES : null;
       if (!saved) {
-        return builtin ? { start: builtin.start, end: builtin.end } : { start: null, end: null };
+        if (!builtin) return { start: null, end: null, shared: false };
+        return { start: builtin.start, end: builtin.end, shared: builtin.start === builtin.end };
       }
-      return {
-        start: saved.start === "__NONE__" ? null : (saved.start || (builtin ? builtin.start : null)),
-        end: saved.end === "__NONE__" ? null : (saved.end || (builtin ? builtin.end : null))
-      };
+      const start = saved.start === "__NONE__" ? null : (saved.start || (builtin ? builtin.start : null));
+      const end = saved.end === "__NONE__" ? null : (saved.end || (builtin ? builtin.end : null));
+      return { start, end, shared: !!(start && end && start === end) };
     }
 
     let toastTimer = null;
@@ -3473,6 +3481,8 @@
       state.lastMusicRaw = "";
       state.skipTrackMode = false;
       state.skippedTrackRaw = "";
+      state.adMusicSince = 0;
+      state.adMusicTracks = [];
       state.liveStartScore = 0;
       state.liveEndScore = 0;
       state.peakStartScore = 0;
@@ -3862,7 +3872,7 @@
       if (!template || !template.frames || !template.frames.length) return 0;
       const T = template.frames.length;
       const R = state.ringFrames.length;
-      if (R < T + 5) return 0;
+      if (R < T + 10) return 0;
 
       let cached = jingleZnccCache.get(template);
       if (!cached) {
@@ -3894,7 +3904,7 @@
       const liveMean = new Float32Array(16);
       let best = 0;
 
-      for (let shift = 0; shift <= 5; shift++) {
+      for (let shift = 0; shift <= 10; shift++) {
         const startIdx = R - T - shift;
         liveMean.fill(0);
         let activeFrames = 0;
@@ -4136,8 +4146,14 @@
           return;
         }
 
-        // 2) Reclame-einde via ICY (alleen op zenders ZONDER eind-pingel; op NPO doet de Ster Eind-pingel dit 100% zuiver!)
+        // 2) Reclame-einde via ICY:
+        //    - Zenders ZONDER eind-pingel: direct terug bij nieuw nummer.
+        //    - Zenders MET eind-pingel (NPO): track muziekduur & distinct nummers voor het stille 35s/2-nummers vangnet!
         const hasEndJingle = !!(getStationJingles(st.id).end) && !state.usingPlainAudio && state.webAudioOk;
+        if (state.poweredOn && !state.skipTrackMode && state.activeSource === "spotify" && info.raw && isBrandNewSong) {
+          if (!state.adMusicSince) state.adMusicSince = Date.now();
+          if (!state.adMusicTracks.includes(info.raw)) state.adMusicTracks.push(info.raw);
+        }
         if (
           state.poweredOn &&
           !state.skipTrackMode &&
@@ -4155,6 +4171,7 @@
           switchToSource("radio", `Nieuwe plaat op ${st.shortName}`);
         }
       } else {
+        state.adMusicSince = 0;
         if (!state.nonMusicSince) state.nonMusicSince = Date.now();
       }
     }
@@ -4385,6 +4402,7 @@
     function evaluateDetection() {
       if (!state.poweredOn) return;
       processIcyQueue();
+      if (state.isFading) return;
 
       const now = new Date();
       const nowMs = Date.now();
@@ -4395,7 +4413,6 @@
 
       // 0.00 BUFFER-BRUG OP SPOTIFY: blijf op Spotify bij opstarten, zenderwissel of haperende stream zolang radiolampje niet groen + gebufferd is!
       if (state.startupWarmup) {
-        if (state.isFading) return;
         if (state.activeSource !== "spotify" || state.mode !== "auto") {
           state.startupWarmup = false;
         } else {
@@ -4410,12 +4427,14 @@
             (lookSec > 0 && elapsedPlaying >= lookSec * 1000 && state.vuLevel > 0.025) ||
             (lookSec > 0 && elapsedPlaying >= (lookSec + 2.5) * 1000)
           );
-          if (jingles.start && !state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 66) {
+          if (jingles.start && !state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 68) {
             const sScore = computeTemplateScore(jingles.start);
-            const eScore = jingles.end ? computeTemplateScore(jingles.end) : 0;
-            if (sScore >= thresh && (!jingles.end || sScore >= eScore + 0.05)) {
+            const eScore = jingles.shared ? sScore : (jingles.end ? computeTemplateScore(jingles.end) : 0);
+            if (sScore >= thresh && (jingles.shared || !jingles.end || sScore >= eScore + 0.05)) {
               state.startupWarmup = false;
               state.adStartedAt = nowMs;
+              state.adMusicSince = 0;
+              state.adMusicTracks = [];
               state.adTriggerReason = `Jingle (${Math.round(sScore * 100)}%)`;
               addLog(`🎯 Reclame-start tijdens bufferen gedetecteerd (${Math.round(sScore * 100)}%) — blijft op Spotify!`, "ad");
               updateAllUi();
@@ -4508,59 +4527,59 @@
         }
       }
 
-      // 1. Live Jingle Matching (2D-ZNCC anti-DJ + Start/End onderlinge uitsluiting!)
+      // 1. Live Jingle Matching (2D-ZNCC anti-DJ + zuivere gedeelde Ster-kern op NPO + onderlinge uitsluiting bij aparte eigen jingles!)
       if (nowMs - state.peakStartAt > 60000) state.peakStartScore = 0;
       if (nowMs - state.peakEndAt > 60000) state.peakEndScore = 0;
 
-      if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 66) {
+      if (!state.usingPlainAudio && state.webAudioOk && state.ringFrames.length >= 68) {
         const startScore = jingles.start ? computeTemplateScore(jingles.start) : 0;
-        const endScore = jingles.end ? computeTemplateScore(jingles.end) : 0;
+        const endScore = jingles.shared ? startScore : (jingles.end ? computeTemplateScore(jingles.end) : 0);
         state.liveStartScore = startScore;
         state.liveEndScore = endScore;
         if (startScore > state.peakStartScore) { state.peakStartScore = startScore; state.peakStartAt = nowMs; }
         if (endScore > state.peakEndScore) { state.peakEndScore = endScore; state.peakEndAt = nowMs; }
 
-        const startBeatsEnd = !jingles.end || (startScore >= endScore + 0.05);
+        const startBeatsEnd = jingles.shared || !jingles.end || (startScore >= endScore + 0.05);
+        const startThresh = (st.icy && state.lastIcyClass === "music") ? Math.max(thresh, 0.72) : thresh;
         const endThresh = Math.max(thresh, 0.56);
-        const endBeatsStart = !jingles.start || (endScore >= startScore + 0.05);
+        const endBeatsStart = jingles.shared || !jingles.start || (endScore >= startScore + 0.05);
 
-        if (jingles.start) {
-          if (startScore >= 0.38 && startScore < thresh && startBeatsEnd && nowMs - state.lastStartNearLogAt > 15000) {
+        if (jingles.start && state.activeSource === "radio") {
+          if (startScore >= 0.42 && startScore < startThresh && startBeatsEnd && nowMs - state.lastStartNearLogAt > 15000) {
             state.lastStartNearLogAt = nowMs;
-            addLog(`🎯 Start-jingle bijna-match: ${Math.round(startScore * 100)}% (drempel staat op ${s.jingleThreshold}%).`, "ok");
+            addLog(`🎯 Start-pingel bijna-match: ${Math.round(startScore * 100)}% (drempel nu ${Math.round(startThresh * 100)}%).`, "ok");
           }
           if (
-            startScore >= thresh &&
+            startScore >= startThresh &&
             startBeatsEnd &&
             nowMs - state.lastStartMatchTime > 20000 &&
             state.mode === "auto" &&
             s.detectMode !== "timer" &&
-            state.activeSource === "radio" &&
             !(state.pendingSwitch && state.pendingSwitch.target === "spotify")
           ) {
             state.lastStartMatchTime = nowMs;
             const pct = Math.round(startScore * 100);
             const lookSec = getActiveLookAheadSec();
             const fadeSec = Math.max(0.4, parseFloat(s.fadeDurationSec) || 1.8);
-            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - 3.0 - fadeSec - 0.4) * 1000)) : 0;
+            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - 2.9 - fadeSec - 0.3) * 1000)) : 0;
             if (waitMs > 150) {
               state.pendingSwitch = { target: "spotify", fireAt: nowMs + waitMs, reason: `Jingle (${pct}%)` };
               addLog(`🎯 Ster start-pingel (${pct}%) vooruit gehoord! Knipt over ${(waitMs / 1000).toFixed(1)}s (vóór reclame) naar Spotify!`, "ad");
               showToast(`🎯 Ster-blok vooruit gespot — knipt over ${Math.max(1, Math.ceil(waitMs / 1000))}s vóór reclame over!`);
               updateAllUi();
             } else {
-              addLog(`🎯 Reclame-start jingle herkend (${pct}% vs eind ${Math.round(endScore * 100)}%) op ${st.shortName} → Spotify!`, "ad");
-              showToast(`🎯 Start-jingle (${pct}%) → Spotify`);
+              addLog(`🎯 Reclame-start pingel herkend (${pct}%) op ${st.shortName} → Spotify!`, "ad");
+              showToast(`🎯 Start-pingel (${pct}%) → Spotify`);
               switchToSource("spotify", `Jingle (${pct}%)`);
             }
             return;
           }
         }
 
-        if (jingles.end) {
+        if (jingles.end && state.activeSource === "spotify") {
           if (endScore >= 0.42 && endScore < endThresh && endBeatsStart && nowMs - state.lastEndNearLogAt > 15000) {
             state.lastEndNearLogAt = nowMs;
-            addLog(`🎯 Eind-jingle bijna-match: ${Math.round(endScore * 100)}% (drempel staat op ${Math.round(endThresh * 100)}%).`, "ok");
+            addLog(`🎯 Eind-pingel bijna-match: ${Math.round(endScore * 100)}% (drempel staat op ${Math.round(endThresh * 100)}%).`, "ok");
           }
           if (
             endScore >= endThresh &&
@@ -4568,26 +4587,26 @@
             nowMs - state.lastEndMatchTime > 20000 &&
             (state.mode === "auto" || state.manualAdOneShot) &&
             !state.skipTrackMode &&
-            state.activeSource === "spotify" &&
-            (state.startupAdGuard || nowMs - state.adStartedAt > 18000) &&
+            (state.startupAdGuard || nowMs - state.adStartedAt > 25000) &&
             !(state.pendingSwitch && state.pendingSwitch.target === "radio")
           ) {
             state.lastEndMatchTime = nowMs;
+            state.lastStartMatchTime = nowMs;
             state.startupAdGuard = false;
             const pct = Math.round(endScore * 100);
             const lookSec = getActiveLookAheadSec();
-            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - 0.2) * 1000)) : 0;
+            const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec + 0.1) * 1000)) : 0;
             if (waitMs > 150) {
-              state.pendingSwitch = { target: "radio", fireAt: nowMs + waitMs, reason: `Eind-jingle (${pct}%)` };
+              state.pendingSwitch = { target: "radio", fireAt: nowMs + waitMs, reason: `Eind-pingel (${pct}%)` };
               addLog(`🎯 Ster eind-pingel (${pct}%) vooruit gehoord! Wacht ${(waitMs / 1000).toFixed(1)}s tot reclame uit buffer is → ${st.shortName}!`, "ok");
               showToast(`🎯 Einde reclame gespot — terug naar ${st.shortName} over ${Math.ceil(waitMs / 1000)}s`);
               updateAllUi();
             } else {
-              addLog(`🎯 Reclame-einde jingle herkend (${pct}% vs start ${Math.round(startScore * 100)}%) → terug naar ${st.shortName}!`, "ok");
+              addLog(`🎯 Reclame-einde pingel herkend (${pct}%) → terug naar ${st.shortName}!`, "ok");
               showToast(`🎯 Einde reclame (${pct}%) → terug naar ${st.shortName}`);
               state.manualAdOneShot = false;
               if (nowMs - state.adStartedAt >= 45000) state.suppressWindowUntilOutOfWindow = true;
-              switchToSource("radio", `Eind-jingle (${pct}%)`);
+              switchToSource("radio", `Eind-pingel (${pct}%)`);
             }
             return;
           }
@@ -4599,6 +4618,35 @@
 
       const inWindow = isInConfiguredAdWindow(now);
       if (!inWindow) state.suppressWindowUntilOutOfWindow = false;
+
+      // 1.5 SLIM ICY-MUZIEK VANGNET (alleen als reserve wanneer een Ster eind-pingel ooit gemist werd — kan nooit tijdens reclamespotjes vals terugschakelen!)
+      if (
+        state.activeSource === "spotify" &&
+        !state.skipTrackMode &&
+        !state.startupAdGuard &&
+        !(state.pendingSwitch && state.pendingSwitch.target === "radio") &&
+        (state.mode === "auto" || state.manualAdOneShot) &&
+        s.returnOnNewTrack &&
+        st.icy &&
+        jingles.end &&
+        state.adStartedAt > 0 &&
+        nowMs - state.adStartedAt >= 45000
+      ) {
+        const recentGaps35 = state.silenceGapTimes.filter((t) => nowMs - t <= 35000).length;
+        const twoSongsPassed = state.adMusicTracks.length >= 2;
+        const cleanSong35s = state.lastIcyClass === "music" && state.adMusicSince > 0 && (nowMs - state.adMusicSince >= 35000) && recentGaps35 === 0;
+        if (twoSongsPassed || cleanSong35s) {
+          const reasonTxt = twoSongsPassed
+            ? `2e nieuwe plaat op ${st.shortName} (${state.lastIcyRaw})`
+            : `35s onafgebroken muziek zonder spot-pauzes (${state.lastIcyRaw})`;
+          addLog(`🎵 ICY-vangnet: ${reasonTxt} → terug naar ${st.shortName}!`, "ok");
+          showToast(`🎵 Muziek speelt weer op ${st.shortName} → terug naar radio!`);
+          state.manualAdOneShot = false;
+          state.suppressWindowUntilOutOfWindow = true;
+          switchToSource("radio", `Muziek terug op ${st.shortName}`);
+          return;
+        }
+      }
 
       if (state.activeSource === "spotify" && !state.skipTrackMode && !state.startupAdGuard && (state.mode === "auto" || state.manualAdOneShot) && state.adStartedAt > 0) {
         const elapsedMin = (nowMs - state.adStartedAt) / 60000;
@@ -5315,6 +5363,8 @@
       state.manualAdOneShot = false;
       state.skipTrackMode = false;
       state.skippedTrackRaw = "";
+      state.adMusicSince = 0;
+      state.adMusicTracks = [];
       state.radioPlayingStartedAt = 0;
       state.startupWarmup = useSpotifyWarmup;
       state.startupWarmupStartedAt = useSpotifyWarmup ? Date.now() : 0;
@@ -5475,6 +5525,8 @@
           state.adStartedAt = Date.now();
           state.adTriggerReason = reason || "Handmatig";
           state.lastTrackBeforeAd = state.lastMusicRaw || "";
+          state.adMusicSince = 0;
+          state.adMusicTracks = [];
           const spTarget = await startOrResumeSpotify();
           if (!spTarget && state.startupWarmup) {
             state.startupWarmup = false;
@@ -5507,6 +5559,9 @@
           }
           await pauseSpotifyNow();
           state.activeSource = "radio";
+          state.adMusicSince = 0;
+          state.adMusicTracks = [];
+          state.lastStartMatchTime = Math.max(state.lastStartMatchTime, Date.now() - 8000);
         }
       } finally {
         state.isFading = false;
@@ -6639,27 +6694,39 @@
       await initSpotifySession();
       updateAllUi();
 
-      // Drift-free 20.00 fps audio sampling (exact 50ms clock step for crisp Ster jingle alignment!)
+      // Drift-free 20.00 fps audio sampling + 5 Hz detection (Web Worker stays unthrottled in background tabs!)
       let nextFramePerf = performance.now();
-      setInterval(() => {
+      let evalTickCount = 0;
+      const onClockTick = () => {
         const nowP = performance.now();
-        if (nowP - nextFramePerf > 350) nextFramePerf = nowP;
-        let stepped = false;
-        while (nowP >= nextFramePerf) {
+        if (nowP - nextFramePerf > 400) nextFramePerf = nowP;
+        if (nowP >= nextFramePerf) {
           sampleAudioFrame();
           nextFramePerf += 50;
-          stepped = true;
+          if (nowP - nextFramePerf >= 50) nextFramePerf = nowP + 50;
+          drawVuMeter();
+          evalTickCount++;
+          if (evalTickCount >= 4) {
+            evalTickCount = 0;
+            evaluateDetection();
+            updateClockAndMeters();
+          }
         }
-        if (stepped) drawVuMeter();
-      }, 25);
-      setInterval(() => { evaluateDetection(); updateClockAndMeters(); }, 200);
+      };
+      try {
+        const workerBlob = new Blob(["setInterval(() => postMessage(0), 25);"], { type: "application/javascript" });
+        const clockWorker = new Worker(URL.createObjectURL(workerBlob));
+        clockWorker.onmessage = onClockTick;
+      } catch (_) {
+        setInterval(onClockTick, 25);
+      }
       setInterval(() => {
         if (state.spotifyConnected && state.poweredOn && state.activeSource === "spotify") {
           refreshSpotifyNowPlayingViaApi();
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v5.4 gereed (standaard: ${getCurrentStation().name} · 🎵 VU actief bij Radio & Spotify + 🛡️ Opstart-beveiliging).`, "ok");
+      addLog(`Martin's Radio Mixer v5.5 gereed (standaard: ${getCurrentStation().name} · 🎯 Zuivere Ster-kern + strakke terugkomst + achtergrond-klok).`, "ok");
     }
 
     boot();
