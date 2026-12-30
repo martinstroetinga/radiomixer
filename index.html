@@ -3083,6 +3083,70 @@
     .mini-btn.spotify-cta:hover { background: rgba(29, 185, 84, 0.34); }
     .mini-btn.news-on { background: rgba(78, 161, 255, 0.2); border-color: rgba(78, 161, 255, 0.65); color: #b8dcff; }
     .mini-btn.sonos-cta { background: rgba(255, 195, 85, 0.18); border-color: rgba(255, 207, 112, 0.65); color: #ffe5a8; }
+
+    /* Tactile 📰 Nieuws AAN/UIT toggle pill (matches all 7 themes) */
+    .news-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--surface-mini-btn-border);
+      background: var(--surface-mini-btn);
+      color: var(--text-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .news-toggle-pill:hover {
+      background: var(--surface-mini-btn-hover);
+      border-color: var(--brass-bright);
+    }
+    .news-toggle-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .news-switch {
+      position: relative;
+      width: 28px;
+      height: 15px;
+      border-radius: 999px;
+      background: rgba(120, 130, 145, 0.45);
+      border: 1px solid rgba(255,255,255,0.22);
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .news-switch::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #e6ecf5;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), background 0.2s ease;
+    }
+    .news-toggle-pill.is-on {
+      background: rgba(78, 161, 255, 0.18);
+      border-color: rgba(110, 184, 255, 0.65);
+      color: #cfe7ff;
+    }
+    .news-toggle-pill.is-on .news-switch {
+      background: #2f95ff;
+      border-color: #9ed0ff;
+      box-shadow: 0 0 8px rgba(78, 161, 255, 0.55);
+    }
+    .news-toggle-pill.is-on .news-switch::after {
+      transform: translateX(13px);
+      background: #ffffff;
+    }
     .mini-btn.sonos-cta:hover { background: rgba(255, 195, 85, 0.32); }
     .mini-btn.danger { background: rgba(232, 75, 60, 0.16); border-color: rgba(232, 75, 60, 0.5); color: #ffada4; }
 
@@ -3665,11 +3729,16 @@
         </div>
       </section>
 
-      <!-- Clean Quick Action Strip (without pingel or news buttons on main page) -->
+      <!-- Clean Quick Action Strip -->
       <section class="quick-strip">
         <div class="quick-left">
           <button class="mini-btn spotify-cta" id="btnQuickSpotify" type="button">🎵 Verbind Spotify</button>
           <button class="mini-btn sonos-cta" id="btnQuickSonos" type="button" title="Stream je Radio Mixer draadloos naar je Sonos-speakers">🔊 Sonos</button>
+          <label class="news-toggle-pill is-on" id="lblNewsToggle" title="AAN: schakelt rond het hele uur terug voor het NOS Journaal · UIT: blijft op Spotify door het nieuws &amp; 2e reclameblok heen">
+            <input type="checkbox" id="chkPlayNews" checked />
+            <span class="news-switch" aria-hidden="true"></span>
+            <span id="lblNewsState">📰 Nieuws: AAN</span>
+          </label>
         </div>
         <button class="mini-btn" id="btnToggleDrawer" type="button">⚙️ Instellingen ▸</button>
       </section>
@@ -3916,7 +3985,7 @@
       </section>
 
       <footer class="footer">
-        <span>Firmware 6.3 — 🎧 DJ Plaatwissel-animatie · ⛶ Auto-Fit Fullscreen · 🧪 Testblok · 🎯 Ster (98%)</span>
+        <span>Firmware 6.4 — 📰 Nieuws AAN/UIT schakelaar · 🎧 DJ Plaatwissel · ⛶ Auto-Fit Fullscreen · 🎯 Ster (98%)</span>
         <span>Made by Martin Stroetinga</span>
       </footer>
     </div>
@@ -4108,6 +4177,7 @@
       // Detection, Look-Ahead Buffer, ICY Sync, Anti-DJ Ster Jingle & Micro-Silences
       settingsVersion: 55,
       detectMode: "smart",
+      playNews: true,
       lookAheadSec: 6,
       icyDelaySec: 24,
       returnOnNewTrack: true,
@@ -4260,6 +4330,9 @@
       startupWarmupStartedAt: 0,
       startupGuardEligible: false,
       startupAdGuard: false,
+      skippingNewsAt: 0,
+      skippingNewsMaxMs: 225000,
+      sawSecondAdStart: false,
       testMode: false,
       testEndTimer: null,
       pendingSwitch: null,
@@ -5806,6 +5879,11 @@
       return m >= 48 || m < 12;
     }
 
+    function isInNewsStartWindow(now) {
+      const minF = now.getMinutes() + now.getSeconds() / 60;
+      return (minF >= 58.0 || minF < 3.0) || (minF >= 28.5 && minF < 31.5);
+    }
+
     function getStartupAdGuardRemainingSec(now) {
       if (!isInStartupAdGuardWindow(now)) return 0;
       const target = new Date(now.getTime());
@@ -5962,6 +6040,19 @@
         }
       }
 
+      // 0.03 NIEUWS OVERSLAAN (wanneer 📰 Nieuws UIT staat en er géén 2e reclameblok na het nieuws komt, bijv. 's nachts!)
+      if (state.skippingNewsAt > 0) {
+        if (state.activeSource !== "spotify" || state.mode !== "auto" || s.playNews) {
+          state.skippingNewsAt = 0;
+        } else if (!state.sawSecondAdStart && !state.pendingSwitch && nowMs - state.skippingNewsAt >= state.skippingNewsMaxMs) {
+          state.skippingNewsAt = 0;
+          addLog(`📰 Nieuws voorbij (geen 2e reclameblok gehoord) → terug naar ${st.shortName}!`, "ok");
+          showToast(`📰 Nieuws voorbij → terug naar ${st.shortName}`);
+          switchToSource("radio", "📰 Nieuws voorbij");
+          return;
+        }
+      }
+
       // 0. SKIP-IRRITANT-NUMMER SAFETY TIMEOUT (voor zenders zonder ICY of vastgelopen ICY)
       if (state.skipTrackMode && state.activeSource === "spotify") {
         const elapsedSec = (nowMs - state.skipStartedAt) / 1000;
@@ -6028,6 +6119,25 @@
           }
         }
 
+        // Als Nieuws UIT staat en we op Spotify door het nieuws luisteren: spot Ster START #2 ná het nieuws!
+        if (
+          jingles.start &&
+          state.activeSource === "spotify" &&
+          state.skippingNewsAt > 0 &&
+          !state.sawSecondAdStart &&
+          startScore >= startThresh &&
+          startBeatsEnd &&
+          nowMs - state.lastStartMatchTime > 20000
+        ) {
+          state.lastStartMatchTime = nowMs;
+          state.sawSecondAdStart = true;
+          state.skippingNewsAt = 0;
+          state.adStartedAt = nowMs;
+          state.adTriggerReason = "Reclameblok 2 (ná nieuws)";
+          addLog(`🎯 Ster start-pingel #2 (${Math.round(startScore * 100)}%) ná het nieuws gehoord — blijft op Spotify tot eind-pingel #2!`, "ad");
+          updateAllUi();
+        }
+
         if (jingles.end && state.activeSource === "spotify") {
           if (endScore >= 0.42 && endScore < endThresh && endBeatsStart && nowMs - state.lastEndNearLogAt > 15000) {
             state.lastEndNearLogAt = nowMs;
@@ -6044,8 +6154,24 @@
           ) {
             state.lastEndMatchTime = nowMs;
             state.lastStartMatchTime = nowMs;
-            state.startupAdGuard = false;
             const pct = Math.round(endScore * 100);
+
+            // 📰 NIEUWS OVERSLAAN: als Nieuws UIT staat en dit Ster Eind #1 vlak vóór het nieuws (:58–:03 of :28–:31) is → blijf op Spotify!
+            if (!s.playNews && !state.testMode && !state.sawSecondAdStart && isInNewsStartWindow(now)) {
+              state.startupAdGuard = false;
+              state.skippingNewsAt = nowMs;
+              const mNow = now.getMinutes();
+              state.skippingNewsMaxMs = (mNow >= 25 && mNow <= 35) ? 140000 : 225000;
+              state.adTriggerReason = "📰 Nieuws overgeslagen";
+              addLog(`📰 Ster eind-pingel #1 (${pct}%) gehoord, maar Nieuws staat UIT → blijft op Spotify door het nieuws heen!`, "ad");
+              showToast(`📰 Nieuws overgeslagen — blijft op Spotify tot na reclameblok 2`);
+              updateAllUi();
+              return;
+            }
+
+            state.startupAdGuard = false;
+            state.skippingNewsAt = 0;
+            state.sawSecondAdStart = false;
             const lookSec = getActiveLookAheadSec();
             // Because End (60f) is onset-aligned with Start (74f), tailDiff (0.7s) already elapsed after jingle end -> wait lookSec - 0.4s!
             const waitMs = lookSec > 0 ? Math.max(0, Math.round((lookSec - (tailDiff / 20) + 0.3) * 1000)) : 0;
@@ -6761,6 +6887,8 @@
         state.startupWarmup = false;
         state.startupGuardEligible = false;
         state.startupAdGuard = false;
+        state.skippingNewsAt = 0;
+        state.sawSecondAdStart = false;
         state.testMode = false;
         clearTimeout(state.testEndTimer);
         updateTestAdBlockBtn();
@@ -7071,6 +7199,8 @@
           state.lastTrackBeforeAd = state.lastMusicRaw || "";
           state.adMusicSince = 0;
           state.adMusicTracks = [];
+          state.skippingNewsAt = 0;
+          state.sawSecondAdStart = false;
           const spTarget = await startOrResumeSpotify();
           if (!spTarget && state.startupWarmup) {
             state.startupWarmup = false;
@@ -7107,6 +7237,8 @@
           state.activeSource = "radio";
           state.adMusicSince = 0;
           state.adMusicTracks = [];
+          state.skippingNewsAt = 0;
+          state.sawSecondAdStart = false;
           state.lastStartMatchTime = Math.max(state.lastStartMatchTime, Date.now() - 8000);
         }
       } finally {
@@ -7738,6 +7870,8 @@
         $("statusText").textContent = `🎯 Einde reclame gespot — schakelt strak terug naar ${st.shortName} over ${psRemSec}s…`;
       } else if (state.startupAdGuard && state.activeSource === "spotify") {
         $("statusText").textContent = `🛡️ Mogelijk reclameblok (:48–:12) — blijft op Spotify tot Ster eind-pingel of :12`;
+      } else if (state.skippingNewsAt > 0 && state.activeSource === "spotify") {
+        $("statusText").textContent = `📰 Nieuws overgeslagen — blijft op Spotify tot na reclameblok 2`;
       } else if (state.activeSource === "radio" && bufRemSec > 0) {
         $("statusText").textContent = `⏪ Vooruitluister-buffer vullen (${bufRemSec}s) — knipt straks vóór het Ster-pingeltje!`;
       } else if (state.activeSource === "spotify") {
@@ -7903,7 +8037,7 @@
         settingsVersion: s.settingsVersion,
         theme: s.theme, stationId: s.stationId, spotifyClientId: s.spotifyClientId,
         playlistUri: s.playlistUri, customPlaylistLabel: s.customPlaylistLabel, shuffle: s.shuffle,
-        detectMode: s.detectMode, lookAheadSec: s.lookAheadSec, icyDelaySec: s.icyDelaySec,
+        detectMode: s.detectMode, playNews: !!s.playNews, lookAheadSec: s.lookAheadSec, icyDelaySec: s.icyDelaySec,
         returnOnNewTrack: s.returnOnNewTrack, microSilenceAd: s.microSilenceAd,
         icyStartAd: s.icyStartAd, icyWindowOnly: s.icyWindowOnly,
         icyGraceSec: s.icyGraceSec, maxAdMinutes: s.maxAdMinutes, fallbackTimer: s.fallbackTimer,
@@ -7943,6 +8077,7 @@
       $("inpClientId").value = s.spotifyClientId || "";
       $("redirectUriDisplay").textContent = getRedirectUri();
       $("chkShuffle").checked = !!s.shuffle;
+      updateNewsToggleUi();
 
       $("selLookAhead").value = String(s.lookAheadSec ?? 6);
       $("rngIcyDelay").value = s.icyDelaySec;
@@ -7973,6 +8108,16 @@
       updateStationLabels();
       updateJingleLabels();
       updateKnobVisuals();
+    }
+
+    function updateNewsToggleUi() {
+      const on = state.settings.playNews !== false;
+      const chk = $("chkPlayNews");
+      const pill = $("lblNewsToggle");
+      const lbl = $("lblNewsState");
+      if (chk) chk.checked = on;
+      if (pill) pill.classList.toggle("is-on", on);
+      if (lbl) lbl.textContent = on ? "📰 Nieuws: AAN" : "📰 Nieuws: UIT";
     }
 
     function wireEvents() {
@@ -8100,6 +8245,21 @@
         else openDrawerTo("tabSpotify");
       });
       $("btnQuickSonos").addEventListener("click", () => openSonosModal(true));
+      if ($("chkPlayNews")) {
+        $("chkPlayNews").addEventListener("change", (e) => {
+          const on = !!e.target.checked;
+          state.settings.playNews = on;
+          saveSettings();
+          updateNewsToggleUi();
+          addLog(on ? "📰 Nieuws AAN: schakelt rond het hele uur terug voor het NOS Journaal." : "📰 Nieuws UIT: slaat het NOS Journaal over en blijft op Spotify tot na reclameblok 2.", "ok");
+          showToast(on ? "📰 Nieuws AAN — schakelt terug voor het journaal" : "📰 Nieuws UIT — speelt Spotify door het nieuws heen");
+          if (on && state.poweredOn && state.activeSource === "spotify" && state.skippingNewsAt > 0 && !state.sawSecondAdStart) {
+            state.skippingNewsAt = 0;
+            switchToSource("radio", "📰 Nieuws aangezet");
+          }
+          updateAllUi();
+        });
+      }
       $("btnCloseSonos").addEventListener("click", () => openSonosModal(false));
       $("sonosModal").addEventListener("click", (e) => { if (e.target === $("sonosModal")) openSonosModal(false); });
       $("btnSonosStart").addEventListener("click", () => triggerSonosProtocol("start"));
@@ -8340,7 +8500,7 @@
         }
       }, 15000);
 
-      addLog(`Martin's Radio Mixer v6.3 gereed (standaard: ${getCurrentStation().name} · 🎧 DJ plaatwissel-animatie + ⛶ Auto-Fit Fullscreen + 🎯 pure Ster).`, "ok");
+      addLog(`Martin's Radio Mixer v6.4 gereed (standaard: ${getCurrentStation().name} · 📰 Nieuws ${state.settings.playNews !== false ? "AAN" : "UIT"} + 🎧 DJ plaatwissel + 🎯 pure Ster).`, "ok");
     }
 
     boot();
